@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001010531 杨楠 - 支付宝理财页</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
+    <link rel="stylesheet" href="font/iconfont.css">
+    <link rel="stylesheet" href="css/licai.css">
+</head>
+<body>
+    <div class="yang_phone_container">
+        <!-- 蓝色头部区域 -->
+        <div class="yang_blue_header">
+            <!-- 状态栏 -->
+            <div class="yang_status_bar">
+                <span id="yang_time">18:48</span>
+                <div class="yang_status_right">
+                    <span>5G</span>
+                    <svg width="18" height="14" viewBox="0 0 18 14" fill="white"><rect x="0" y="10" width="3" height="4" rx="0.5"/><rect x="5" y="7" width="3" height="7" rx="0.5"/><rect x="10" y="4" width="3" height="10" rx="0.5"/><rect x="15" y="0" width="3" height="14" rx="0.5"/></svg>
+                    <span class="yang_battery">37</span>
+                </div>
+            </div>
+
+            <!-- 搜索栏 -->
+            <div class="yang_search_row">
+                <div class="yang_ai_avatar" id="yang_ai_btn">
+                    <img src="image/ai.png" alt="AI助手">
+                </div>
+                <div class="yang_search_bar" id="yang_search_bar">
+                    <span>你的工作有可能被<span class="highlight">人工智能</span>替代吗？</span>
+                </div>
+                <div class="yang_top_icon" id="yang_search_icon">
+                    <img src="image/搜索.png" alt="搜索">
+                </div>
+                <div class="yang_top_icon" id="yang_wallet_icon">
+                    <img src="image/收付款 .png" alt="钱包">
+                </div>
+            </div>
+
+            <!-- 资产概览 -->
+            <div class="yang_assets_row">
+                <div class="yang_asset_col">
+                    <div class="yang_asset_label">
+                        总资产(元)
+                        <img src="image/眼睛.png" alt="眼睛" id="yang_eye_btn" onerror="this.style.display='none'">
+                    </div>
+                    <div class="yang_asset_value" id="yang_total_asset">0.40</div>
+                </div>
+                <div class="yang_asset_col">
+                    <div class="yang_asset_label">
+                        昨日收益
+                        <span class="yang_asset_badge">免费领保障</span>
+                    </div>
+                    <div class="yang_asset_value">0.00</div>
+                </div>
+                <div class="yang_asset_col">
+                    <div class="yang_asset_label">家庭保障 <span class="yang_asset_badge" style="background:#ff4d4f">已生效</span></div>
+                    <div class="yang_asset_value">2<small>份</small></div>
+                </div>
+            </div>
+            <div class="yang_expand_arrow" id="yang_expand_btn">⌄</div>
+        </div>
+
+        <!-- 福利中心 -->
+        <div class="yang_welfare_bar">
+            <span class="yang_welfare_title">福利中心</span>
+            <span class="yang_welfare_right" id="yang_welfare_btn">
+                今日签到黄金票+1 >
+            </span>
+        </div>
+
+        <!-- 应用网格 -->
+        <div class="yang_app_card">
+            <div class="yang_app_row" id="yang_app_row1"></div>
+            <div class="yang_app_row" id="yang_app_row2"></div>
+            <div class="yang_page_dots">
+                <span class="yang_dot active"></span>
+                <span class="yang_dot"></span>
+            </div>
+        </div>
+
+        <!-- 余额宝推荐卡片 -->
+        <div class="yang_yuebao_card">
+            <div class="yang_yuebao_header">
+                <span class="yang_yuebao_title">余额宝</span>
+                <span class="yang_yuebao_sub">9亿人都在用 · 资金安全有保障</span>
+            </div>
+            <div class="yang_promo_row">
+                <div class="yang_promo_main">
+                    <img src="image/余额宝内容.png" alt="余额宝补贴">
+                </div>
+                <div class="yang_promo_side">
+                    <img src="image/余额宝内容2.png" alt="理财推荐">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab栏 -->
+        <div class="yang_tabs_row" id="yang_tabs_row">
+            <div class="yang_tab_item active" data-tab="good">理财好品</div>
+            <div class="yang_tab_item" data-tab="service">理财服务</div>
+            <div class="yang_tab_item" data-tab="circle">盘友圈</div>
+        </div>
+
+        <div class="yang_bottom_spacer"></div>
+
+        <!-- 底部导航（iconfont 字体图标，类名以 demo_index.html 实际为准） -->
+        <div class="yang_bottom_nav">
+            <div class="yang_nav_item" data-nav="home">
+                <div class="yang_nav_icon"><i class="iconfont icon-shouye"></i></div>
+                <span class="yang_nav_label">首页</span>
+            </div>
+            <div class="yang_nav_item active" data-nav="finance">
+                <div class="yang_nav_icon"><i class="iconfont icon-licai"></i></div>
+                <span class="yang_nav_label">理财</span>
+            </div>
+            <div class="yang_nav_item" data-nav="video">
+                <div class="yang_nav_icon"><i class="iconfont icon-shipin"></i></div>
+                <span class="yang_nav_label">视频</span>
+            </div>
+            <div class="yang_nav_item" data-nav="message">
+                <div class="yang_nav_icon"><i class="iconfont icon-xiaoxi"></i></div>
+                <span class="yang_nav_label">消息</span>
+            </div>
+            <div class="yang_nav_item" data-nav="mine">
+                <div class="yang_nav_icon"><i class="iconfont icon-wode"></i></div>
+                <span class="yang_nav_label">我的</span>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div class="yang_toast" id="yang_toast"></div>
+    </div>
+
+    <script>
+        /* ========== 作者信息 ========== */
+        /* 学号：24001010531  姓名：杨楠 */
+
+        /* ========== Mock模拟fetch接口 ========== */
+        // 接口1：获取理财应用列表
+        function fetchFinanceApps() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve({
+                        row1: [
+                            { name: '余额宝', icon: 'image/余额宝1.png' },
+                            { name: '定期', icon: 'image/定期.png' },
+                            { name: '稳健理财', icon: 'image/稳健理财.png' },
+                            { name: '黄金', icon: 'image/黄金.png' },
+                            { name: '基金', icon: 'image/基金.png' }
+                        ],
+                        row2: [
+                            { name: '股票', icon: 'image/股票.png' },
+                            { name: '进阶理财', icon: 'image/进阶理财.png' },
+                            { name: '保险', icon: 'image/保险.png' },
+                            { name: '盘友圈', icon: 'image/盘友圈.png' },
+                            { name: '全球投资', icon: 'image/全球投资.png' }
+                        ]
+                    });
+                }, 200);
+            });
+        }
+
+        // 接口2：获取资产数据
+        function fetchAssets() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve({
+                        total: 0.40,
+                        todayProfit: 0.00,
+                        familyInsurance: 2
+                    });
+                }, 200);
+            });
+        }
+
+        // 接口3：获取福利中心信息
+        function fetchWelfare() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve({
+                        title: '福利中心',
+                        checkinReward: '今日签到黄金票+1'
+                    });
+                }, 150);
+            });
+        }
+
+        // 接口4：获取tab内容
+        function fetchTabContent(tab) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    const data = {
+                        good: '为您精选高收益理财产品',
+                        service: '专业理财顾问为您服务',
+                        circle: '看看大家都在买什么'
+                    };
+                    resolve(data[tab] || '');
+                }, 200);
+            });
+        }
+
+        /* ========== 工具函数 ========== */
+        function showToast(text) {
+            const toast = document.getElementById('yang_toast');
+            toast.textContent = text;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1500);
+        }
+
+        /* ========== JS效果1：实时时钟 ========== */
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('yang_time').textContent = h + ':' + m;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        /* ========== JS效果2：渲染应用网格 ========== */
+        function renderApps() {
+            fetchFinanceApps().then(data => {
+                document.getElementById('yang_app_row1').innerHTML = data.row1.map(app => `
+                    <div class="yang_app_item" data-name="${app.name}">
+                        <div class="yang_app_icon">
+                            <img src="${app.icon}" alt="${app.name}">
+                        </div>
+                        <span class="yang_app_label">${app.name}</span>
+                    </div>
+                `).join('');
+
+                document.getElementById('yang_app_row2').innerHTML = data.row2.map(app => `
+                    <div class="yang_app_item" data-name="${app.name}">
+                        <div class="yang_app_icon">
+                            <img src="${app.icon}" alt="${app.name}">
+                        </div>
+                        <span class="yang_app_label">${app.name}</span>
+                    </div>
+                `).join('');
+
+                document.querySelectorAll('.yang_app_item').forEach(item => {
+                    item.addEventListener('click', () => showToast(item.dataset.name));
+                });
+            });
+        }
+
+        /* ========== JS效果3：资产数字滚动动画 ========== */
+        function animateAssets() {
+            fetchAssets().then(data => {
+                const el = document.getElementById('yang_total_asset');
+                let cur = 0;
+                const target = data.total;
+                const step = target / 30;
+                const timer = setInterval(() => {
+                    cur += step;
+                    if (cur >= target) {
+                        cur = target;
+                        clearInterval(timer);
+                    }
+                    el.textContent = cur.toFixed(2);
+                }, 30);
+            });
+        }
+
+        /* ========== JS效果4：Tab切换 ========== */
+        function initTabs() {
+            const tabs = document.querySelectorAll('.yang_tab_item');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    fetchTabContent(tab.dataset.tab).then(msg => showToast(msg));
+                });
+            });
+        }
+
+        /* ========== JS效果5：底部导航切换 ========== */
+        function initBottomNav() {
+            // 页面映射：data-nav -> 页面文件（消息/我的暂无页面，仅提示）
+            const pageMap = {
+                home: 'index.html',
+                finance: 'licai.html',
+                video: 'video.html'
+            };
+            const items = document.querySelectorAll('.yang_nav_item');
+            items.forEach(item => {
+                item.addEventListener('click', () => {
+                    const name = item.dataset.nav;
+                    if (pageMap[name]) {
+                        window.location.href = pageMap[name];
+                    } else {
+                        showToast('切换到：' + item.querySelector('.yang_nav_label').textContent);
+                    }
+                });
+            });
+        }
+
+        /* ========== JS效果6：搜索框点击 ========== */
+        function initSearch() {
+            document.getElementById('yang_search_bar').addEventListener('click', () => {
+                showToast('打开搜索');
+            });
+            document.getElementById('yang_search_icon').addEventListener('click', () => {
+                showToast('打开搜索');
+            });
+            document.getElementById('yang_ai_btn').addEventListener('click', () => {
+                window.location.href = 'ai.html';
+            });
+            document.getElementById('yang_wallet_icon').addEventListener('click', () => {
+                showToast('打开钱包');
+            });
+        }
+
+        /* ========== JS效果7：福利中心点击 ========== */
+        function initWelfare() {
+            document.getElementById('yang_welfare_btn').addEventListener('click', () => {
+                fetchWelfare().then(data => showToast('签到：' + data.checkinReward));
+            });
+            document.getElementById('yang_expand_btn').addEventListener('click', () => {
+                showToast('展开更多资产');
+            });
+        }
+
+        /* ========== JS效果8：补贴按钮 ========== */
+        function initPromo() {
+            document.querySelector('.yang_promo_main').addEventListener('click', () => {
+                showToast('领取1.08元补贴');
+            });
+        }
+
+        /* ========== 初始化 ========== */
+        renderApps();
+        animateAssets();
+        initTabs();
+        initBottomNav();
+        initSearch();
+        initWelfare();
+        initPromo();
+    </script>
+</body>
+</html>
