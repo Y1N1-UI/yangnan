@@ -1,0 +1,8 @@
+node_modules/
+backend/.env
+backend/uploads/yn_kb/*
+!backend/uploads/yn_kb/.gitkeep
+.DS_Store
+*.log
+.screenshots/
+.trae-html-share-packages/
