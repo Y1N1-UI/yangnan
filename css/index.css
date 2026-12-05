@@ -1,7 +1,7 @@
-/* ============================================
- * 24001010531 杨楠 - 支付宝首页样式表
- * ============================================ */
-
+/*
+ * 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-05 | 大模型：DeepSeek-V4-Flash / GLM-5.3-Flash（规范重构）
+ * 说明：支付宝首页样式表
+ */
 /* ========== 全局重置与变量 ========== */
 * {
     margin: 0;
@@ -31,7 +31,7 @@ body {
 }
 
 /* ========== 手机容器 ========== */
-.yang_phone_container {
+.yn_phone_container {
     max-width: 420px;
     margin: 0 auto;
     height: 100vh;
@@ -44,7 +44,7 @@ body {
 }
 
 /* ========== 顶部状态栏 ========== */
-.yang_status_bar {
+.yn_status_bar {
     background: linear-gradient(180deg, var(--yang-pink-start), var(--yang-pink-end));
     padding: 8px 20px 6px;
     display: flex;
@@ -55,12 +55,12 @@ body {
     font-weight: 600;
     flex-shrink: 0;
 }
-.yang_status_right {
+.yn_status_right {
     display: flex;
     align-items: center;
     gap: 6px;
 }
-.yang_battery {
+.yn_battery {
     background: #fff;
     color: #ff6b9d;
     padding: 1px 6px;
@@ -70,17 +70,17 @@ body {
 }
 
 /* ========== 头部搜索区 ========== */
-.yang_header {
+.yn_header {
     background: linear-gradient(180deg, var(--yang-pink-end), #ffe4ec);
     padding: 0 16px 12px;
     flex-shrink: 0;
 }
-.yang_header_top {
+.yn_header_top {
     display: flex;
     align-items: center;
     gap: 8px;
 }
-.yang_city {
+.yn_city {
     color: #fff;
     font-size: 17px;
     font-weight: 600;
@@ -90,12 +90,12 @@ body {
     cursor: pointer;
     white-space: nowrap;
 }
-.yang_city_weather {
+.yn_city_weather {
     color: rgba(255,255,255,0.85);
     font-size: 11px;
     margin-top: 2px;
 }
-.yang_search_box {
+.yn_search_box {
     flex: 1;
     background: #fff;
     border-radius: 20px;
@@ -105,7 +105,7 @@ body {
     padding: 0 14px;
     gap: 8px;
 }
-.yang_search_input {
+.yn_search_input {
     flex: 1;
     border: none;
     outline: none;
@@ -113,7 +113,7 @@ body {
     color: #333;
     background: transparent;
 }
-.yang_search_btn {
+.yn_search_btn {
     color: var(--yang-pink-start);
     font-size: 14px;
     font-weight: 500;
@@ -121,7 +121,7 @@ body {
     border-left: 1px solid #eee;
     padding-left: 10px;
 }
-.yang_add_btn {
+.yn_add_btn {
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -136,29 +136,29 @@ body {
 }
 
 /* ========== 顶部四大入口 ========== */
-.yang_top_actions {
+.yn_top_actions {
     display: flex;
     justify-content: space-around;
     padding: 14px 0 6px;
 }
-.yang_action_item {
+.yn_action_item {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
     cursor: pointer;
 }
-.yang_action_icon {
+.yn_action_icon {
     width: 38px;
     height: 38px;
     position: relative;
 }
-.yang_action_icon img {
+.yn_action_icon img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
-.yang_action_dot {
+.yn_action_dot {
     position: absolute;
     top: -2px;
     right: -2px;
@@ -167,28 +167,28 @@ body {
     background: #ff4d4f;
     border-radius: 50%;
 }
-.yang_action_label {
+.yn_action_label {
     color: #fff;
     font-size: 13px;
 }
 
 /* ========== 应用网格 ========== */
-.yang_app_grid {
+.yn_app_grid {
     background: #fff;
     margin: 8px 12px;
     border-radius: var(--yang-radius);
     padding: 12px 8px 8px;
     flex-shrink: 0;
 }
-.yang_app_row {
+.yn_app_row {
     display: flex;
     justify-content: space-around;
     margin-bottom: 12px;
 }
-.yang_app_row:last-of-type {
+.yn_app_row:last-of-type {
     margin-bottom: 4px;
 }
-.yang_app_item {
+.yn_app_item {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -196,26 +196,26 @@ body {
     cursor: pointer;
     position: relative;
 }
-.yang_app_icon {
+.yn_app_icon {
     width: 40px;
     height: 40px;
     position: relative;
 }
-.yang_app_icon img {
+.yn_app_icon img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     border-radius: 8px;
 }
-.yang_app_label {
+.yn_app_label {
     font-size: 11px;
     color: #333;
 }
-.yang_app_sub {
+.yn_app_sub {
     font-size: 10px;
     color: var(--yang-primary);
 }
-.yang_badge_small {
+.yn_badge_small {
     position: absolute;
     bottom: -2px;
     right: -4px;
@@ -225,7 +225,7 @@ body {
     padding: 1px 4px;
     border-radius: 8px;
 }
-.yang_badge_hot {
+.yn_badge_hot {
     position: absolute;
     top: -8px;
     right: -12px;
@@ -236,39 +236,39 @@ body {
     border-radius: 10px;
     white-space: nowrap;
 }
-.yang_page_dots {
+.yn_page_dots {
     display: flex;
     justify-content: center;
     gap: 6px;
     margin-top: 4px;
 }
-.yang_dot {
+.yn_dot {
     width: 5px;
     height: 5px;
     border-radius: 50%;
     background: #ddd;
 }
-.yang_dot.active {
+.yn_dot.active {
     background: var(--yang-primary);
     width: 14px;
     border-radius: 3px;
 }
 
 /* ========== 常用功能区 ========== */
-.yang_common_section {
+.yn_common_section {
     background: #fff;
     margin: 0 12px 8px;
     border-radius: var(--yang-radius);
     padding: 12px 12px 10px;
     flex-shrink: 0;
 }
-.yang_common_header {
+.yn_common_header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 8px;
 }
-.yang_common_title {
+.yn_common_title {
     background: linear-gradient(90deg, #1677ff, #69b1ff);
     color: #fff;
     font-size: 12px;
@@ -276,7 +276,7 @@ body {
     border-radius: 0 8px 8px 0;
     margin: -12px 0 0 -12px;
 }
-.yang_common_all {
+.yn_common_all {
     font-size: 13px;
     color: #666;
     cursor: pointer;
@@ -284,50 +284,50 @@ body {
     align-items: center;
     gap: 4px;
 }
-.yang_common_list {
+.yn_common_list {
     display: flex;
     justify-content: space-around;
 }
-.yang_common_item {
+.yn_common_item {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 6px;
     cursor: pointer;
 }
-.yang_common_icon {
+.yn_common_icon {
     width: 36px;
     height: 36px;
 }
-.yang_common_icon img {
+.yn_common_icon img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
-.yang_common_label {
+.yn_common_label {
     font-size: 12px;
     color: #333;
 }
 
 /* ========== 最近消息 ========== */
-.yang_message_section {
+.yn_message_section {
     background: #fff;
     margin: 0 12px 8px;
     border-radius: var(--yang-radius);
     padding: 12px 14px;
     flex-shrink: 0;
 }
-.yang_message_header {
+.yn_message_header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 6px;
 }
-.yang_message_title {
+.yn_message_title {
     font-size: 15px;
     font-weight: 600;
 }
-.yang_message_count {
+.yn_message_count {
     font-size: 13px;
     color: #666;
     display: flex;
@@ -335,56 +335,56 @@ body {
     gap: 6px;
     cursor: pointer;
 }
-.yang_msg_red {
+.yn_msg_red {
     width: 7px;
     height: 7px;
     background: #ff4d4f;
     border-radius: 50%;
 }
-.yang_msg_item {
+.yn_msg_item {
     display: flex;
     align-items: center;
     padding: 6px 0;
     gap: 8px;
     cursor: pointer;
 }
-.yang_msg_avatar {
+.yn_msg_avatar {
     width: 24px;
     height: 24px;
     flex-shrink: 0;
 }
-.yang_msg_avatar img {
+.yn_msg_avatar img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
-.yang_msg_content {
+.yn_msg_content {
     flex: 1;
     display: flex;
     align-items: baseline;
     gap: 6px;
     min-width: 0;
 }
-.yang_msg_sender {
+.yn_msg_sender {
     font-size: 13px;
     font-weight: 500;
     flex-shrink: 0;
 }
-.yang_msg_text {
+.yn_msg_text {
     font-size: 13px;
     color: #333;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-.yang_msg_time {
+.yn_msg_time {
     font-size: 11px;
     color: #bbb;
     flex-shrink: 0;
 }
 
 /* ========== 为你推荐 ========== */
-.yang_recommend_tabs {
+.yn_recommend_tabs {
     display: flex;
     background: linear-gradient(180deg, #e8f4ff, #f5f6f8);
     margin: 0 12px;
@@ -393,7 +393,7 @@ body {
     gap: 20px;
     flex-shrink: 0;
 }
-.yang_tab_item {
+.yn_tab_item {
     font-size: 15px;
     color: #666;
     padding-bottom: 8px;
@@ -401,11 +401,11 @@ body {
     position: relative;
     font-weight: 500;
 }
-.yang_tab_item.active {
+.yn_tab_item.active {
     color: #333;
     font-weight: 700;
 }
-.yang_tab_item.active::after {
+.yn_tab_item.active::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -416,7 +416,7 @@ body {
     background: var(--yang-primary);
     border-radius: 2px;
 }
-.yang_tab_badge {
+.yn_tab_badge {
     background: #ff6b9d;
     color: #fff;
     font-size: 10px;
@@ -424,10 +424,10 @@ body {
     border-radius: 4px;
     margin-left: 4px;
 }
-.yang_tab_hot {
+.yn_tab_hot {
     color: #ff4d4f;
 }
-.yang_recommend_content {
+.yn_recommend_content {
     display: flex;
     gap: 10px;
     padding: 8px 12px;
@@ -436,21 +436,21 @@ body {
     flex: 1;
     min-height: 0;
 }
-.yang_rec_card {
+.yn_rec_card {
     min-width: 190px;
     border-radius: 10px;
     overflow: hidden;
     background: #fff;
     flex-shrink: 0;
 }
-.yang_rec_card img {
+.yn_rec_card img {
     width: 100%;
     height: 170px;
     object-fit: cover;
 }
 
 /* ========== 底部导航 ========== */
-.yang_bottom_nav {
+.yn_bottom_nav {
     position: fixed;
     bottom: 0;
     left: 50%;
@@ -465,7 +465,7 @@ body {
     z-index: 100;
     flex-shrink: 0;
 }
-.yang_nav_item {
+.yn_nav_item {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -473,23 +473,23 @@ body {
     cursor: pointer;
     position: relative;
 }
-.yang_nav_icon {
+.yn_nav_icon {
     width: 24px;
     height: 24px;
 }
-.yang_nav_icon img {
+.yn_nav_icon img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
-.yang_nav_label {
+.yn_nav_label {
     font-size: 10px;
     color: #666;
 }
-.yang_nav_item.active .yang_nav_label {
+.yn_nav_item.active .yn_nav_label {
     color: var(--yang-primary);
 }
-.yang_nav_badge {
+.yn_nav_badge {
     position: absolute;
     top: -4px;
     right: -8px;
@@ -504,7 +504,7 @@ body {
     justify-content: center;
     padding: 0 4px;
 }
-.yang_nav_round {
+.yn_nav_round {
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -519,7 +519,7 @@ body {
 }
 
 /* ========== Toast ========== */
-.yang_toast {
+.yn_toast {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -534,15 +534,15 @@ body {
     pointer-events: none;
     transition: opacity 0.3s;
 }
-.yang_toast.show {
+.yn_toast.show {
     opacity: 1;
 }
-.yang_bottom_spacer {
+.yn_bottom_spacer {
     height: 60px;
     flex-shrink: 0;
 }
 /* ========== 字体图标（iconfont）下导航 ========== */
-.yang_nav_icon .iconfont {
+.yn_nav_icon .iconfont {
     display: block;
     font-size: 22px;
     line-height: 24px;
@@ -550,6 +550,6 @@ body {
     font-style: normal;
     text-align: center;
 }
-.yang_nav_item.active .yang_nav_icon .iconfont {
+.yn_nav_item.active .yn_nav_icon .iconfont {
     color: var(--yang-primary);
 }

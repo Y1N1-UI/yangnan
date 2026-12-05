@@ -1,7 +1,7 @@
-/* ============================================
- * 24001010531 杨楠 - 支付宝理财页样式表
- * ============================================ */
-
+/*
+ * 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-05 | 大模型：DeepSeek-V4-Flash / GLM-5.3-Flash（规范重构）
+ * 说明：支付宝理财页样式表
+ */
 /* ========== 全局重置与变量 ========== */
 * {
     margin: 0;
@@ -31,7 +31,7 @@ body {
 }
 
 /* ========== 手机容器 ========== */
-.yang_phone_container {
+.yn_phone_container {
     max-width: 420px;
     margin: 0 auto;
     height: 100vh;
@@ -44,13 +44,13 @@ body {
 }
 
 /* ========== 顶部蓝色头部 ========== */
-.yang_blue_header {
+.yn_blue_header {
     background: linear-gradient(180deg, var(--yang-blue-start), var(--yang-blue-end));
     flex-shrink: 0;
 }
 
 /* ========== 状态栏 ========== */
-.yang_status_bar {
+.yn_status_bar {
     padding: 8px 20px 6px;
     display: flex;
     justify-content: space-between;
@@ -59,12 +59,12 @@ body {
     font-size: 15px;
     font-weight: 600;
 }
-.yang_status_right {
+.yn_status_right {
     display: flex;
     align-items: center;
     gap: 6px;
 }
-.yang_battery {
+.yn_battery {
     background: #34c759;
     color: #fff;
     padding: 1px 6px;
@@ -74,24 +74,24 @@ body {
 }
 
 /* ========== 搜索栏 ========== */
-.yang_search_row {
+.yn_search_row {
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 8px 16px;
 }
-.yang_ai_avatar {
+.yn_ai_avatar {
     width: 36px;
     height: 36px;
     flex-shrink: 0;
     cursor: pointer;
 }
-.yang_ai_avatar img {
+.yn_ai_avatar img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
-.yang_search_bar {
+.yn_search_bar {
     flex: 1;
     background: #fff;
     border-radius: 20px;
@@ -103,52 +103,52 @@ body {
     color: #999;
     cursor: pointer;
 }
-.yang_search_bar .highlight {
+.yn_search_bar .highlight {
     color: #ff4d4f;
 }
-.yang_top_icon {
+.yn_top_icon {
     width: 24px;
     height: 24px;
     cursor: pointer;
 }
-.yang_top_icon img {
+.yn_top_icon img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
 /* ========== 资产概览区 ========== */
-.yang_assets_row {
+.yn_assets_row {
     display: flex;
     padding: 10px 16px 16px;
     color: #fff;
 }
-.yang_asset_col {
+.yn_asset_col {
     flex: 1;
 }
-.yang_asset_label {
+.yn_asset_label {
     font-size: 12px;
     opacity: 0.85;
     display: flex;
     align-items: center;
     gap: 4px;
 }
-.yang_asset_label img {
+.yn_asset_label img {
     width: 16px;
     height: 16px;
     opacity: 0.9;
 }
-.yang_asset_value {
+.yn_asset_value {
     font-size: 32px;
     font-weight: 700;
     margin-top: 2px;
 }
-.yang_asset_value small {
+.yn_asset_value small {
     font-size: 14px;
     font-weight: 400;
     opacity: 0.8;
 }
-.yang_asset_badge {
+.yn_asset_badge {
     display: inline-block;
     background: rgba(255,255,255,0.25);
     font-size: 10px;
@@ -157,7 +157,7 @@ body {
     margin-left: 4px;
     vertical-align: middle;
 }
-.yang_expand_arrow {
+.yn_expand_arrow {
     text-align: center;
     color: rgba(255,255,255,0.8);
     font-size: 14px;
@@ -166,7 +166,7 @@ body {
 }
 
 /* ========== 福利中心 ========== */
-.yang_welfare_bar {
+.yn_welfare_bar {
     margin: 0 12px;
     background: linear-gradient(90deg, #1a5fb4, #2a7fd6);
     border-radius: 12px 12px 0 0;
@@ -175,12 +175,12 @@ body {
     justify-content: space-between;
     align-items: center;
 }
-.yang_welfare_title {
+.yn_welfare_title {
     color: #ffd700;
     font-size: 15px;
     font-weight: 700;
 }
-.yang_welfare_right {
+.yn_welfare_right {
     display: flex;
     align-items: center;
     gap: 4px;
@@ -193,108 +193,108 @@ body {
 }
 
 /* ========== 应用网格卡片 ========== */
-.yang_app_card {
+.yn_app_card {
     background: #fff;
     margin: 0 12px;
     padding: 16px 8px 10px;
 }
-.yang_app_row {
+.yn_app_row {
     display: flex;
     justify-content: space-around;
     margin-bottom: 14px;
 }
-.yang_app_row:last-of-type {
+.yn_app_row:last-of-type {
     margin-bottom: 4px;
 }
-.yang_app_item {
+.yn_app_item {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 6px;
     cursor: pointer;
 }
-.yang_app_icon {
+.yn_app_icon {
     width: 42px;
     height: 42px;
 }
-.yang_app_icon img {
+.yn_app_icon img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
-.yang_app_label {
+.yn_app_label {
     font-size: 12px;
     color: #333;
 }
-.yang_page_dots {
+.yn_page_dots {
     display: flex;
     justify-content: center;
     gap: 5px;
     margin-top: 6px;
 }
-.yang_dot {
+.yn_dot {
     width: 5px;
     height: 5px;
     border-radius: 50%;
     background: #ddd;
 }
-.yang_dot.active {
+.yn_dot.active {
     background: var(--yang-primary);
     width: 14px;
     border-radius: 3px;
 }
 
 /* ========== 余额宝推荐卡片 ========== */
-.yang_yuebao_card {
+.yn_yuebao_card {
     background: #fff;
     margin: 8px 12px;
     border-radius: var(--yang-radius);
     padding: 14px;
     flex-shrink: 0;
 }
-.yang_yuebao_header {
+.yn_yuebao_header {
     display: flex;
     align-items: baseline;
     gap: 8px;
     margin-bottom: 10px;
 }
-.yang_yuebao_title {
+.yn_yuebao_title {
     font-size: 18px;
     font-weight: 700;
 }
-.yang_yuebao_sub {
+.yn_yuebao_sub {
     font-size: 12px;
     color: #999;
 }
-.yang_promo_row {
+.yn_promo_row {
     display: flex;
     gap: 10px;
     overflow-x: auto;
 }
-.yang_promo_main {
+.yn_promo_main {
     flex: 1;
     min-width: 220px;
     border-radius: 12px;
     overflow: hidden;
     position: relative;
 }
-.yang_promo_main img {
+.yn_promo_main img {
     width: 100%;
     display: block;
 }
-.yang_promo_side {
+.yn_promo_side {
     min-width: 120px;
     border-radius: 12px;
     overflow: hidden;
 }
-.yang_promo_side img {
+.yn_promo_side img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
 /* ========== Tab栏 ========== */
-.yang_tabs_row {
+.yn_tabs_row {
     display: flex;
     margin: 8px 12px 0;
     background: #e8f0fc;
@@ -303,7 +303,7 @@ body {
     gap: 24px;
     flex-shrink: 0;
 }
-.yang_tab_item {
+.yn_tab_item {
     font-size: 16px;
     color: #666;
     padding-bottom: 8px;
@@ -311,11 +311,11 @@ body {
     position: relative;
     font-weight: 500;
 }
-.yang_tab_item.active {
+.yn_tab_item.active {
     color: #333;
     font-weight: 700;
 }
-.yang_tab_item.active::after {
+.yn_tab_item.active::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -328,7 +328,7 @@ body {
 }
 
 /* ========== 底部导航 ========== */
-.yang_bottom_nav {
+.yn_bottom_nav {
     position: fixed;
     bottom: 0;
     left: 50%;
@@ -343,31 +343,31 @@ body {
     z-index: 100;
     flex-shrink: 0;
 }
-.yang_nav_item {
+.yn_nav_item {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2px;
     cursor: pointer;
 }
-.yang_nav_icon {
+.yn_nav_icon {
     width: 24px;
     height: 24px;
 }
-.yang_nav_icon img {
+.yn_nav_icon img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
-.yang_nav_label {
+.yn_nav_label {
     font-size: 10px;
     color: #666;
 }
-.yang_nav_item.active .yang_nav_label {
+.yn_nav_item.active .yn_nav_label {
     color: var(--yang-primary);
     font-weight: 600;
 }
-.yang_nav_round {
+.yn_nav_round {
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -382,7 +382,7 @@ body {
 }
 
 /* ========== Toast ========== */
-.yang_toast {
+.yn_toast {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -397,15 +397,15 @@ body {
     pointer-events: none;
     transition: opacity 0.3s;
 }
-.yang_toast.show {
+.yn_toast.show {
     opacity: 1;
 }
-.yang_bottom_spacer {
+.yn_bottom_spacer {
     height: 60px;
     flex-shrink: 0;
 }
 /* ========== 字体图标（iconfont）下导航 ========== */
-.yang_nav_icon .iconfont {
+.yn_nav_icon .iconfont {
     display: block;
     font-size: 22px;
     line-height: 24px;
@@ -413,6 +413,6 @@ body {
     font-style: normal;
     text-align: center;
 }
-.yang_nav_item.active .yang_nav_icon .iconfont {
+.yn_nav_item.active .yn_nav_icon .iconfont {
     color: var(--yang-primary);
 }
