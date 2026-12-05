@@ -162,7 +162,13 @@ CREATE TABLE yn_chat_messages (
 
 INSERT INTO yn_chat_sessions (yn_id, yn_title, yn_provider, yn_summary, yn_summary_upto_id) VALUES
 (1, '余额宝收益怎么算', 'siliconflow', '', 0),
-(2, '花呗逾期影响', 'siliconflow', '用户咨询花呗还款与逾期影响，已说明 1-3 天宽限期规则。', 10);
+(2, '花呗逾期影响', 'siliconflow', '用户咨询花呗还款与逾期影响，已说明 1-3 天宽限期规则。', 10),
+(3, '转账到银行卡多久到账', 'siliconflow', '', 0),
+(4, '免密支付怎么关闭', 'siliconflow', '', 0),
+(5, '生活缴费记录查询', 'qiniu', '', 0),
+(6, '防止电信诈骗提醒', 'siliconflow', '', 0),
+(7, '借呗额度与利率', 'qiniu', '', 0),
+(8, '余额宝自动转入设置', 'qiniu', '', 0);
 
 INSERT INTO yn_chat_messages (yn_id, yn_session_id, yn_role, yn_content, yn_provider) VALUES
 (1, 1, 'user', '余额宝的收益是怎么计算的？', NULL),
@@ -174,7 +180,19 @@ INSERT INTO yn_chat_messages (yn_id, yn_session_id, yn_role, yn_content, yn_prov
 (7, 2, 'user', '逾期费用怎么算？', NULL),
 (8, 2, 'assistant', '逾期费用按当期未还金额与逾期天数计算，具体费率在花呗账单页面会明确展示。建议尽快在「花呗-我的账单」还款，避免影响信用。', 'siliconflow'),
 (9, 2, 'user', '还款日是哪天？', NULL),
-(10, 2, 'assistant', '还款日与账单日由系统在开通时确定，可在「花呗-我的账单」查看本期账单日、还款日和应还金额。', 'siliconflow');
+(10, 2, 'assistant', '还款日与账单日由系统在开通时确定，可在「花呗-我的账单」查看本期账单日、还款日和应还金额。', 'siliconflow'),
+(11, 3, 'user', '转账到银行卡多久到账？', NULL),
+(12, 3, 'assistant', '转出到银行卡分快速到账与普通到账：快速到账一般 2 小时内，普通到账次日到账，具体额度与时效以支付宝页面显示为准。', 'siliconflow'),
+(13, 4, 'user', '免密支付在哪里关闭？', NULL),
+(14, 4, 'assistant', '可在「我的 - 支付设置 - 免密支付/自动扣款」中选择对应服务关闭，关闭后该服务再次扣款需要重新验证，以页面显示为准。', 'siliconflow'),
+(15, 5, 'user', '帮我查一下这个月的水电缴费记录', NULL),
+(16, 5, 'assistant', '打开「生活缴费」-「缴费记录」即可查看本月水电燃气缴费明细，金额与状态以账单页显示为准。', 'qiniu'),
+(17, 6, 'user', '有人冒充客服让我转账到安全账户怎么办？', NULL),
+(18, 6, 'assistant', '这是典型的电信诈骗话术，请勿转账。官方客服不会要求转账到“安全账户”，可拨打 95188 核实并举报。', 'siliconflow'),
+(19, 7, 'user', '借呗的额度和利率是多少？', NULL),
+(20, 7, 'assistant', '借呗额度与日利率由系统按信用情况评估，每个人不同，具体以「借呗」页面展示为准，请理性借贷。', 'qiniu'),
+(21, 8, 'user', '余额宝可以设置工资自动转入吗？', NULL),
+(22, 8, 'assistant', '可以在余额宝的「笔笔攒/自动转入」功能中设置 payday 自动转入计划，金额与周期可自定义，以页面功能显示为准。', 'qiniu');
 
 -- ---------------------------------------------------------------------
 -- 6. 智能账单记录表（结构化输出入库）

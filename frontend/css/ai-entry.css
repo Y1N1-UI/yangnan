@@ -1,21 +1,23 @@
-/* 24001010531 杨楠 - 首页/视频页 AI 入口样式（共享） */
-
+/*
+ * 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-05 | 大模型：DeepSeek-V4-Flash / GLM-5.3-Flash（规范重构）
+ * 说明：首页/视频页 AI 入口样式（共享）
+ */
 /* 首页内容可滚动，避免新增 AI 入口后底部推荐被遮挡 */
-.yang_phone_container.yang_scroll_page {
+.yn_phone_container.yn_scroll_page {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     padding-bottom: 72px;
 }
-.yang_phone_container.yang_scroll_page::-webkit-scrollbar { display: none; }
+.yn_phone_container.yn_scroll_page::-webkit-scrollbar { display: none; }
 /* 推荐卡片保持完整高度，避免 flex 被压缩成空白 */
-.yang_phone_container.yang_scroll_page .yang_recommend_content {
+.yn_phone_container.yn_scroll_page .yn_recommend_content {
     flex: 0 0 186px;
     min-height: 186px;
 }
 
 /* ========== 首页 AI 入口（共享样式） ========== */
-.yang_ai_banner {
+.yn_ai_banner {
     margin: 8px 12px 0;
     background: linear-gradient(120deg, #1677ff 0%, #3f8dff 60%, #7bb7ff 100%);
     border-radius: 14px;
@@ -31,7 +33,7 @@
     box-shadow: 0 6px 16px rgba(22, 119, 255, 0.25);
 }
 
-.yang_ai_banner::after {
+.yn_ai_banner::after {
     content: "";
     position: absolute;
     right: -20px;
@@ -42,7 +44,7 @@
     background: rgba(255, 255, 255, 0.14);
 }
 
-.yang_ai_banner_icon {
+.yn_ai_banner_icon {
     width: 40px;
     height: 40px;
     border-radius: 12px;
@@ -53,13 +55,13 @@
     flex-shrink: 0;
 }
 
-.yang_ai_banner_icon img {
+.yn_ai_banner_icon img {
     width: 30px;
     height: 30px;
     object-fit: contain;
 }
 
-.yang_ai_banner_text {
+.yn_ai_banner_text {
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -67,7 +69,7 @@
     min-width: 0;
 }
 
-.yang_ai_banner_title {
+.yn_ai_banner_title {
     font-size: 14px;
     font-weight: 700;
     display: flex;
@@ -75,7 +77,7 @@
     gap: 6px;
 }
 
-.yang_ai_banner_title .yang_ai_badge {
+.yn_ai_banner_title .yn_ai_badge {
     font-size: 8px;
     font-weight: 500;
     background: rgba(255, 255, 255, 0.22);
@@ -83,12 +85,12 @@
     border-radius: 8px;
 }
 
-.yang_ai_banner_desc {
+.yn_ai_banner_desc {
     font-size: 10px;
     color: rgba(255, 255, 255, 0.82);
 }
 
-.yang_ai_banner_go {
+.yn_ai_banner_go {
     font-size: 11px;
     background: #fff;
     color: #1677ff;
@@ -99,7 +101,7 @@
 }
 
 /* 视频页顶栏 AI 按钮 */
-.yang_ai_top_btn {
+.yn_ai_top_btn {
     width: 28px;
     height: 28px;
     border: none;
@@ -109,7 +111,7 @@
     padding: 0;
 }
 
-.yang_ai_top_btn img {
+.yn_ai_top_btn img {
     width: 100%;
     height: 100%;
     object-fit: contain;

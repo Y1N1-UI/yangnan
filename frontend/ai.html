@@ -1,79 +1,80 @@
 <!DOCTYPE html>
+<!-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-05 | 大模型：DeepSeek-V4-Flash / GLM-5.3-Flash（规范重构） -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>24001010531 杨楠 - 支付宝 AI 管家</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
-    <link rel="stylesheet" href="font/iconfont.css">
+    <link rel="icon" href="data:images/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
+    <link rel="stylesheet" href="fonts/iconfont.css">
     <link rel="stylesheet" href="css/ai.css">
 </head>
 <body>
-<div class="ai_container" id="ai_container">
+<div class="yn_ai_container" id="yn_ai_container">
 
     <!-- 顶部状态栏与标题 -->
-    <div class="ai_top">
-        <div class="ai_status_bar">
-            <span id="ai_time">15:21</span>
-            <div class="ai_status_right">
+    <div class="yn_ai_top">
+        <div class="yn_ai_status_bar">
+            <span id="yn_ai_time">15:21</span>
+            <div class="yn_ai_status_right">
                 <span>5G</span>
                 <svg width="18" height="14" viewBox="0 0 18 14" fill="white"><rect x="0" y="10" width="3" height="4" rx="0.5"/><rect x="5" y="7" width="3" height="7" rx="0.5"/><rect x="10" y="4" width="3" height="10" rx="0.5"/><rect x="15" y="0" width="3" height="14" rx="0.5"/></svg>
-                <span class="ai_battery">86</span>
+                <span class="yn_ai_battery">86</span>
             </div>
         </div>
-        <div class="ai_header">
-            <button class="ai_icon_btn" id="ai_back_btn" title="返回">‹</button>
-            <div class="ai_header_title">
-                <div class="ai_header_name">AI 管家 <span class="ai_offical_tag">课程演示</span></div>
-                <div class="ai_header_sub">支付宝里的智能生活助手</div>
+        <div class="yn_ai_header">
+            <button class="yn_ai_icon_btn" id="yn_ai_back_btn" title="返回">‹</button>
+            <div class="yn_ai_header_title">
+                <div class="yn_ai_header_name">AI 管家 <span class="yn_ai_offical_tag">课程演示</span></div>
+                <div class="yn_ai_header_sub">支付宝里的智能生活助手</div>
             </div>
-            <div class="ai_header_right">
-                <div class="ai_provider_switch" id="ai_provider_switch">
-                    <button class="ai_provider_btn active" data-provider="siliconflow">DeepSeek</button>
-                    <button class="ai_provider_btn" data-provider="qiniu">Qwen</button>
+            <div class="yn_ai_header_right">
+                <div class="yn_ai_provider_switch" id="yn_ai_provider_switch">
+                    <button class="yn_ai_provider_btn active" data-provider="siliconflow">DeepSeek</button>
+                    <button class="yn_ai_provider_btn" data-provider="qiniu">Qwen</button>
                 </div>
-                <button class="ai_icon_btn" id="ai_new_chat" title="新对话">＋</button>
+                <button class="yn_ai_icon_btn" id="yn_ai_new_chat" title="新对话">＋</button>
             </div>
         </div>
     </div>
 
     <!-- 对话区 -->
-    <div class="ai_chat" id="ai_chat">
-        <div class="ai_welcome" id="ai_welcome">
-            <div class="ai_welcome_top">
-                <div class="ai_robot"><img src="image/ai.png" alt="AI"></div>
+    <div class="yn_ai_chat" id="yn_ai_chat">
+        <div class="yn_ai_welcome" id="yn_ai_welcome">
+            <div class="yn_ai_welcome_top">
+                <div class="yn_ai_robot"><img src="images/ai.png" alt="AI"></div>
                 <div>
-                    <div class="ai_welcome_title">你好，我是支付宝 AI 管家</div>
-                    <div class="ai_welcome_desc">可以问我账单、花呗、转账、缴费和账户安全问题；也可以直接使用下面的工具。</div>
+                    <div class="yn_ai_welcome_title">你好，我是支付宝 AI 管家</div>
+                    <div class="yn_ai_welcome_desc">可以问我账单、花呗、转账、缴费和账户安全问题；也可以直接使用下面的工具。</div>
                 </div>
             </div>
-            <div class="ai_skill_grid">
-                <div class="ai_skill_item" data-skill="bill">
-                    <div class="ai_skill_icon blue">🧾</div>
-                    <div class="ai_skill_text">
-                        <span class="ai_skill_name">智能账单</span>
-                        <span class="ai_skill_desc">口语记账转结构化</span>
+            <div class="yn_ai_skill_grid">
+                <div class="yn_ai_skill_item" data-skill="bill">
+                    <div class="yn_ai_skill_icon blue">🧾</div>
+                    <div class="yn_ai_skill_text">
+                        <span class="yn_ai_skill_name">智能账单</span>
+                        <span class="yn_ai_skill_desc">口语记账转结构化</span>
                     </div>
                 </div>
-                <div class="ai_skill_item" data-skill="kb">
-                    <div class="ai_skill_icon green">📚</div>
-                    <div class="ai_skill_text">
-                        <span class="ai_skill_name">帮助中心</span>
-                        <span class="ai_skill_desc">知识库检索问答</span>
+                <div class="yn_ai_skill_item" data-skill="kb">
+                    <div class="yn_ai_skill_icon green">📚</div>
+                    <div class="yn_ai_skill_text">
+                        <span class="yn_ai_skill_name">帮助中心</span>
+                        <span class="yn_ai_skill_desc">知识库检索问答</span>
                     </div>
                 </div>
-                <div class="ai_skill_item" data-skill="image">
-                    <div class="ai_skill_icon orange">📷</div>
-                    <div class="ai_skill_text">
-                        <span class="ai_skill_name">票据识别</span>
-                        <span class="ai_skill_desc">小票截图转 JSON</span>
+                <div class="yn_ai_skill_item" data-skill="image">
+                    <div class="yn_ai_skill_icon orange">📷</div>
+                    <div class="yn_ai_skill_text">
+                        <span class="yn_ai_skill_name">票据识别</span>
+                        <span class="yn_ai_skill_desc">小票截图转 JSON</span>
                     </div>
                 </div>
-                <div class="ai_skill_item" data-skill="speech">
-                    <div class="ai_skill_icon purple">🎤</div>
-                    <div class="ai_skill_text">
-                        <span class="ai_skill_name">语音指令</span>
-                        <span class="ai_skill_desc">说一句话办一件事</span>
+                <div class="yn_ai_skill_item" data-skill="speech">
+                    <div class="yn_ai_skill_icon purple">🎤</div>
+                    <div class="yn_ai_skill_text">
+                        <span class="yn_ai_skill_name">语音指令</span>
+                        <span class="yn_ai_skill_desc">说一句话办一件事</span>
                     </div>
                 </div>
             </div>
@@ -82,169 +83,169 @@
     </div>
 
     <!-- 快捷问题 -->
-    <div class="ai_quick" id="ai_quick">
-        <div class="ai_quick_chip" data-q="花呗逾期一天会上征信吗？">花呗逾期影响</div>
-        <div class="ai_quick_chip" data-q="余额宝的收益怎么计算？">余额宝收益</div>
-        <div class="ai_quick_chip" data-q="转账到银行卡多久能到账？">转账到账时间</div>
-        <div class="ai_quick_chip" data-q="怎么关闭免密支付？">免密支付</div>
-        <div class="ai_quick_chip" data-q="收到自称客服的电话让我转账，是诈骗吗？">防骗提醒</div>
+    <div class="yn_ai_quick" id="yn_ai_quick">
+        <div class="yn_ai_quick_chip" data-q="花呗逾期一天会上征信吗？">花呗逾期影响</div>
+        <div class="yn_ai_quick_chip" data-q="余额宝的收益怎么计算？">余额宝收益</div>
+        <div class="yn_ai_quick_chip" data-q="转账到银行卡多久能到账？">转账到账时间</div>
+        <div class="yn_ai_quick_chip" data-q="怎么关闭免密支付？">免密支付</div>
+        <div class="yn_ai_quick_chip" data-q="收到自称客服的电话让我转账，是诈骗吗？">防骗提醒</div>
     </div>
 
     <!-- 输入栏 -->
-    <div class="ai_input_bar">
-        <button class="ai_tool_btn" id="ai_tool_btn" title="工具箱">＋</button>
-        <textarea class="ai_input" id="ai_input" rows="1" placeholder="问我账单、花呗、转账、缴费……"></textarea>
-        <button class="ai_send_btn" id="ai_send_btn">发送</button>
+    <div class="yn_ai_input_bar">
+        <button class="yn_ai_tool_btn" id="yn_ai_tool_btn" title="工具箱">＋</button>
+        <textarea class="yn_ai_input" id="yn_ai_input" rows="1" placeholder="问我账单、花呗、转账、缴费……"></textarea>
+        <button class="yn_ai_send_btn" id="yn_ai_send_btn">发送</button>
     </div>
 
     <!-- 工具箱遮罩与弹层 -->
-    <div class="ai_mask" id="ai_mask"></div>
-    <div class="ai_toolbox" id="ai_toolbox">
-        <div class="ai_toolbox_handle"></div>
-        <div class="ai_toolbox_title">AI 工具箱</div>
-        <div class="ai_toolbox_grid">
-            <div class="ai_toolbox_item" data-skill="bill">
-                <div class="ai_skill_icon blue">🧾</div><span>智能账单</span>
+    <div class="yn_ai_mask" id="yn_ai_mask"></div>
+    <div class="yn_ai_toolbox" id="yn_ai_toolbox">
+        <div class="yn_ai_toolbox_handle"></div>
+        <div class="yn_ai_toolbox_title">AI 工具箱</div>
+        <div class="yn_ai_toolbox_grid">
+            <div class="yn_ai_toolbox_item" data-skill="bill">
+                <div class="yn_ai_skill_icon blue">🧾</div><span>智能账单</span>
             </div>
-            <div class="ai_toolbox_item" data-skill="kb">
-                <div class="ai_skill_icon green">📚</div><span>帮助中心</span>
+            <div class="yn_ai_toolbox_item" data-skill="kb">
+                <div class="yn_ai_skill_icon green">📚</div><span>帮助中心</span>
             </div>
-            <div class="ai_toolbox_item" data-skill="image">
-                <div class="ai_skill_icon orange">📷</div><span>票据识别</span>
+            <div class="yn_ai_toolbox_item" data-skill="image">
+                <div class="yn_ai_skill_icon orange">📷</div><span>票据识别</span>
             </div>
-            <div class="ai_toolbox_item" data-skill="speech">
-                <div class="ai_skill_icon purple">🎤</div><span>语音指令</span>
+            <div class="yn_ai_toolbox_item" data-skill="speech">
+                <div class="yn_ai_skill_icon purple">🎤</div><span>语音指令</span>
             </div>
         </div>
     </div>
 
     <!-- ========== 智能账单面板 ========== -->
-    <div class="ai_panel" id="ai_panel_bill">
-        <div class="ai_panel_top">
-            <div class="ai_panel_status"><span class="ai_panel_time">15:21</span><span>5G · 86</span></div>
-            <div class="ai_panel_head">
-                <button class="ai_icon_btn ai_panel_back" data-panel="bill">‹</button>
-                <span class="ai_panel_title">智能账单</span>
-                <span class="ai_sub">Harness 结构化输出</span>
+    <div class="yn_ai_panel" id="yn_ai_panel_bill">
+        <div class="yn_ai_panel_top">
+            <div class="yn_ai_panel_status"><span class="yn_ai_panel_time">15:21</span><span>5G · 86</span></div>
+            <div class="yn_ai_panel_head">
+                <button class="yn_ai_icon_btn yn_ai_panel_back" data-panel="bill">‹</button>
+                <span class="yn_ai_panel_title">智能账单</span>
+                <span class="yn_ai_sub">Harness 结构化输出</span>
             </div>
         </div>
-        <div class="ai_panel_body">
-            <div class="ai_card">
-                <div class="ai_card_title">用一句话记账 <span class="ai_card_tip">支持多笔</span></div>
-                <div class="ai_card_tip">模型会把口语转成固定 JSON，后端再做字段校验与重试，通过后才入库。</div>
-                <textarea class="ai_textarea" id="ai_bill_text" placeholder="例如：昨天中午星巴克拿铁 32 元，晚上打车 28.6 元，今天发工资 8500 元"></textarea>
-                <div class="ai_examples">
-                    <span class="ai_example" data-text="昨天中午在星巴克买拿铁 32 元，晚上打车回家 28.6 元，今天发工资 8500 元">餐饮 + 交通 + 工资</span>
-                    <span class="ai_example" data-text="今天交电费 89.5 元，买菜 156.8 元，看电影两张票 78 元">缴费 + 购物 + 娱乐</span>
+        <div class="yn_ai_panel_body">
+            <div class="yn_ai_card">
+                <div class="yn_ai_card_title">用一句话记账 <span class="yn_ai_card_tip">支持多笔</span></div>
+                <div class="yn_ai_card_tip">模型会把口语转成固定 JSON，后端再做字段校验与重试，通过后才入库。</div>
+                <textarea class="yn_ai_textarea" id="yn_ai_bill_text" placeholder="例如：昨天中午星巴克拿铁 32 元，晚上打车 28.6 元，今天发工资 8500 元"></textarea>
+                <div class="yn_ai_examples">
+                    <span class="yn_ai_example" data-text="昨天中午在星巴克买拿铁 32 元，晚上打车回家 28.6 元，今天发工资 8500 元">餐饮 + 交通 + 工资</span>
+                    <span class="yn_ai_example" data-text="今天交电费 89.5 元，买菜 156.8 元，看电影两张票 78 元">缴费 + 购物 + 娱乐</span>
                 </div>
-                <button class="ai_primary_btn" id="ai_bill_parse">开始分析</button>
+                <button class="yn_ai_primary_btn" id="yn_ai_bill_parse">开始分析</button>
             </div>
-            <div class="ai_card" id="ai_bill_result">
-                <div class="ai_result_empty">分析结果会显示在这里</div>
+            <div class="yn_ai_card" id="yn_ai_bill_result">
+                <div class="yn_ai_result_empty">分析结果会显示在这里</div>
             </div>
         </div>
     </div>
 
     <!-- ========== 帮助中心（RAG）面板 ========== -->
-    <div class="ai_panel" id="ai_panel_kb">
-        <div class="ai_panel_top">
-            <div class="ai_panel_status"><span class="ai_panel_time">15:21</span><span>5G · 86</span></div>
-            <div class="ai_panel_head">
-                <button class="ai_icon_btn ai_panel_back" data-panel="kb">‹</button>
-                <span class="ai_panel_title">帮助中心</span>
-                <span class="ai_sub">知识库 RAG</span>
+    <div class="yn_ai_panel" id="yn_ai_panel_kb">
+        <div class="yn_ai_panel_top">
+            <div class="yn_ai_panel_status"><span class="yn_ai_panel_time">15:21</span><span>5G · 86</span></div>
+            <div class="yn_ai_panel_head">
+                <button class="yn_ai_icon_btn yn_ai_panel_back" data-panel="kb">‹</button>
+                <span class="yn_ai_panel_title">帮助中心</span>
+                <span class="yn_ai_sub">知识库 RAG</span>
             </div>
         </div>
-        <div class="ai_panel_body">
-            <div class="ai_card">
-                <div class="ai_card_title">问一个支付宝使用问题</div>
-                <div class="ai_kb_question_bar">
-                    <input type="text" id="ai_kb_question" placeholder="例如：花呗逾期会怎样？">
-                    <button class="ai_kb_ask" id="ai_kb_ask">提问</button>
+        <div class="yn_ai_panel_body">
+            <div class="yn_ai_card">
+                <div class="yn_ai_card_title">问一个支付宝使用问题</div>
+                <div class="yn_ai_kb_question_bar">
+                    <input type="text" id="yn_ai_kb_question" placeholder="例如：花呗逾期会怎样？">
+                    <button class="yn_ai_kb_ask" id="yn_ai_kb_ask">提问</button>
                 </div>
-                <div class="ai_examples">
-                    <span class="ai_example" data-q="花呗逾期一天会上征信吗？">花呗逾期</span>
-                    <span class="ai_example" data-q="转账到银行卡多久到账？">转账到账</span>
-                    <span class="ai_example" data-q="如何防止账户被盗？">账户安全</span>
+                <div class="yn_ai_examples">
+                    <span class="yn_ai_example" data-q="花呗逾期一天会上征信吗？">花呗逾期</span>
+                    <span class="yn_ai_example" data-q="转账到银行卡多久到账？">转账到账</span>
+                    <span class="yn_ai_example" data-q="如何防止账户被盗？">账户安全</span>
                 </div>
-                <div class="ai_card_tip" style="margin-top:8px;" id="ai_kb_tip">知识库已内置 8 份支付宝帮助文档，共 14 个分块。</div>
+                <div class="yn_ai_card_tip" style="margin-top:8px;" id="yn_ai_kb_tip">知识库已内置 8 份支付宝帮助文档，共 14 个分块。</div>
             </div>
-            <div class="ai_card">
-                <div class="ai_card_title">知识库文件管理 <span class="ai_sub">上传 → 解析 → 切块入库</span></div>
-                <div class="ai_file_box" id="ai_kb_box">
-                    <div class="ai_file_icon">📄</div>
-                    <div class="ai_file_text" id="ai_kb_box_text">点击选择本地文档<br>支持 txt / md / pdf / doc / docx / ppt / pptx（单个 ≤20MB，最多 5 个）</div>
+            <div class="yn_ai_card">
+                <div class="yn_ai_card_title">知识库文件管理 <span class="yn_ai_sub">上传 → 解析 → 切块入库</span></div>
+                <div class="yn_ai_file_box" id="yn_ai_kb_box">
+                    <div class="yn_ai_file_icon">📄</div>
+                    <div class="yn_ai_file_text" id="yn_ai_kb_box_text">点击选择本地文档<br>支持 txt / md / pdf / doc / docx / ppt / pptx（单个 ≤20MB，最多 5 个）</div>
                 </div>
-                <input type="file" class="ai_file_input" id="ai_kb_files" accept=".txt,.md,.pdf,.doc,.docx,.ppt,.pptx" multiple>
-                <button class="ai_kb_upload_btn" id="ai_kb_upload_btn" disabled>上传并解析入库</button>
-                <div class="ai_kb_filelist" id="ai_kb_filelist"><div class="ai_result_empty">知识库文件加载中…</div></div>
+                <input type="file" class="yn_ai_file_input" id="yn_ai_kb_files" accept=".txt,.md,.pdf,.doc,.docx,.ppt,.pptx" multiple>
+                <button class="yn_ai_kb_upload_btn" id="yn_ai_kb_upload_btn" disabled>上传并解析入库</button>
+                <div class="yn_ai_kb_filelist" id="yn_ai_kb_filelist"><div class="yn_ai_result_empty">知识库文件加载中…</div></div>
             </div>
-            <div class="ai_card" id="ai_kb_result">
-                <div class="ai_result_empty">回答与引用来源会显示在这里</div>
+            <div class="yn_ai_card" id="yn_ai_kb_result">
+                <div class="yn_ai_result_empty">回答与引用来源会显示在这里</div>
             </div>
         </div>
     </div>
 
     <!-- ========== 票据识别面板 ========== -->
-    <div class="ai_panel" id="ai_panel_image">
-        <div class="ai_panel_top">
-            <div class="ai_panel_status"><span class="ai_panel_time">15:21</span><span>5G · 86</span></div>
-            <div class="ai_panel_head">
-                <button class="ai_icon_btn ai_panel_back" data-panel="image">‹</button>
-                <span class="ai_panel_title">票据识别</span>
-                <span class="ai_sub">视觉模型 → JSON</span>
+    <div class="yn_ai_panel" id="yn_ai_panel_image">
+        <div class="yn_ai_panel_top">
+            <div class="yn_ai_panel_status"><span class="yn_ai_panel_time">15:21</span><span>5G · 86</span></div>
+            <div class="yn_ai_panel_head">
+                <button class="yn_ai_icon_btn yn_ai_panel_back" data-panel="image">‹</button>
+                <span class="yn_ai_panel_title">票据识别</span>
+                <span class="yn_ai_sub">视觉模型 → JSON</span>
             </div>
         </div>
-        <div class="ai_panel_body">
-            <div class="ai_card">
-                <div class="ai_card_title">上传小票或账单截图</div>
-                <div class="ai_file_box" id="ai_image_box">
-                    <div class="ai_file_icon">🖼️</div>
-                    <div class="ai_file_text">点击拍照或从相册选择</div>
+        <div class="yn_ai_panel_body">
+            <div class="yn_ai_card">
+                <div class="yn_ai_card_title">上传小票或账单截图</div>
+                <div class="yn_ai_file_box" id="yn_ai_image_box">
+                    <div class="yn_ai_file_icon">🖼️</div>
+                    <div class="yn_ai_file_text">点击拍照或从相册选择</div>
                 </div>
-                <input type="file" class="ai_file_input" id="ai_image_file" accept="image/*" capture="environment">
-                <img class="ai_preview" id="ai_image_preview" style="display:none;" alt="预览">
-                <button class="ai_primary_btn" id="ai_image_btn" disabled>开始识别</button>
+                <input type="file" class="yn_ai_file_input" id="yn_ai_image_file" accept="images/*" capture="environment">
+                <img class="yn_ai_preview" id="yn_ai_image_preview" style="display:none;" alt="预览">
+                <button class="yn_ai_primary_btn" id="yn_ai_image_btn" disabled>开始识别</button>
             </div>
-            <div class="ai_card" id="ai_image_result">
-                <div class="ai_result_empty">识别结果会显示在这里</div>
+            <div class="yn_ai_card" id="yn_ai_image_result">
+                <div class="yn_ai_result_empty">识别结果会显示在这里</div>
             </div>
         </div>
     </div>
 
     <!-- ========== 语音指令面板 ========== -->
-    <div class="ai_panel" id="ai_panel_speech">
-        <div class="ai_panel_top">
-            <div class="ai_panel_status"><span class="ai_panel_time">15:21</span><span>5G · 86</span></div>
-            <div class="ai_panel_head">
-                <button class="ai_icon_btn ai_panel_back" data-panel="speech">‹</button>
-                <span class="ai_panel_title">语音指令</span>
-                <span class="ai_sub">ASR + 意图 JSON</span>
+    <div class="yn_ai_panel" id="yn_ai_panel_speech">
+        <div class="yn_ai_panel_top">
+            <div class="yn_ai_panel_status"><span class="yn_ai_panel_time">15:21</span><span>5G · 86</span></div>
+            <div class="yn_ai_panel_head">
+                <button class="yn_ai_icon_btn yn_ai_panel_back" data-panel="speech">‹</button>
+                <span class="yn_ai_panel_title">语音指令</span>
+                <span class="yn_ai_sub">ASR + 意图 JSON</span>
             </div>
         </div>
-        <div class="ai_panel_body">
-            <div class="ai_card">
-                <div class="ai_card_title">按住说话，或上传音频</div>
-                <div class="ai_audio_row">
-                    <button class="ai_record_btn" id="ai_record_btn">🎤</button>
+        <div class="yn_ai_panel_body">
+            <div class="yn_ai_card">
+                <div class="yn_ai_card_title">按住说话，或上传音频</div>
+                <div class="yn_ai_audio_row">
+                    <button class="yn_ai_record_btn" id="yn_ai_record_btn">🎤</button>
                     <div>
-                        <div class="ai_record_tip" id="ai_record_tip">点击开始录音，再点一次结束。</div>
-                        <div class="ai_record_tip" style="margin-top:4px;">示例：给张三转一百块钱</div>
+                        <div class="yn_ai_record_tip" id="yn_ai_record_tip">点击开始录音，再点一次结束。</div>
+                        <div class="yn_ai_record_tip" style="margin-top:4px;">示例：给张三转一百块钱</div>
                     </div>
                 </div>
-                <div class="ai_examples" style="margin-top:10px;">
-                    <span class="ai_example" id="ai_audio_pick">选择音频文件</span>
+                <div class="yn_ai_examples" style="margin-top:10px;">
+                    <span class="yn_ai_example" id="yn_ai_audio_pick">选择音频文件</span>
                 </div>
-                <input type="file" class="ai_file_input" id="ai_audio_file" accept="audio/*">
-                <button class="ai_primary_btn" id="ai_speech_btn" disabled>识别并解析意图</button>
+                <input type="file" class="yn_ai_file_input" id="yn_ai_audio_file" accept="audio/*">
+                <button class="yn_ai_primary_btn" id="yn_ai_speech_btn" disabled>识别并解析意图</button>
             </div>
-            <div class="ai_card" id="ai_speech_result">
-                <div class="ai_result_empty">识别文字与意图会显示在这里</div>
+            <div class="yn_ai_card" id="yn_ai_speech_result">
+                <div class="yn_ai_result_empty">识别文字与意图会显示在这里</div>
             </div>
         </div>
     </div>
 
-    <div class="ai_toast" id="ai_toast"></div>
+    <div class="yn_ai_toast" id="yn_ai_toast"></div>
 </div>
 
 <script src="js/ai.js"></script>

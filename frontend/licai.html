@@ -1,136 +1,137 @@
 <!DOCTYPE html>
+<!-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-05 | 大模型：DeepSeek-V4-Flash / GLM-5.3-Flash（规范重构） -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>24001010531 杨楠 - 支付宝理财页</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
-    <link rel="stylesheet" href="font/iconfont.css">
+    <link rel="icon" href="data:images/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
+    <link rel="stylesheet" href="fonts/iconfont.css">
     <link rel="stylesheet" href="css/licai.css">
 </head>
 <body>
-    <div class="yang_phone_container">
+    <div class="yn_phone_container">
         <!-- 蓝色头部区域 -->
-        <div class="yang_blue_header">
+        <div class="yn_blue_header">
             <!-- 状态栏 -->
-            <div class="yang_status_bar">
-                <span id="yang_time">18:48</span>
-                <div class="yang_status_right">
+            <div class="yn_status_bar">
+                <span id="yn_time">18:48</span>
+                <div class="yn_status_right">
                     <span>5G</span>
                     <svg width="18" height="14" viewBox="0 0 18 14" fill="white"><rect x="0" y="10" width="3" height="4" rx="0.5"/><rect x="5" y="7" width="3" height="7" rx="0.5"/><rect x="10" y="4" width="3" height="10" rx="0.5"/><rect x="15" y="0" width="3" height="14" rx="0.5"/></svg>
-                    <span class="yang_battery">37</span>
+                    <span class="yn_battery">37</span>
                 </div>
             </div>
 
             <!-- 搜索栏 -->
-            <div class="yang_search_row">
-                <div class="yang_ai_avatar" id="yang_ai_btn">
-                    <img src="image/ai.png" alt="AI助手">
+            <div class="yn_search_row">
+                <div class="yn_ai_avatar" id="yn_ai_btn">
+                    <img src="images/ai.png" alt="AI助手">
                 </div>
-                <div class="yang_search_bar" id="yang_search_bar">
+                <div class="yn_search_bar" id="yn_search_bar">
                     <span>你的工作有可能被<span class="highlight">人工智能</span>替代吗？</span>
                 </div>
-                <div class="yang_top_icon" id="yang_search_icon">
-                    <img src="image/搜索.png" alt="搜索">
+                <div class="yn_top_icon" id="yn_search_icon">
+                    <img src="images/搜索.png" alt="搜索">
                 </div>
-                <div class="yang_top_icon" id="yang_wallet_icon">
-                    <img src="image/收付款 .png" alt="钱包">
+                <div class="yn_top_icon" id="yn_wallet_icon">
+                    <img src="images/收付款 .png" alt="钱包">
                 </div>
             </div>
 
             <!-- 资产概览 -->
-            <div class="yang_assets_row">
-                <div class="yang_asset_col">
-                    <div class="yang_asset_label">
+            <div class="yn_assets_row">
+                <div class="yn_asset_col">
+                    <div class="yn_asset_label">
                         总资产(元)
-                        <img src="image/眼睛.png" alt="眼睛" id="yang_eye_btn" onerror="this.style.display='none'">
+                        <img src="images/眼睛.png" alt="眼睛" id="yn_eye_btn" onerror="this.style.display='none'">
                     </div>
-                    <div class="yang_asset_value" id="yang_total_asset">0.40</div>
+                    <div class="yn_asset_value" id="yn_total_asset">0.40</div>
                 </div>
-                <div class="yang_asset_col">
-                    <div class="yang_asset_label">
+                <div class="yn_asset_col">
+                    <div class="yn_asset_label">
                         昨日收益
-                        <span class="yang_asset_badge">免费领保障</span>
+                        <span class="yn_asset_badge">免费领保障</span>
                     </div>
-                    <div class="yang_asset_value">0.00</div>
+                    <div class="yn_asset_value">0.00</div>
                 </div>
-                <div class="yang_asset_col">
-                    <div class="yang_asset_label">家庭保障 <span class="yang_asset_badge" style="background:#ff4d4f">已生效</span></div>
-                    <div class="yang_asset_value">2<small>份</small></div>
+                <div class="yn_asset_col">
+                    <div class="yn_asset_label">家庭保障 <span class="yn_asset_badge" style="background:#ff4d4f">已生效</span></div>
+                    <div class="yn_asset_value">2<small>份</small></div>
                 </div>
             </div>
-            <div class="yang_expand_arrow" id="yang_expand_btn">⌄</div>
+            <div class="yn_expand_arrow" id="yn_expand_btn">⌄</div>
         </div>
 
         <!-- 福利中心 -->
-        <div class="yang_welfare_bar">
-            <span class="yang_welfare_title">福利中心</span>
-            <span class="yang_welfare_right" id="yang_welfare_btn">
+        <div class="yn_welfare_bar">
+            <span class="yn_welfare_title">福利中心</span>
+            <span class="yn_welfare_right" id="yn_welfare_btn">
                 今日签到黄金票+1 >
             </span>
         </div>
 
         <!-- 应用网格 -->
-        <div class="yang_app_card">
-            <div class="yang_app_row" id="yang_app_row1"></div>
-            <div class="yang_app_row" id="yang_app_row2"></div>
-            <div class="yang_page_dots">
-                <span class="yang_dot active"></span>
-                <span class="yang_dot"></span>
+        <div class="yn_app_card">
+            <div class="yn_app_row" id="yn_app_row1"></div>
+            <div class="yn_app_row" id="yn_app_row2"></div>
+            <div class="yn_page_dots">
+                <span class="yn_dot active"></span>
+                <span class="yn_dot"></span>
             </div>
         </div>
 
         <!-- 余额宝推荐卡片 -->
-        <div class="yang_yuebao_card">
-            <div class="yang_yuebao_header">
-                <span class="yang_yuebao_title">余额宝</span>
-                <span class="yang_yuebao_sub">9亿人都在用 · 资金安全有保障</span>
+        <div class="yn_yuebao_card">
+            <div class="yn_yuebao_header">
+                <span class="yn_yuebao_title">余额宝</span>
+                <span class="yn_yuebao_sub">9亿人都在用 · 资金安全有保障</span>
             </div>
-            <div class="yang_promo_row">
-                <div class="yang_promo_main">
-                    <img src="image/余额宝内容.png" alt="余额宝补贴">
+            <div class="yn_promo_row">
+                <div class="yn_promo_main">
+                    <img src="images/余额宝内容.png" alt="余额宝补贴">
                 </div>
-                <div class="yang_promo_side">
-                    <img src="image/余额宝内容2.png" alt="理财推荐">
+                <div class="yn_promo_side">
+                    <img src="images/余额宝内容2.png" alt="理财推荐">
                 </div>
             </div>
         </div>
 
         <!-- Tab栏 -->
-        <div class="yang_tabs_row" id="yang_tabs_row">
-            <div class="yang_tab_item active" data-tab="good">理财好品</div>
-            <div class="yang_tab_item" data-tab="service">理财服务</div>
-            <div class="yang_tab_item" data-tab="circle">盘友圈</div>
+        <div class="yn_tabs_row" id="yn_tabs_row">
+            <div class="yn_tab_item active" data-tab="good">理财好品</div>
+            <div class="yn_tab_item" data-tab="service">理财服务</div>
+            <div class="yn_tab_item" data-tab="circle">盘友圈</div>
         </div>
 
-        <div class="yang_bottom_spacer"></div>
+        <div class="yn_bottom_spacer"></div>
 
         <!-- 底部导航（iconfont 字体图标，类名以 demo_index.html 实际为准） -->
-        <div class="yang_bottom_nav">
-            <div class="yang_nav_item" data-nav="home">
-                <div class="yang_nav_icon"><i class="iconfont icon-shouye"></i></div>
-                <span class="yang_nav_label">首页</span>
+        <div class="yn_bottom_nav">
+            <div class="yn_nav_item" data-nav="home">
+                <div class="yn_nav_icon"><i class="iconfont icon-shouye"></i></div>
+                <span class="yn_nav_label">首页</span>
             </div>
-            <div class="yang_nav_item active" data-nav="finance">
-                <div class="yang_nav_icon"><i class="iconfont icon-licai"></i></div>
-                <span class="yang_nav_label">理财</span>
+            <div class="yn_nav_item active" data-nav="finance">
+                <div class="yn_nav_icon"><i class="iconfont icon-licai"></i></div>
+                <span class="yn_nav_label">理财</span>
             </div>
-            <div class="yang_nav_item" data-nav="video">
-                <div class="yang_nav_icon"><i class="iconfont icon-shipin"></i></div>
-                <span class="yang_nav_label">视频</span>
+            <div class="yn_nav_item" data-nav="video">
+                <div class="yn_nav_icon"><i class="iconfont icon-shipin"></i></div>
+                <span class="yn_nav_label">视频</span>
             </div>
-            <div class="yang_nav_item" data-nav="message">
-                <div class="yang_nav_icon"><i class="iconfont icon-xiaoxi"></i></div>
-                <span class="yang_nav_label">消息</span>
+            <div class="yn_nav_item" data-nav="message">
+                <div class="yn_nav_icon"><i class="iconfont icon-xiaoxi"></i></div>
+                <span class="yn_nav_label">消息</span>
             </div>
-            <div class="yang_nav_item" data-nav="mine">
-                <div class="yang_nav_icon"><i class="iconfont icon-wode"></i></div>
-                <span class="yang_nav_label">我的</span>
+            <div class="yn_nav_item" data-nav="mine">
+                <div class="yn_nav_icon"><i class="iconfont icon-wode"></i></div>
+                <span class="yn_nav_label">我的</span>
             </div>
         </div>
 
         <!-- Toast -->
-        <div class="yang_toast" id="yang_toast"></div>
+        <div class="yn_toast" id="yn_toast"></div>
     </div>
 
     <script>
@@ -139,23 +140,23 @@
 
         /* ========== Mock模拟fetch接口 ========== */
         // 接口1：获取理财应用列表
-        function fetchFinanceApps() {
+        function yn_fetchFinanceApps() {
             return new Promise((resolve) => {
                 setTimeout(() => {
                     resolve({
                         row1: [
-                            { name: '余额宝', icon: 'image/余额宝1.png' },
-                            { name: '定期', icon: 'image/定期.png' },
-                            { name: '稳健理财', icon: 'image/稳健理财.png' },
-                            { name: '黄金', icon: 'image/黄金.png' },
-                            { name: '基金', icon: 'image/基金.png' }
+                            { name: '余额宝', icon: 'images/余额宝1.png' },
+                            { name: '定期', icon: 'images/定期.png' },
+                            { name: '稳健理财', icon: 'images/稳健理财.png' },
+                            { name: '黄金', icon: 'images/黄金.png' },
+                            { name: '基金', icon: 'images/基金.png' }
                         ],
                         row2: [
-                            { name: '股票', icon: 'image/股票.png' },
-                            { name: '进阶理财', icon: 'image/进阶理财.png' },
-                            { name: '保险', icon: 'image/保险.png' },
-                            { name: '盘友圈', icon: 'image/盘友圈.png' },
-                            { name: '全球投资', icon: 'image/全球投资.png' }
+                            { name: '股票', icon: 'images/股票.png' },
+                            { name: '进阶理财', icon: 'images/进阶理财.png' },
+                            { name: '保险', icon: 'images/保险.png' },
+                            { name: '盘友圈', icon: 'images/盘友圈.png' },
+                            { name: '全球投资', icon: 'images/全球投资.png' }
                         ]
                     });
                 }, 200);
@@ -163,7 +164,7 @@
         }
 
         // 接口2：获取资产数据
-        function fetchAssets() {
+        function yn_fetchAssets() {
             return new Promise((resolve) => {
                 setTimeout(() => {
                     resolve({
@@ -176,7 +177,7 @@
         }
 
         // 接口3：获取福利中心信息
-        function fetchWelfare() {
+        function yn_fetchWelfare() {
             return new Promise((resolve) => {
                 setTimeout(() => {
                     resolve({
@@ -188,155 +189,155 @@
         }
 
         // 接口4：获取tab内容
-        function fetchTabContent(tab) {
+        function yn_fetchTabContent(tab) {
             return new Promise((resolve) => {
                 setTimeout(() => {
-                    const data = {
+                    const yn_data = {
                         good: '为您精选高收益理财产品',
                         service: '专业理财顾问为您服务',
                         circle: '看看大家都在买什么'
                     };
-                    resolve(data[tab] || '');
+                    resolve(yn_data[tab] || '');
                 }, 200);
             });
         }
 
         /* ========== 工具函数 ========== */
-        function showToast(text) {
-            const toast = document.getElementById('yang_toast');
-            toast.textContent = text;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 1500);
+        function yn_showToast(text) {
+            const yn_toast = document.getElementById('yn_toast');
+            yn_toast.textContent = text;
+            yn_toast.classList.add('show');
+            setTimeout(() => yn_toast.classList.remove('show'), 1500);
         }
 
         /* ========== JS效果1：实时时钟 ========== */
-        function updateClock() {
-            const now = new Date();
-            const h = String(now.getHours()).padStart(2, '0');
-            const m = String(now.getMinutes()).padStart(2, '0');
-            document.getElementById('yang_time').textContent = h + ':' + m;
+        function yn_updateClock() {
+            const yn_now = new Date();
+            const yn_h = String(yn_now.getHours()).padStart(2, '0');
+            const yn_m = String(yn_now.getMinutes()).padStart(2, '0');
+            document.getElementById('yn_time').textContent = yn_h + ':' + yn_m;
         }
-        setInterval(updateClock, 1000);
-        updateClock();
+        setInterval(yn_updateClock, 1000);
+        yn_updateClock();
 
         /* ========== JS效果2：渲染应用网格 ========== */
-        function renderApps() {
-            fetchFinanceApps().then(data => {
-                document.getElementById('yang_app_row1').innerHTML = data.row1.map(app => `
-                    <div class="yang_app_item" data-name="${app.name}">
-                        <div class="yang_app_icon">
+        function yn_renderApps() {
+            yn_fetchFinanceApps().then(yn_data => {
+                document.getElementById('yn_app_row1').innerHTML = yn_data.row1.map(app => `
+                    <div class="yn_app_item" yn_data-name="${app.name}">
+                        <div class="yn_app_icon">
                             <img src="${app.icon}" alt="${app.name}">
                         </div>
-                        <span class="yang_app_label">${app.name}</span>
+                        <span class="yn_app_label">${app.name}</span>
                     </div>
                 `).join('');
 
-                document.getElementById('yang_app_row2').innerHTML = data.row2.map(app => `
-                    <div class="yang_app_item" data-name="${app.name}">
-                        <div class="yang_app_icon">
+                document.getElementById('yn_app_row2').innerHTML = yn_data.row2.map(app => `
+                    <div class="yn_app_item" yn_data-name="${app.name}">
+                        <div class="yn_app_icon">
                             <img src="${app.icon}" alt="${app.name}">
                         </div>
-                        <span class="yang_app_label">${app.name}</span>
+                        <span class="yn_app_label">${app.name}</span>
                     </div>
                 `).join('');
 
-                document.querySelectorAll('.yang_app_item').forEach(item => {
-                    item.addEventListener('click', () => showToast(item.dataset.name));
+                document.querySelectorAll('.yn_app_item').forEach(item => {
+                    item.addEventListener('click', () => yn_showToast(item.dataset.name));
                 });
             });
         }
 
         /* ========== JS效果3：资产数字滚动动画 ========== */
-        function animateAssets() {
-            fetchAssets().then(data => {
-                const el = document.getElementById('yang_total_asset');
-                let cur = 0;
-                const target = data.total;
-                const step = target / 30;
-                const timer = setInterval(() => {
-                    cur += step;
-                    if (cur >= target) {
-                        cur = target;
-                        clearInterval(timer);
+        function yn_animateAssets() {
+            yn_fetchAssets().then(yn_data => {
+                const yn_el = document.getElementById('yn_total_asset');
+                let yn_cur = 0;
+                const yn_target = yn_data.total;
+                const yn_step = yn_target / 30;
+                const yn_timer = setInterval(() => {
+                    yn_cur += yn_step;
+                    if (yn_cur >= yn_target) {
+                        yn_cur = yn_target;
+                        clearInterval(yn_timer);
                     }
-                    el.textContent = cur.toFixed(2);
+                    yn_el.textContent = yn_cur.toFixed(2);
                 }, 30);
             });
         }
 
         /* ========== JS效果4：Tab切换 ========== */
-        function initTabs() {
-            const tabs = document.querySelectorAll('.yang_tab_item');
-            tabs.forEach(tab => {
+        function yn_initTabs() {
+            const yn_tabs = document.querySelectorAll('.yn_tab_item');
+            yn_tabs.forEach(tab => {
                 tab.addEventListener('click', () => {
-                    tabs.forEach(t => t.classList.remove('active'));
+                    yn_tabs.forEach(t => t.classList.remove('active'));
                     tab.classList.add('active');
-                    fetchTabContent(tab.dataset.tab).then(msg => showToast(msg));
+                    yn_fetchTabContent(tab.dataset.tab).then(msg => yn_showToast(msg));
                 });
             });
         }
 
         /* ========== JS效果5：底部导航切换 ========== */
-        function initBottomNav() {
-            // 页面映射：data-nav -> 页面文件（消息/我的暂无页面，仅提示）
-            const pageMap = {
+        function yn_initBottomNav() {
+            // 页面映射：yn_data-nav -> 页面文件（消息/我的暂无页面，仅提示）
+            const yn_pageMap = {
                 home: 'index.html',
                 finance: 'licai.html',
                 video: 'video.html'
             };
-            const items = document.querySelectorAll('.yang_nav_item');
+            const items = document.querySelectorAll('.yn_nav_item');
             items.forEach(item => {
                 item.addEventListener('click', () => {
                     const name = item.dataset.nav;
-                    if (pageMap[name]) {
-                        window.location.href = pageMap[name];
+                    if (yn_pageMap[name]) {
+                        window.location.href = yn_pageMap[name];
                     } else {
-                        showToast('切换到：' + item.querySelector('.yang_nav_label').textContent);
+                        yn_showToast('切换到：' + item.querySelector('.yn_nav_label').textContent);
                     }
                 });
             });
         }
 
         /* ========== JS效果6：搜索框点击 ========== */
-        function initSearch() {
-            document.getElementById('yang_search_bar').addEventListener('click', () => {
-                showToast('打开搜索');
+        function yn_initSearch() {
+            document.getElementById('yn_search_bar').addEventListener('click', () => {
+                yn_showToast('打开搜索');
             });
-            document.getElementById('yang_search_icon').addEventListener('click', () => {
-                showToast('打开搜索');
+            document.getElementById('yn_search_icon').addEventListener('click', () => {
+                yn_showToast('打开搜索');
             });
-            document.getElementById('yang_ai_btn').addEventListener('click', () => {
+            document.getElementById('yn_ai_btn').addEventListener('click', () => {
                 window.location.href = 'ai.html';
             });
-            document.getElementById('yang_wallet_icon').addEventListener('click', () => {
-                showToast('打开钱包');
+            document.getElementById('yn_wallet_icon').addEventListener('click', () => {
+                yn_showToast('打开钱包');
             });
         }
 
         /* ========== JS效果7：福利中心点击 ========== */
-        function initWelfare() {
-            document.getElementById('yang_welfare_btn').addEventListener('click', () => {
-                fetchWelfare().then(data => showToast('签到：' + data.checkinReward));
+        function yn_initWelfare() {
+            document.getElementById('yn_welfare_btn').addEventListener('click', () => {
+                yn_fetchWelfare().then(yn_data => yn_showToast('签到：' + yn_data.checkinReward));
             });
-            document.getElementById('yang_expand_btn').addEventListener('click', () => {
-                showToast('展开更多资产');
+            document.getElementById('yn_expand_btn').addEventListener('click', () => {
+                yn_showToast('展开更多资产');
             });
         }
 
         /* ========== JS效果8：补贴按钮 ========== */
         function initPromo() {
-            document.querySelector('.yang_promo_main').addEventListener('click', () => {
-                showToast('领取1.08元补贴');
+            document.querySelector('.yn_promo_main').addEventListener('click', () => {
+                yn_showToast('领取1.08元补贴');
             });
         }
 
         /* ========== 初始化 ========== */
-        renderApps();
-        animateAssets();
-        initTabs();
-        initBottomNav();
-        initSearch();
-        initWelfare();
+        yn_renderApps();
+        yn_animateAssets();
+        yn_initTabs();
+        yn_initBottomNav();
+        yn_initSearch();
+        yn_initWelfare();
         initPromo();
     </script>
 </body>

@@ -270,3 +270,29 @@ INSERT INTO yn_speech_logs (yn_filename, yn_filesize, yn_text, yn_intent_json, y
 3. **测试数据业务化**：所有测试数据均围绕支付宝场景（余额宝、花呗、转账、缴费、票据、语音指令），
    便于演示与报告截图，不使用「测试1/测试2」这类无意义数据。
 4. **唯一性与幂等**：内置知识文件使用固定 `yn_id` 1-8，便于分块 INSERT 引用；重建时先 `DROP TABLE` 保证可重复执行。
+
+## 2026-12-05 追加：规范重构补充种子数据（执行顺序：在 yn_db.sql 整体导入时执行）
+
+背景：按新 AGENTS.md 规则「每张表至少 8 条测试数据」，yn_chat_sessions 种子仅 2 条，本次补充 6 条会话（yn_id 3-8，含 DeepSeek/七牛双服务商）并为每个新会话补充 2 条消息（消息 yn_id 11-22）。以下 SQL 已同步写入 yn_db.sql，仅凭本文件或 yn_db.sql 均可在新机器重建。
+
+INSERT INTO yn_chat_sessions (yn_id, yn_title, yn_provider, yn_summary, yn_summary_upto_id) VALUES
+(3, '转账到银行卡多久到账', 'siliconflow', '', 0),
+(4, '免密支付怎么关闭', 'siliconflow', '', 0),
+(5, '生活缴费记录查询', 'qiniu', '', 0),
+(6, '防止电信诈骗提醒', 'siliconflow', '', 0),
+(7, '借呗额度与利率', 'qiniu', '', 0),
+(8, '余额宝自动转入设置', 'qiniu', '', 0);
+
+INSERT INTO yn_chat_messages (yn_id, yn_session_id, yn_role, yn_content, yn_provider) VALUES
+(11, 3, 'user', '转账到银行卡多久到账？', NULL),
+(12, 3, 'assistant', '转出到银行卡分快速到账与普通到账：快速到账一般 2 小时内，普通到账次日到账，具体额度与时效以支付宝页面显示为准。', 'siliconflow'),
+(13, 4, 'user', '免密支付在哪里关闭？', NULL),
+(14, 4, 'assistant', '可在「我的 - 支付设置 - 免密支付/自动扣款」中选择对应服务关闭，关闭后该服务再次扣款需要重新验证，以页面显示为准。', 'siliconflow'),
+(15, 5, 'user', '帮我查一下这个月的水电缴费记录', NULL),
+(16, 5, 'assistant', '打开「生活缴费」-「缴费记录」即可查看本月水电燃气缴费明细，金额与状态以账单页显示为准。', 'qiniu'),
+(17, 6, 'user', '有人冒充客服让我转账到安全账户怎么办？', NULL),
+(18, 6, 'assistant', '这是典型的电信诈骗话术，请勿转账。官方客服不会要求转账到"安全账户"，可拨打 95188 核实并举报。', 'siliconflow'),
+(19, 7, 'user', '借呗的额度和利率是多少？', NULL),
+(20, 7, 'assistant', '借呗额度与日利率由系统按信用情况评估，每个人不同，具体以「借呗」页面展示为准，请理性借贷。', 'qiniu'),
+(21, 8, 'user', '余额宝可以设置工资自动转入吗？', NULL),
+(22, 8, 'assistant', '可以在余额宝的「笔笔攒/自动转入」功能中设置发薪日自动转入计划，金额与周期可自定义，以页面功能显示为准。', 'qiniu');
