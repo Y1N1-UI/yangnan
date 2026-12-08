@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!--
+  文件：register.html（支付宝注册页）
+  姓名：杨楠 | 学号：24001010531
+  时间：2026-12-08 | 大模型：GLM-5.3-Flash
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 支付宝</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <div class="yn_phone_container yn_auth_page">
+        <!-- 状态栏 -->
+        <div class="yn_status_bar">
+            <span id="yn_time">19:20</span>
+            <span class="yn_island"></span>
+            <div class="yn_status_right">
+                <span>5G</span>
+                <span class="yn_battery">91</span>
+            </div>
+        </div>
+
+        <!-- 顶部返回 -->
+        <img class="yn_auth_back" src="images/返回箭头1.png" alt="返回" id="yn_back_btn">
+
+        <!-- 支付宝大 Logo（SVG 代码绘制，保持原样） -->
+        <div class="yn_auth_logo yn_logo_mid">
+            <svg viewBox="0 0 120 120">
+                <defs>
+                    <linearGradient id="yn_logo_grad2" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#4a90ff"/>
+                        <stop offset="1" stop-color="#1677ff"/>
+                    </linearGradient>
+                </defs>
+                <text x="60" y="86" text-anchor="middle" font-size="88" font-weight="800" fill="url(#yn_logo_grad2)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">支</text>
+            </svg>
+        </div>
+
+        <div class="yn_welcome">你好，欢迎注册支付宝</div>
+
+        <!-- 底部注册区 -->
+        <div class="yn_auth_bottom yn_reg_bottom">
+            <!-- 手机号输入框 -->
+            <div class="yn_reg_input_wrap">
+                <span class="yn_reg_prefix" id="yn_prefix">+86 <i class="yn_prefix_arrow"></i></span>
+                <input class="yn_reg_input" id="yn_phone_input" type="tel" maxlength="11" placeholder="输入手机号，使用支付宝">
+            </div>
+
+            <!-- 注册按钮（手机号合法后变蓝） -->
+            <span class="yn_auth_btn yn_btn_disabled" id="yn_reg_btn">立即注册</span>
+
+            <!-- 页脚 -->
+            <div class="yn_auth_footer yn_footer_single">
+                <a id="yn_find_btn">找回账号</a>
+            </div>
+        </div>
+
+        <div class="yn_toast" id="yn_toast"></div>
+    </div>
+
+    <script>
+        /* ========== 作者信息 ========== */
+        /* 学号：24001010531  姓名：杨楠 */
+
+        /* ========== Mock模拟fetch接口 ========== */
+        // 接口：发送注册请求
+        function yn_fetchRegister(yn_phone) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve({ code: 0, msg: '注册成功', data: { phone: yn_phone } });
+                }, 300);
+            });
+        }
+
+        /* ========== 工具函数 ========== */
+        function yn_showToast(text) {
+            const yn_toast = document.getElementById('yn_toast');
+            yn_toast.textContent = text;
+            yn_toast.classList.add('show');
+            setTimeout(() => yn_toast.classList.remove('show'), 1500);
+        }
+        // 校验手机号：1开头的11位数字
+        function yn_isValidPhone(yn_val) {
+            return /^1\d{10}$/.test(yn_val);
+        }
+
+        /* ========== JS效果：输入校验 + 注册 ========== */
+        function yn_initRegister() {
+            const yn_input = document.getElementById('yn_phone_input');
+            const yn_btn = document.getElementById('yn_reg_btn');
+            document.getElementById('yn_back_btn').addEventListener('click', () => { window.location.href = 'login.html'; });
+            // 输入监听：合法手机号才允许注册
+            yn_input.addEventListener('input', () => {
+                yn_btn.classList.toggle('yn_btn_disabled', !yn_isValidPhone(yn_input.value.trim()));
+            });
+            // 立即注册：调用注册接口 -> 保存账号 -> 跳登录页
+            yn_btn.addEventListener('click', () => {
+                const yn_phone = yn_input.value.trim();
+                if (!yn_isValidPhone(yn_phone)) { yn_showToast('请输入正确的手机号'); return; }
+                yn_fetchRegister(yn_phone).then(res => {
+                    console.log('注册接口返回：', res);
+                    localStorage.setItem('yn_user_phone', yn_phone);
+                    yn_showToast('注册成功');
+                    setTimeout(() => { window.location.href = 'login.html'; }, 800);
+                });
+            });
+            document.getElementById('yn_prefix').addEventListener('click', () => yn_showToast('目前仅支持中国大陆手机号'));
+            document.getElementById('yn_find_btn').addEventListener('click', () => yn_showToast('找回账号'));
+        }
+        yn_initRegister();
+    </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+  文件：login.html（支付宝登录页）
+  姓名：杨楠 | 学号：24001010531
+  时间：2026-12-08 | 大模型：GLM-5.3-Flash
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 支付宝</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <div class="yn_phone_container yn_auth_page">
+        <!-- 状态栏 -->
+        <div class="yn_status_bar">
+            <span id="yn_time">19:21</span>
+            <span class="yn_island"></span>
+            <div class="yn_status_right">
+                <span>5G</span>
+                <span class="yn_battery">91</span>
+            </div>
+        </div>
+
+        <!-- 支付宝大 Logo（SVG 代码绘制，保持原样） -->
+        <div class="yn_auth_logo">
+            <svg viewBox="0 0 120 120">
+                <defs>
+                    <linearGradient id="yn_logo_grad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#4a90ff"/>
+                        <stop offset="1" stop-color="#1677ff"/>
+                    </linearGradient>
+                </defs>
+                <text x="60" y="86" text-anchor="middle" font-size="88" font-weight="800" fill="url(#yn_logo_grad)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">支</text>
+            </svg>
+        </div>
+
+        <!-- 底部登录区 -->
+        <div class="yn_auth_bottom yn_login_bottom">
+            <!-- 已记住账号行 -->
+            <div class="yn_login_account" id="yn_login_account">
+                <img class="yn_account_logo" src="images/支.jpg" alt="支">
+                <span class="yn_account_phone" id="yn_account_phone">130 **** **45</span>
+                <i class="yn_account_clear" id="yn_account_clear"></i>
+                <span class="yn_account_change" id="yn_change_btn">换号</span>
+            </div>
+
+            <!-- 登录按钮 -->
+            <span class="yn_auth_btn" id="yn_login_btn">登录此账号</span>
+            <span class="yn_auth_link" id="yn_other_btn">登录其他账号 <i class="yn_link_arrow"></i></span>
+
+            <!-- 其他登录方式 -->
+            <div class="yn_quick_row">
+                <div class="yn_quick_item" data-name="一键登录">
+                    <span class="yn_quick_icon"><img src="images/一键登录.jpg" alt="一键登录"></span>
+                    <span>一键登录</span>
+                </div>
+                <div class="yn_quick_item" data-name="邮箱">
+                    <span class="yn_quick_icon"><img src="images/邮箱.jpg" alt="邮箱"></span>
+                    <span>邮箱</span>
+                </div>
+                <div class="yn_quick_item" data-name="刷脸登录">
+                    <span class="yn_quick_icon"><img src="images/刷脸登录.jpg" alt="刷脸登录"></span>
+                    <span>刷脸登录</span>
+                </div>
+                <div class="yn_quick_item" data-name="淘宝">
+                    <span class="yn_quick_icon"><img src="images/淘宝.jpg" alt="淘宝"></span>
+                    <span>淘宝</span>
+                </div>
+                <div class="yn_quick_item" data-name="儿童手表">
+                    <span class="yn_quick_icon"><img src="images/儿童手表.jpg" alt="儿童手表"></span>
+                    <span>儿童手表</span>
+                </div>
+            </div>
+
+            <!-- 页脚 -->
+            <div class="yn_auth_footer">
+                <a href="register.html">注册账号</a><i>|</i><a id="yn_problem_btn">遇到问题</a>
+            </div>
+        </div>
+
+        <div class="yn_toast" id="yn_toast"></div>
+    </div>
+
+    <script>
+        /* ========== 作者信息 ========== */
+        /* 学号：24001010531  姓名：杨楠 */
+
+        /* ========== Mock模拟fetch接口 ========== */
+        // 接口：账号登录
+        function yn_fetchLogin(yn_phone) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve({ code: 0, msg: '登录成功', data: { phone: yn_phone, token: 'yn_token_' + Date.now() } });
+                }, 300);
+            });
+        }
+
+        /* ========== 工具函数 ========== */
+        function yn_showToast(text) {
+            const yn_toast = document.getElementById('yn_toast');
+            yn_toast.textContent = text;
+            yn_toast.classList.add('show');
+            setTimeout(() => yn_toast.classList.remove('show'), 1500);
+        }
+        // 读取本地保存的账号（登录态保持）
+        function yn_showAccount() {
+            const yn_phone = localStorage.getItem('yn_user_phone') || '13000000045';
+            document.getElementById('yn_account_phone').textContent =
+                yn_phone.slice(0, 3) + ' **** **' + yn_phone.slice(-2);
+        }
+
+        /* ========== JS效果：登录与跳转 ========== */
+        function yn_initLogin() {
+            yn_showAccount();
+            // 登录此账号：调用登录接口 -> 保存token（登录态保持）-> 跳转首页
+            document.getElementById('yn_login_btn').addEventListener('click', () => {
+                yn_fetchLogin(localStorage.getItem('yn_user_phone') || '13000000045').then(res => {
+                    console.log('登录接口返回：', res);
+                    localStorage.setItem('yn_token', res.data.token);
+                    localStorage.setItem('yn_user_phone', res.data.phone);
+                    yn_showToast('登录成功');
+                    setTimeout(() => { window.location.href = 'index.html'; }, 800);
+                });
+            });
+            document.getElementById('yn_change_btn').addEventListener('click', () => { window.location.href = 'register.html'; });
+            document.getElementById('yn_other_btn').addEventListener('click', () => { window.location.href = 'register.html'; });
+            document.getElementById('yn_account_clear').addEventListener('click', () => {
+                localStorage.removeItem('yn_user_phone');
+                yn_showToast('已清除账号');
+                yn_showAccount();
+            });
+            document.getElementById('yn_problem_btn').addEventListener('click', () => yn_showToast('遇到问题'));
+            document.querySelectorAll('.yn_quick_item').forEach(item => {
+                item.addEventListener('click', () => yn_showToast(item.dataset.name));
+            });
+        }
+        yn_initLogin();
+    </script>
+</body>
+</html>

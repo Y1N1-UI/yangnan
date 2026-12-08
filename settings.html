@@ -136,8 +136,13 @@
         /* ========== JS效果3：返回与操作 ========== */
         function yn_initActions() {
             document.getElementById('yn_back_btn').addEventListener('click', () => { window.location.href = 'mine.html'; });
-            document.getElementById('yn_switch_account').addEventListener('click', () => yn_showToast('登录其他账号'));
-            document.getElementById('yn_logout_btn').addEventListener('click', () => yn_showToast('已退出登录（演示）'));
+            document.getElementById('yn_switch_account').addEventListener('click', () => { window.location.href = 'register.html'; });
+            // 退出登录：清除登录态 -> 跳转登录页
+            document.getElementById('yn_logout_btn').addEventListener('click', () => {
+                localStorage.removeItem('yn_token');
+                yn_showToast('已退出登录');
+                setTimeout(() => { window.location.href = 'login.html'; }, 600);
+            });
             document.querySelectorAll('.yn_settings_footer a').forEach(a => {
                 a.addEventListener('click', (e) => {
                     e.preventDefault();
