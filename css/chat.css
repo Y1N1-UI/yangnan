@@ -55,8 +55,8 @@
 
 /* 好友提示条 */
 .yn_friend_bar {
-    background: #f0f1f4;
-    border-radius: 14px;
+    background: none;
+    border-radius: 0;
     margin: 4px 10px 6px;
     padding: 10px 13px;
     display: flex;
@@ -109,70 +109,22 @@
 .yn_msg_avatar {
     width: 34px;
     height: 34px;
-    border-radius: 8px;
     flex-shrink: 0;
-    background: #dfe7f0;
+    /* 放大并裁掉图片自带的白边，圆形头像 */
+    clip-path: circle(42% at 50% 50%);
+    transform: scale(1.1);
 }
 .yn_msg_self {
     justify-content: flex-end;
 }
 
-/* 橙色代付气泡 */
-.yn_pay_bubble {
-    background: linear-gradient(135deg, #f8a13f 0%, #f39324 100%);
+/* 代付卡片（整卡本地图片） */
+.yn_pay_img {
+    width: 232px;
+    display: block;
     border-radius: 12px;
-    overflow: hidden;
-    width: 250px;
-    box-shadow: 0 3px 8px rgba(243, 147, 36, 0.3);
-}
-.yn_pay_main {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 14px 10px;
-}
-.yn_pay_logo {
-    width: 38px;
-    height: 38px;
-    border: 1.5px solid rgba(255, 255, 255, 0.9);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     flex-shrink: 0;
-}
-.yn_pay_logo svg {
-    width: 24px;
-    height: 24px;
-}
-.yn_pay_info {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-}
-.yn_pay_title {
-    color: #fff;
-    font-size: 15px;
-    font-weight: 800;
-}
-.yn_pay_amount {
-    color: rgba(255, 255, 255, 0.95);
-    font-size: 13px;
-}
-.yn_pay_footer {
-    background: rgba(255, 255, 255, 0.22);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 6px 12px;
-    color: #fff;
-    font-size: 12px;
-}
-.yn_pay_footer i {
-    font-style: normal;
-    font-size: 13px;
-    font-weight: 800;
-    opacity: 0.9;
+    box-shadow: 0 3px 8px rgba(243, 147, 36, 0.3);
 }
 
 /* 系统提示文本 */

@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="css/balance.css">
 </head>
 <body>
-    <div class="yn_phone_container yn_scroll_page">
+    <div class="yn_phone_container yn_scroll_page yn_bal_bg">
         <!-- 蓝色渐变头部 -->
         <div class="yn_bal_header">
             <div class="yn_status_bar">
@@ -28,8 +28,8 @@
             </div>
         </div>
 
-        <!-- 余额卡片 -->
-        <div class="yn_bal_card">
+        <!-- 余额卡片（含完善信息通知条） -->
+        <div class="yn_bal_card yn_bal_card_tall">
             <div class="yn_safe_strip" id="yn_safe_strip">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#3d8bff" stroke-width="2"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 10-4-1.6-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4" stroke="#3d8bff"/></svg>
                 资金安全有保障 <i class="yn_bal_arrow"></i>
@@ -42,13 +42,11 @@
                 <span class="yn_btn_withdraw" id="yn_withdraw_btn">提现</span>
                 <span class="yn_btn_recharge" id="yn_recharge_btn">充值</span>
             </div>
-        </div>
-
-        <!-- 完善信息通知条 -->
-        <div class="yn_notice_card">
-            <img class="yn_notice_icon" src="images/声音.png" alt="通知">
-            <span class="yn_notice_text">请完善账户信息以使用支付相...</span>
-            <span class="yn_notice_btn" id="yn_upload_btn">去上传</span>
+            <div class="yn_notice_row">
+                <img class="yn_notice_icon" src="images/声音.png" alt="通知">
+                <span class="yn_notice_text">请完善账户信息以使用支付相...</span>
+                <span class="yn_notice_btn" id="yn_upload_btn">去上传</span>
+            </div>
         </div>
 
         <!-- 功能图标行（由JS渲染） -->
@@ -82,7 +80,7 @@
             return new Promise((resolve) => {
                 setTimeout(() => {
                     resolve([
-                        { name: '转账', icon: 'images/转账2.png' },
+                        { name: '转账', icon: 'images/转账3.png' },
                         { name: '银行卡', icon: 'images/银行卡1.png' },
                         { name: '亲情卡', icon: 'images/亲情卡.png' },
                         { name: '小荷包', icon: 'images/小荷包.png' },
@@ -127,12 +125,13 @@
         function yn_renderFuncs() {
             yn_fetchFuncList().then(data => {
                 console.log('余额功能入口接口返回：', data);
-                document.getElementById('yn_func_card').innerHTML = data.map(item => `
+                document.getElementById('yn_func_card').innerHTML =
+                    '<div class="yn_func_row">' + data.map(item => `
                     <div class="yn_func_item" data-name="${item.name}">
                         <img src="${item.icon}" alt="${item.name}">
                         <span>${item.name}</span>
                     </div>
-                `).join('');
+                `).join('') + '</div><div class="yn_func_dots"><i class="on"></i><i></i></div>';
                 document.querySelectorAll('.yn_func_item').forEach(item => {
                     item.addEventListener('click', () => yn_showToast(item.dataset.name));
                 });
