@@ -1,0 +1,228 @@
+/*
+ * 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash
+ * 说明：支付宝我的页样式（一比一还原截图：浅蓝渐变头部 + 会员/账单/资产 + 宫格 + 民生保障 + 订单）
+ */
+
+/* ========== 渐变背景头部 ========== */
+.yn_mine_bg {
+    background: linear-gradient(180deg, #cfe3fd 0%, #ddeafc 46%, rgba(245, 246, 248, 0) 100%);
+    padding-bottom: 10px;
+    flex-shrink: 0;
+}
+.yn_mine_status {
+    background: transparent;
+    color: #111;
+}
+
+/* 顶部图标 */
+.yn_mine_top_icons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 4px 16px 0;
+}
+.yn_mine_top_icons img {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+}
+
+/* 用户信息 */
+.yn_profile_row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px 6px;
+    cursor: pointer;
+}
+.yn_profile_avatar {
+    width: 62px;
+    height: 62px;
+    border-radius: 10px;
+    background: #dfe7f0;
+}
+.yn_profile_info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.yn_profile_name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1f2329;
+}
+.yn_profile_tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.yn_phone_chip {
+    background: rgba(255, 255, 255, 0.85);
+    color: #4a5568;
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 11px;
+}
+.yn_cert_chip {
+    background: rgba(255, 255, 255, 0.85);
+    color: #4a5568;
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+.yn_chip_arrow {
+    width: 6px;
+    height: 6px;
+    border-top: 1.5px solid #98a2ad;
+    border-right: 1.5px solid #98a2ad;
+    transform: rotate(45deg);
+}
+
+/* 支付宝会员 */
+.yn_member_row {
+    margin: 10px 10px 0;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 15px;
+    padding: 13px 13px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+}
+.yn_member_icon {
+    width: 26px;
+    height: 26px;
+}
+.yn_member_name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+}
+.yn_member_level {
+    background: #eaf3ff;
+    color: var(--yn-blue);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 9px;
+    white-space: nowrap;
+}
+.yn_member_right {
+    margin-left: auto;
+    font-size: 12px;
+    color: #9aa3ad;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+/* ========== 通用小箭头 ========== */
+.yn_row_arrow {
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid #c3c9d1;
+    border-right: 2px solid #c3c9d1;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+.yn_arrow_small {
+    width: 6px;
+    height: 6px;
+}
+
+/* ========== 列表卡片 ========== */
+.yn_cell_card {
+    background: #fff;
+    border-radius: 16px;
+    margin: 10px 10px 0;
+    padding: 2px 14px;
+}
+.yn_first_card {
+    margin-top: 12px;
+}
+.yn_cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    cursor: pointer;
+}
+.yn_cell + .yn_cell {
+    border-top: 1px solid #f5f6f8;
+}
+.yn_cell_icon {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+}
+.yn_cell_name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #26292e;
+}
+.yn_cell_tip {
+    margin-left: auto;
+    font-size: 12px;
+    color: #b0b6bf;
+    white-space: nowrap;
+}
+.yn_cell .yn_row_arrow {
+    margin-left: auto;
+}
+.yn_cell .yn_cell_tip ~ .yn_row_arrow {
+    margin-left: 6px;
+}
+
+/* ========== 宫格卡片 ========== */
+.yn_grid_card {
+    background: #fff;
+    border-radius: 16px;
+    margin: 10px 10px 0;
+    padding: 16px 6px 10px;
+}
+.yn_grid_title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+    padding: 0 10px 8px;
+}
+.yn_grid_row {
+    display: flex;
+    flex-wrap: wrap;
+}
+.yn_grid_item {
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 0;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s ease;
+}
+.yn_grid_item:active {
+    transform: scale(0.92);
+}
+.yn_grid_icon {
+    width: 30px;
+    height: 30px;
+}
+.yn_icon_svg {
+    width: 30px;
+    height: 30px;
+}
+.yn_grid_item span {
+    font-size: 12px;
+    color: #333;
+}
+.yn_grid_tip {
+    font-style: normal;
+    font-size: 10px;
+    color: var(--yn-blue);
+    margin-top: -3px;
+}

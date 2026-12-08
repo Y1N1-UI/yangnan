@@ -1,418 +1,465 @@
 /*
- * 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-05 | 大模型：DeepSeek-V4-Flash / GLM-5.3-Flash（规范重构）
- * 说明：支付宝理财页样式表
+ * 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash
+ * 说明：支付宝理财页样式（一比一还原截图：资产概览 + 图标 + 股票卡片 + 安稳理财）
  */
-/* ========== 全局重置与变量 ========== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-}
-:root {
-    --yang-primary: #1677ff;
-    --yang-blue-start: #1a6fd6;
-    --yang-blue-end: #4a9eff;
-    --yang-bg: #f5f6f8;
-    --yang-card-bg: #ffffff;
-    --yang-text-main: #333333;
-    --yang-text-sub: #999999;
-    --yang-radius: 16px;
-}
-html, body {
-    height: 100%;
-    overflow: hidden;
-}
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
-    background: #e8e8e8;
-    color: var(--yang-text-main);
-    line-height: 1.4;
-}
 
-/* ========== 手机容器 ========== */
-.yn_phone_container {
-    max-width: 420px;
-    margin: 0 auto;
-    height: 100vh;
-    background: var(--yang-bg);
-    position: relative;
-    box-shadow: 0 0 20px rgba(0,0,0,0.1);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-/* ========== 顶部蓝色头部 ========== */
+/* ========== 蓝色头部 ========== */
 .yn_blue_header {
-    background: linear-gradient(180deg, var(--yang-blue-start), var(--yang-blue-end));
+    background: linear-gradient(180deg, #1f66ee 0%, #2f7bf6 70%, #4a90ff 100%);
+    padding-bottom: 26px;
     flex-shrink: 0;
 }
 
-/* ========== 状态栏 ========== */
-.yn_status_bar {
-    padding: 8px 20px 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #fff;
-    font-size: 15px;
-    font-weight: 600;
-}
-.yn_status_right {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-.yn_battery {
-    background: #34c759;
-    color: #fff;
-    padding: 1px 6px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-/* ========== 搜索栏 ========== */
+/* 搜索栏 */
 .yn_search_row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 16px;
-}
-.yn_ai_avatar {
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
-    cursor: pointer;
-}
-.yn_ai_avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+    padding: 6px 14px 0;
 }
 .yn_search_bar {
-    flex: 1;
     background: #fff;
-    border-radius: 20px;
-    height: 36px;
+    border-radius: 18px;
+    height: 34px;
     display: flex;
     align-items: center;
-    padding: 0 14px;
-    font-size: 13px;
-    color: #999;
+    justify-content: space-between;
+    padding: 0 14px 0 12px;
     cursor: pointer;
 }
-.yn_search_bar .highlight {
-    color: #ff4d4f;
+.yn_search_glass {
+    width: 17px;
+    height: 17px;
 }
-.yn_top_icon {
-    width: 24px;
-    height: 24px;
-    cursor: pointer;
-}
-.yn_top_icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+.yn_search_btn {
+    color: var(--yn-blue);
+    font-size: 14px;
+    font-weight: 600;
 }
 
-/* ========== 资产概览区 ========== */
+/* 资产概览 */
 .yn_assets_row {
     display: flex;
-    padding: 10px 16px 16px;
+    align-items: flex-end;
+    padding: 16px 16px 0;
     color: #fff;
+    gap: 12px;
+}
+.yn_assets_row .yn_asset_main {
+    flex: 1.7;
 }
 .yn_asset_col {
-    flex: 1;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.yn_asset_col + .yn_asset_col {
+    margin-left: 18px;
+}
+.yn_asset_chip {
+    background: rgba(255, 255, 255, 0.26);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 8px;
+    border-radius: 9px;
+    white-space: nowrap;
 }
 .yn_asset_label {
     font-size: 12px;
-    opacity: 0.85;
+    color: rgba(255, 255, 255, 0.92);
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
+    white-space: nowrap;
 }
-.yn_asset_label img {
-    width: 16px;
-    height: 16px;
-    opacity: 0.9;
+.yn_eye {
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
 }
 .yn_asset_value {
-    font-size: 32px;
-    font-weight: 700;
-    margin-top: 2px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
 }
 .yn_asset_value small {
-    font-size: 14px;
-    font-weight: 400;
-    opacity: 0.8;
+    font-size: 13px;
+    font-weight: 600;
+    margin-left: 2px;
 }
-.yn_asset_badge {
-    display: inline-block;
-    background: rgba(255,255,255,0.25);
-    font-size: 10px;
-    padding: 1px 6px;
-    border-radius: 8px;
-    margin-left: 4px;
-    vertical-align: middle;
+.yn_asset_col:not(.yn_asset_main) {
+    padding-bottom: 2px;
 }
-.yn_expand_arrow {
-    text-align: center;
-    color: rgba(255,255,255,0.8);
-    font-size: 14px;
-    padding-bottom: 8px;
-    cursor: pointer;
+.yn_asset_col:not(.yn_asset_main) .yn_asset_value {
+    font-size: 22px;
 }
 
-/* ========== 福利中心 ========== */
-.yn_welfare_bar {
-    margin: 0 12px;
-    background: linear-gradient(90deg, #1a5fb4, #2a7fd6);
-    border-radius: 12px 12px 0 0;
-    padding: 10px 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.yn_welfare_title {
-    color: #ffd700;
-    font-size: 15px;
-    font-weight: 700;
-}
-.yn_welfare_right {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    background: #fff8e1;
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 12px;
-    color: #d48806;
-    cursor: pointer;
+/* ========== 白色内容区 ========== */
+.yn_main_card {
+    background: #f5f6f8;
+    border-radius: 18px 18px 0 0;
+    margin-top: -14px;
+    position: relative;
+    z-index: 2;
+    padding: 16px 14px 0;
 }
 
-/* ========== 应用网格卡片 ========== */
+/* 应用图标卡 */
 .yn_app_card {
     background: #fff;
-    margin: 0 12px;
-    padding: 16px 8px 10px;
+    border-radius: 16px;
+    padding: 12px 6px 8px;
 }
 .yn_app_row {
     display: flex;
-    justify-content: space-around;
-    margin-bottom: 14px;
 }
-.yn_app_row:last-of-type {
-    margin-bottom: 4px;
+/* 第二行只有“更多”，对齐到第一列 */
+.yn_app_row:last-of-type .yn_app_item:only-child {
+    flex: none;
+    width: 20%;
 }
 .yn_app_item {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
+    padding: 8px 0 10px;
     cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.yn_app_item:active {
+    transform: scale(0.92);
 }
 .yn_app_icon {
-    width: 42px;
-    height: 42px;
-}
-.yn_app_icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+    width: 44px;
+    height: 44px;
 }
 .yn_app_label {
     font-size: 12px;
     color: #333;
 }
-.yn_page_dots {
-    display: flex;
-    justify-content: center;
-    gap: 5px;
-    margin-top: 6px;
-}
-.yn_dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #ddd;
-}
-.yn_dot.active {
-    background: var(--yang-primary);
-    width: 14px;
-    border-radius: 3px;
-}
 
-/* ========== 余额宝推荐卡片 ========== */
-.yn_yuebao_card {
+/* ========== 股票卡片 ========== */
+.yn_stock_card {
     background: #fff;
-    margin: 8px 12px;
-    border-radius: var(--yang-radius);
+    border-radius: 16px;
     padding: 14px;
-    flex-shrink: 0;
+    margin-top: 12px;
 }
-.yn_yuebao_header {
+.yn_stock_head {
     display: flex;
-    align-items: baseline;
-    gap: 8px;
-    margin-bottom: 10px;
+    align-items: center;
+    gap: 7px;
 }
-.yn_yuebao_title {
-    font-size: 18px;
-    font-weight: 700;
+.yn_stock_logo {
+    width: 22px;
+    height: 22px;
 }
-.yn_yuebao_sub {
+.yn_stock_title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #222;
+}
+.yn_stock_sub {
     font-size: 12px;
     color: #999;
 }
-.yn_promo_row {
+
+/* 粉色推广区 */
+.yn_stock_promo {
+    background: linear-gradient(135deg, #fdf0ef 0%, #fbe3e3 60%, #f8d8d8 100%);
+    border-radius: 14px;
+    padding: 12px;
+    margin-top: 10px;
     display: flex;
-    gap: 10px;
-    overflow-x: auto;
+    gap: 8px;
+    position: relative;
 }
-.yn_promo_main {
+.yn_promo_left {
     flex: 1;
-    min-width: 220px;
-    border-radius: 12px;
-    overflow: hidden;
-    position: relative;
-}
-.yn_promo_main img {
-    width: 100%;
-    display: block;
-}
-.yn_promo_side {
-    min-width: 120px;
-    border-radius: 12px;
-    overflow: hidden;
-}
-.yn_promo_side img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* ========== Tab栏 ========== */
-.yn_tabs_row {
     display: flex;
-    margin: 8px 12px 0;
-    background: #e8f0fc;
-    border-radius: 14px 14px 0 0;
-    padding: 10px 16px 0;
-    gap: 24px;
-    flex-shrink: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
 }
-.yn_tab_item {
-    font-size: 16px;
-    color: #666;
-    padding-bottom: 8px;
-    cursor: pointer;
-    position: relative;
-    font-weight: 500;
-}
-.yn_tab_item.active {
-    color: #333;
+.yn_promo_title,
+.yn_promo_title2 {
+    font-size: 13px;
     font-weight: 700;
+    color: #333;
 }
-.yn_tab_item.active::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 24px;
-    height: 3px;
-    background: var(--yang-primary);
-    border-radius: 2px;
-}
-
-/* ========== 底部导航 ========== */
-.yn_bottom_nav {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 420px;
-    background: #fff;
+.yn_coin {
+    background: linear-gradient(180deg, #ffe08a, #ffc53d);
+    color: #b06b00;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
     display: flex;
-    justify-content: space-around;
-    padding: 6px 0 12px;
-    border-top: 1px solid #eee;
-    z-index: 100;
-    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(214, 141, 22, 0.4);
+    animation: yn_coin_float 2s ease-in-out infinite;
 }
-.yn_nav_item {
+@keyframes yn_coin_float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+.yn_promo_link {
+    font-size: 11px;
+    color: #8a6a4f;
+    margin-top: auto;
+}
+.yn_promo_mid {
+    flex: 1.6;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2px;
+}
+.yn_promo_title2 {
+    align-self: flex-start;
+}
+.yn_gauge {
+    width: 108px;
+    height: 60px;
+}
+.yn_gauge_labels {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #8a6a4f;
+}
+.yn_gauge_strong {
+    color: #d4383a;
+    font-weight: 800;
+    font-size: 12px;
+}
+.yn_promo_btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background: linear-gradient(135deg, #3a3a3a, #171717);
+    color: #fff;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 14px;
     cursor: pointer;
 }
-.yn_nav_icon {
-    width: 24px;
-    height: 24px;
-}
-.yn_nav_icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-.yn_nav_label {
-    font-size: 10px;
-    color: #666;
-}
-.yn_nav_item.active .yn_nav_label {
-    color: var(--yang-primary);
-    font-weight: 600;
-}
-.yn_nav_round {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #1677ff, #69b1ff);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
+.yn_promo_btn b {
+    color: #ff5b5b;
     font-size: 14px;
-    margin-top: -14px;
-    box-shadow: 0 4px 12px rgba(22,119,255,0.4);
+    font-style: italic;
+    margin-right: 1px;
 }
 
-/* ========== Toast ========== */
-.yn_toast {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: rgba(0,0,0,0.75);
-    color: #fff;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-size: 13px;
-    z-index: 999;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s;
+/* 市场行情行 */
+.yn_market_row {
+    display: flex;
+    align-items: center;
+    padding: 12px 2px 4px;
+    gap: 10px;
 }
-.yn_toast.show {
-    opacity: 1;
+.yn_market_col {
+    flex: 1.2;
 }
-.yn_bottom_spacer {
-    height: 60px;
-    flex-shrink: 0;
-}
-/* ========== 字体图标（iconfont）下导航 ========== */
-.yn_nav_icon .iconfont {
-    display: block;
-    font-size: 22px;
-    line-height: 24px;
-    color: #666;
-    font-style: normal;
+.yn_market_mid {
+    flex: 1;
     text-align: center;
 }
-.yn_nav_item.active .yn_nav_icon .iconfont {
-    color: var(--yang-primary);
+.yn_market_right {
+    flex: 1.1;
+    display: flex;
+    justify-content: flex-end;
+}
+.yn_index_num {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1aa855;
+    white-space: nowrap;
+}
+.yn_index_down {
+    font-size: 12px;
+    font-weight: 700;
+    margin-left: 3px;
+}
+.yn_index_name {
+    font-size: 12px;
+    color: #999;
+    margin-top: 2px;
+}
+.yn_market_label {
+    font-size: 12px;
+    color: #999;
+}
+.yn_market_val {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+    margin-top: 2px;
+}
+.yn_thermo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.yn_thermo svg {
+    width: 20px;
+    height: 20px;
+}
+.yn_thermo_text {
+    font-size: 11px;
+    color: #999;
+    white-space: nowrap;
+}
+.yn_thermo_text b {
+    display: block;
+    font-size: 13px;
+    color: #333;
+}
+.yn_thermo_text i {
+    font-style: normal;
+    color: var(--yn-blue);
+    font-weight: 600;
+    font-size: 11px;
+}
+
+/* 涨幅排行 */
+.yn_rank_row {
+    display: flex;
+    padding: 8px 0 2px;
+}
+.yn_rank_col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.yn_rank_name {
+    font-size: 13px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.yn_rank_name i {
+    font-style: normal;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px 4px 4px 1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.yn_rank_money {
+    font-size: 14px;
+    font-weight: 800;
+    color: #e34d4d;
+}
+.yn_rank_stock {
+    font-size: 11px;
+    color: #999;
+}
+
+/* 体验金行 */
+.yn_experience_row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-top: 1px solid #f5f5f5;
+    margin-top: 10px;
+    padding: 12px 2px 2px;
+}
+.yn_exp_coin {
+    font-size: 15px;
+}
+.yn_exp_text {
+    flex: 1;
+    font-size: 13px;
+    color: #8a6a4f;
+}
+.yn_exp_text b {
+    color: #333;
+    font-size: 14px;
+}
+.yn_exp_link {
+    color: var(--yn-blue);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ========== 安稳理财卡片 ========== */
+.yn_stable_card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px;
+    margin: 12px 0;
+    cursor: pointer;
+}
+.yn_stable_head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.yn_stable_title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #222;
+}
+.yn_stable_slogan {
+    flex: 1;
+    color: var(--yn-blue);
+    font-size: 13px;
+}
+.yn_stable_slogan i {
+    font-style: normal;
+    font-size: 12px;
+}
+.yn_stable_arrow {
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid #bbb;
+    border-right: 2px solid #bbb;
+    transform: rotate(45deg);
+}
+.yn_stable_item {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.yn_stable_name {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.yn_stable_tags {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.yn_tag_gray {
+    background: #f2f3f5;
+    color: #888;
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 5px;
+}
+.yn_tag_blue {
+    background: #e8f1ff;
+    color: var(--yn-blue);
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 5px;
 }

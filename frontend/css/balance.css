@@ -1,0 +1,287 @@
+/*
+ * 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash
+ * 说明：支付宝余额页样式（一比一还原截图：蓝色渐变头部 + 余额卡片 + 通知条 + 功能行 + 变动明细）
+ */
+
+/* ========== 蓝色渐变头部 ========== */
+.yn_bal_header {
+    background: linear-gradient(180deg, #2f7bf6 0%, #4a90ff 100%);
+    padding-bottom: 46px;
+    flex-shrink: 0;
+}
+.yn_bal_nav {
+    display: flex;
+    align-items: center;
+    padding: 6px 14px 0;
+}
+.yn_header_back {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    filter: invert(1) brightness(2);
+}
+.yn_bal_title {
+    margin-left: 8px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+}
+.yn_bal_more {
+    margin-left: auto;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    filter: invert(1) brightness(2);
+}
+
+/* ========== 余额卡片 ========== */
+.yn_bal_card {
+    background: #fff;
+    border-radius: 18px;
+    margin: -34px 10px 0;
+    position: relative;
+    z-index: 2;
+    padding: 0 0 22px;
+    overflow: hidden;
+}
+.yn_safe_strip {
+    background: #eaf3ff;
+    color: #3d8bff;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 0;
+    cursor: pointer;
+}
+.yn_safe_strip svg {
+    width: 14px;
+    height: 14px;
+}
+.yn_bal_arrow {
+    width: 6px;
+    height: 6px;
+    border-top: 1.6px solid #7fb0f9;
+    border-right: 1.6px solid #7fb0f9;
+    transform: rotate(45deg);
+    display: inline-block;
+}
+.yn_arrow_dark {
+    border-color: #c3c9d1;
+    width: 7px;
+    height: 7px;
+}
+.yn_bal_label {
+    text-align: center;
+    font-size: 14px;
+    color: #8a929c;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.yn_eye {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+.yn_bal_amount {
+    text-align: center;
+    font-size: 46px;
+    font-weight: 800;
+    color: #1f2329;
+    letter-spacing: 1px;
+    margin: 8px 0 26px;
+}
+.yn_bal_btns {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 40px;
+}
+.yn_btn_withdraw {
+    flex: 1;
+    background: #f5f6f8;
+    color: #26292e;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    padding: 12px 0;
+    border-radius: 26px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.yn_btn_recharge {
+    flex: 1.15;
+    background: linear-gradient(90deg, #2f7bf6, #1c6df2);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    padding: 12px 0;
+    border-radius: 26px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(28, 109, 242, 0.35);
+    transition: transform 0.2s ease;
+}
+.yn_btn_withdraw:active,
+.yn_btn_recharge:active {
+    transform: scale(0.96);
+}
+
+/* ========== 完善信息通知条 ========== */
+.yn_notice_card {
+    background: #fff;
+    border-radius: 16px;
+    margin: 12px 10px 0;
+    padding: 12px 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.yn_notice_icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+.yn_notice_text {
+    flex: 1;
+    font-size: 14px;
+    color: #4a5568;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.yn_notice_btn {
+    background: var(--yn-blue);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 13px;
+    border-radius: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ========== 功能图标行 ========== */
+.yn_func_card {
+    background: #fff;
+    border-radius: 16px;
+    margin: 12px 10px 0;
+    padding: 15px 6px 11px;
+    display: flex;
+}
+.yn_func_item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.yn_func_item:active {
+    transform: scale(0.92);
+}
+.yn_func_item img {
+    width: 26px;
+    height: 26px;
+}
+.yn_func_item span {
+    font-size: 12px;
+    color: #333;
+}
+
+/* ========== 余额变动明细 ========== */
+.yn_detail_card {
+    background: #fff;
+    border-radius: 16px;
+    margin: 12px 10px 0;
+    padding: 16px 14px 4px;
+}
+.yn_detail_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.yn_detail_title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+}
+.yn_detail_all {
+    font-size: 13px;
+    color: #9aa3ad;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.yn_detail_item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+}
+.yn_detail_icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.yn_detail_info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.yn_detail_name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #26292e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.yn_detail_time {
+    font-size: 12px;
+    color: #b0b6bf;
+}
+.yn_detail_right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+}
+.yn_detail_money {
+    font-size: 16px;
+    font-weight: 800;
+    color: #1f2329;
+}
+.yn_detail_left {
+    font-size: 12px;
+    color: #b0b6bf;
+}
+
+/* ========== 页脚 ========== */
+.yn_bal_footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 20px 0 8px;
+    font-size: 14px;
+    color: #5a6572;
+    cursor: pointer;
+}
+.yn_bal_footer img {
+    width: 17px;
+    height: 17px;
+}
+.yn_spacer_small {
+    height: 30px;
+}

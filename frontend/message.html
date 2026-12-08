@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001010531 杨楠 - 支付宝消息页</title>
+    <link rel="icon" href="data:images/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/message.css">
+</head>
+<body>
+    <div class="yn_phone_container yn_scroll_page">
+        <!-- 状态栏 -->
+        <div class="yn_status_bar yn_msg_status">
+            <span id="yn_time">19:51</span>
+            <span class="yn_island"></span>
+            <div class="yn_status_right">
+                <span>5G</span>
+                <span class="yn_battery">82</span>
+            </div>
+        </div>
+
+        <!-- 顶部：标题 + 搜索 + 通讯录 + 添加 -->
+        <div class="yn_msg_header">
+            <span class="yn_msg_title">消息</span>
+            <img class="yn_msg_broom" src="images/小扫把.png" alt="清理" id="yn_clean_btn">
+            <div class="yn_msg_search" id="yn_msg_search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#9aa3ad" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+                <input type="text" id="yn_search_input" placeholder="搜索好友等">
+            </div>
+            <img class="yn_header_icon" src="images/人像.png" alt="通讯录" id="yn_contacts_btn">
+            <img class="yn_header_icon" src="images/加号.png" alt="添加" id="yn_add_btn">
+        </div>
+
+        <!-- 会话卡片 -->
+        <div class="yn_session_card">
+            <div class="yn_session_head">
+                <span class="yn_session_title">全部会话</span>
+                <div class="yn_session_tools">
+                    <span class="yn_tool_glyph" data-name="提及">@</span>
+                    <span class="yn_tool_glyph" data-name="红包">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#8a929c" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 8c2.5 2.6 5.5 4 8 4s5.5-1.4 8-4"/><circle cx="12" cy="13" r="1.6"/></svg>
+                    </span>
+                    <span class="yn_tool_glyph" data-name="转账">&#165;</span>
+                    <span class="yn_tool_glyph" data-name="礼物">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#8a929c" stroke-width="1.8"><rect x="4" y="9" width="16" height="12" rx="1.5"/><path d="M3 6h18v3H3zM12 6v15M12 6c-1.5-3-6-3.4-6-1s4 1 6 1zM12 6c1.5-3 6-3.4 6-1s-4 1-6 1z"/></svg>
+                    </span>
+                </div>
+            </div>
+
+            <!-- 会话列表（由JS渲染） -->
+            <div id="yn_session_list"></div>
+        </div>
+
+        <div class="yn_bottom_spacer"></div>
+
+        <!-- 底部导航 -->
+        <div class="yn_bottom_nav">
+            <a class="yn_nav_item" href="index.html">
+                <img src="images/首页.png" alt="首页"><span>首页</span>
+            </a>
+            <a class="yn_nav_item" href="licai.html">
+                <img src="images/理财.png" alt="理财"><span>理财</span>
+            </a>
+            <a class="yn_nav_item" href="video.html">
+                <img src="images/视频.png" alt="视频"><span>视频</span>
+            </a>
+            <a class="yn_nav_item active" href="message.html">
+                <img src="images/消息1.png" alt="消息"><span>消息</span>
+            </a>
+            <a class="yn_nav_item" href="mine.html">
+                <img src="images/我的.png" alt="我的"><span>我的</span>
+            </a>
+        </div>
+
+        <div class="yn_toast" id="yn_toast"></div>
+    </div>
+
+    <script>
+        /* ========== 作者信息 ========== */
+        /* 学号：24001010531  姓名：杨楠 */
+
+        /* ========== Mock模拟fetch接口 ========== */
+        // 接口1：获取会话列表
+        function yn_fetchSessionList() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve([
+                        { type: 'normal', icon: 'images/通知消息.png', name: '通知消息', tag: '', text: '支付宝卡包｜爆红包等3张优惠券未使用', time: '16:47', link: 'msg-service.html?from=message' },
+                        { type: 'divider', text: '2周前的消息' },
+                        { type: 'normal', icon: 'images/林大宝.png', name: '林大宝', tag: '', text: '[转账]转账给林洁4.00元', time: '26/9/9', link: 'chat.html' },
+                        { type: 'normal', icon: 'images/生日提醒.png', name: '生日提醒', tag: '', text: '今天有1个好友过生日，送上祝福吧', time: '26/6/8', badge: 1, link: '' },
+                        { type: 'normal', icon: 'images/头像1.png', name: '子涵', tag: '陌生人', text: '[代付]对方已为你付款', time: '25/11/24', link: 'chat.html' },
+                        { type: 'normal', icon: 'images/头像.png', name: '丽', tag: '陌生人', text: '[转账]转账给*丽5.00元', time: '25/7/4', link: 'chat.html' }
+                    ]);
+                }, 200);
+            });
+        }
+
+        /* ========== 工具函数 ========== */
+        function yn_showToast(text) {
+            const yn_toast = document.getElementById('yn_toast');
+            yn_toast.textContent = text;
+            yn_toast.classList.add('show');
+            setTimeout(() => yn_toast.classList.remove('show'), 1500);
+        }
+
+        /* ========== JS效果1：实时时钟 ========== */
+        function yn_updateClock() {
+            const yn_now = new Date();
+            const yn_h = String(yn_now.getHours()).padStart(2, '0');
+            const yn_m = String(yn_now.getMinutes()).padStart(2, '0');
+            document.getElementById('yn_time').textContent = yn_h + ':' + yn_m;
+        }
+        setInterval(yn_updateClock, 1000);
+        yn_updateClock();
+
+        /* ========== JS效果2：渲染会话列表（fetch + 数据驱动） ========== */
+        function yn_renderSessions() {
+            yn_fetchSessionList().then(data => {
+                console.log('会话列表接口返回：', data);
+                document.getElementById('yn_session_list').innerHTML = data.map(item => {
+                    if (item.type === 'divider') {
+                        return '<div class="yn_session_divider">' + item.text + '</div>';
+                    }
+                    return `
+                        <a class="yn_session_item" data-link="${item.link}" data-name="${item.name}">
+                            <img class="yn_session_avatar" src="${item.icon}" alt="${item.name}">
+                            <div class="yn_session_body">
+                                <div class="yn_session_name">${item.name}${item.tag ? '<i class="yn_tag_stranger">' + item.tag + '</i>' : ''}</div>
+                                <div class="yn_session_text">${item.text}</div>
+                            </div>
+                            <div class="yn_session_right">
+                                <span class="yn_session_time">${item.time}</span>
+                                ${item.badge ? '<span class="yn_session_badge">' + item.badge + '</span>' : ''}
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+
+                document.querySelectorAll('.yn_session_item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        if (item.dataset.link) {
+                            window.location.href = item.dataset.link;
+                        } else {
+                            yn_showToast('打开「' + item.dataset.name + '」');
+                        }
+                    });
+                });
+            });
+        }
+
+        /* ========== JS效果3：搜索过滤会话 ========== */
+        function yn_initSearch() {
+            const yn_input = document.getElementById('yn_search_input');
+            yn_input.addEventListener('input', () => {
+                const yn_kw = yn_input.value.trim().toLowerCase();
+                document.querySelectorAll('.yn_session_item').forEach(item => {
+                    const yn_hit = item.dataset.name.toLowerCase().includes(yn_kw) ||
+                                   item.querySelector('.yn_session_text').textContent.toLowerCase().includes(yn_kw);
+                    item.style.display = yn_hit ? 'flex' : 'none';
+                });
+            });
+        }
+
+        /* ========== JS效果4：顶部按钮交互 ========== */
+        function yn_initHeader() {
+            document.getElementById('yn_clean_btn').addEventListener('click', () => yn_showToast('清理会话'));
+            document.getElementById('yn_msg_search').addEventListener('click', () => document.getElementById('yn_search_input').focus());
+            document.getElementById('yn_contacts_btn').addEventListener('click', () => yn_showToast('打开通讯录'));
+            document.getElementById('yn_add_btn').addEventListener('click', () => yn_showToast('发起聊天'));
+            document.querySelectorAll('.yn_tool_glyph').forEach(g => {
+                g.addEventListener('click', () => yn_showToast(g.dataset.name));
+            });
+        }
+
+        /* ========== 初始化 ========== */
+        yn_renderSessions();
+        yn_initSearch();
+        yn_initHeader();
+    </script>
+</body>
+</html>

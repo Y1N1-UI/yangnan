@@ -1,0 +1,118 @@
+/*
+ * 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash
+ * 说明：支付宝设置页样式（一比一还原截图：分组列表 + 登录其他账号/退出登录 + 协议链接）
+ */
+
+.yn_settings_status {
+    background: transparent;
+    color: #111;
+}
+
+/* ========== 页头 ========== */
+.yn_page_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px 12px;
+    flex-shrink: 0;
+}
+.yn_header_back {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+}
+.yn_header_title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.yn_header_side {
+    width: 22px;
+}
+
+/* ========== 设置分组 ========== */
+.yn_setting_card {
+    background: #fff;
+    border-radius: 16px;
+    margin: 0 10px 10px;
+    padding: 2px 14px;
+}
+.yn_setting_cell {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 0;
+    cursor: pointer;
+}
+.yn_setting_cell + .yn_setting_cell {
+    border-top: 1px solid #f5f6f8;
+}
+.yn_setting_icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+.yn_setting_name {
+    font-size: 16px;
+    color: #26292e;
+    font-weight: 500;
+}
+.yn_setting_tip {
+    margin-left: auto;
+    font-size: 13px;
+    color: #b0b6bf;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 55%;
+}
+.yn_setting_arrow {
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid #c3c9d1;
+    border-right: 2px solid #c3c9d1;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+.yn_setting_cell .yn_setting_tip ~ .yn_setting_arrow {
+    margin-left: 6px;
+}
+.yn_setting_cell .yn_setting_arrow {
+    margin-left: auto;
+}
+
+/* ========== 账号操作 ========== */
+.yn_action_card {
+    background: #fff;
+    border-radius: 16px;
+    margin: 0 10px 10px;
+}
+.yn_action_btn {
+    text-align: center;
+    font-size: 16px;
+    color: #26292e;
+    padding: 15px 0;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.yn_action_btn:active {
+    background: #f7f8fa;
+}
+
+/* ========== 页脚 ========== */
+.yn_settings_footer {
+    text-align: center;
+    font-size: 13px;
+    padding: 14px 0 10px;
+    line-height: 2;
+}
+.yn_settings_footer a {
+    color: var(--yn-blue);
+}
+.yn_spacer_small {
+    height: 30px;
+}
