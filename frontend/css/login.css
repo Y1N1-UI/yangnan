@@ -1,0 +1,248 @@
+/*
+ * 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-08 | 大模型：GLM-5.3-Flash
+ * 说明：支付宝登录页/注册页样式（一比一还原截图：浅蓝渐变背景 + 大Logo + 登录/注册表单）
+ */
+
+/* ========== 页面容器：淡蓝紫渐变背景 ========== */
+.yn_phone_container.yn_auth_page {
+    background: linear-gradient(180deg, #dfeafd 0%, #e8e4f6 42%, #f3f4f8 72%, #f5f6f8 100%);
+}
+
+/* ========== 顶部返回 ========== */
+.yn_auth_back {
+    width: 22px;
+    height: 22px;
+    margin: 14px 0 0 14px;
+    cursor: pointer;
+}
+
+/* ========== 大 Logo（SVG 绘制） ========== */
+.yn_auth_logo {
+    width: 130px;
+    margin: 56px auto 0;
+    animation: yn_logo_in 0.7s ease-out;
+}
+.yn_auth_logo svg {
+    width: 100%;
+    display: block;
+}
+.yn_logo_mid {
+    margin-top: 88px;
+}
+@keyframes yn_logo_in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 注册页欢迎语 */
+.yn_welcome {
+    text-align: center;
+    color: #333;
+    font-size: 15px;
+    margin-top: 34px;
+}
+
+/* ========== 底部操作区 ========== */
+.yn_auth_bottom {
+    margin-top: auto;
+    padding: 0 22px 26px;
+    display: flex;
+    flex-direction: column;
+}
+/* 注册页：操作区上移到中间偏下 */
+.yn_reg_bottom {
+    margin-bottom: 240px;
+    padding-bottom: 0;
+}
+/* 登录页：操作区稍微上移 */
+.yn_login_bottom {
+    margin-bottom: 86px;
+}
+
+/* 已记住账号行 */
+.yn_login_account {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 16px;
+    position: relative;
+}
+.yn_account_logo {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    object-fit: cover;
+    display: block;
+}
+.yn_account_phone {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1f2329;
+    letter-spacing: 1px;
+}
+.yn_account_clear {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.4px solid #b0b6bf;
+    position: relative;
+    cursor: pointer;
+}
+.yn_account_clear::before,
+.yn_account_clear::after {
+    content: '';
+    position: absolute;
+    left: 2.6px;
+    top: 5.2px;
+    width: 7px;
+    height: 1.4px;
+    background: #b0b6bf;
+}
+.yn_account_clear::before { transform: rotate(45deg); }
+.yn_account_clear::after { transform: rotate(-45deg); }
+.yn_account_change {
+    position: absolute;
+    right: 0;
+    color: #4a5568;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* 登录/注册大按钮 */
+.yn_auth_btn {
+    background: linear-gradient(90deg, #3a8bff, #1677ff);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    padding: 13px 0;
+    border-radius: 26px;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.yn_auth_btn:active {
+    transform: scale(0.97);
+    opacity: 0.9;
+}
+.yn_btn_disabled {
+    background: #a9c9f7;
+    cursor: not-allowed;
+}
+
+/* 登录其他账号 */
+.yn_auth_link {
+    color: #4a5568;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 16px;
+    cursor: pointer;
+}
+.yn_link_arrow {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-top: 1.5px solid #98a2ad;
+    border-right: 1.5px solid #98a2ad;
+    transform: rotate(45deg);
+    vertical-align: middle;
+    margin-left: 3px;
+}
+
+/* ========== 其他登录方式（图标行） ========== */
+.yn_quick_row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding: 0 4px;
+}
+.yn_quick_item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+.yn_quick_item span:last-child {
+    font-size: 11px;
+    color: #666;
+}
+.yn_quick_icon {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(120, 140, 170, 0.18);
+}
+.yn_quick_icon img {
+    width: 26px;
+    height: 26px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* ========== 页脚 ========== */
+.yn_auth_footer {
+    text-align: center;
+    margin-top: 30px;
+    transform: translateY(14px);
+    font-size: 14px;
+    color: #4a5568;
+}
+.yn_auth_footer a {
+    color: #4a5568;
+    cursor: pointer;
+}
+.yn_auth_footer i {
+    font-style: normal;
+    margin: 0 14px;
+    color: #c4cad3;
+}
+.yn_footer_single {
+    margin-top: 34px;
+    transform: translateY(150px);
+}
+
+/* ========== 输入框（注册页） ========== */
+.yn_reg_input_wrap {
+    background: #f0f1f4;
+    border-radius: 26px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: 52px;
+    margin-bottom: 16px;
+}
+.yn_reg_prefix {
+    color: #1f2329;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.yn_prefix_arrow {
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid #666;
+    border-bottom: 1.5px solid #666;
+    transform: rotate(45deg);
+    margin-top: -3px;
+}
+.yn_reg_input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: #1f2329;
+    margin-left: 12px;
+}
+.yn_reg_input::placeholder {
+    color: #a2a9b4;
+}

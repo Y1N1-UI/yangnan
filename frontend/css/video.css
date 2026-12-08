@@ -105,7 +105,7 @@
 .yn_action_bar {
     position: absolute;
     right: 12px;
-    bottom: 130px;
+    bottom: 78px;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -162,8 +162,9 @@
 .yn_author_avatar {
     width: 40px;
     height: 40px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    /* 放大并裁掉图片自带的白边，圆形头像 */
+    clip-path: circle(42% at 50% 50%);
+    transform: scale(1.1);
 }
 .yn_author_name {
     color: #fff;
@@ -206,6 +207,27 @@
 /* 视频页底部导航覆盖在视频之上 */
 .yn_bottom_nav.yn_nav_translucent {
     border-top: none;
+}
+
+/* ========== 播放进度条（贴视频底边，蓝色已播 + 半透明白未播） ========== */
+.yn_video_progress {
+    position: fixed;
+    bottom: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 420px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.25);
+    z-index: 30;
+    pointer-events: none;
+}
+.yn_video_progress i {
+    display: block;
+    width: 32%;
+    height: 100%;
+    background: #e5e7eb;
+    border-radius: 0 2px 2px 0;
 }
 
 /* ========== 视频页黑色底部导航（截图样式：黑底/反白图标/蓝字选中） ========== */
