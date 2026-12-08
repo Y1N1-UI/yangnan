@@ -103,11 +103,9 @@
     padding: 16px 14px 0;
 }
 
-/* 应用图标卡 */
+/* 应用图标（无白框，直接放在灰背景上） */
 .yn_app_card {
-    background: #fff;
-    border-radius: 16px;
-    padding: 12px 6px 8px;
+    padding: 4px 0 0;
 }
 .yn_app_row {
     display: flex;
@@ -131,335 +129,28 @@
     transform: scale(0.92);
 }
 .yn_app_icon {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
 }
 .yn_app_label {
     font-size: 12px;
     color: #333;
 }
 
-/* ========== 股票卡片 ========== */
-.yn_stock_card {
-    background: #fff;
-    border-radius: 16px;
-    padding: 14px;
-    margin-top: 12px;
-}
-.yn_stock_head {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-.yn_stock_logo {
-    width: 22px;
-    height: 22px;
-}
-.yn_stock_title {
-    font-size: 17px;
-    font-weight: 800;
-    color: #222;
-}
-.yn_stock_sub {
-    font-size: 12px;
-    color: #999;
-}
-
-/* 粉色推广区 */
-.yn_stock_promo {
-    background: linear-gradient(135deg, #fdf0ef 0%, #fbe3e3 60%, #f8d8d8 100%);
-    border-radius: 14px;
-    padding: 12px;
-    margin-top: 10px;
-    display: flex;
-    gap: 8px;
-    position: relative;
-}
-.yn_promo_left {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-}
-.yn_promo_title,
-.yn_promo_title2 {
-    font-size: 13px;
-    font-weight: 700;
-    color: #333;
-}
-.yn_coin {
-    background: linear-gradient(180deg, #ffe08a, #ffc53d);
-    color: #b06b00;
-    font-size: 12px;
-    font-weight: 800;
-    border-radius: 50%;
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 5px rgba(214, 141, 22, 0.4);
-    animation: yn_coin_float 2s ease-in-out infinite;
-}
-@keyframes yn_coin_float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-}
-.yn_promo_link {
-    font-size: 11px;
-    color: #8a6a4f;
-    margin-top: auto;
-}
-.yn_promo_mid {
-    flex: 1.6;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-}
-.yn_promo_title2 {
-    align-self: flex-start;
-}
-.yn_gauge {
-    width: 108px;
-    height: 60px;
-}
-.yn_gauge_labels {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    color: #8a6a4f;
-}
-.yn_gauge_strong {
-    color: #d4383a;
-    font-weight: 800;
-    font-size: 12px;
-}
-.yn_promo_btn {
-    position: absolute;
-    right: 10px;
-    top: 10px;
-    background: linear-gradient(135deg, #3a3a3a, #171717);
-    color: #fff;
-    font-size: 11px;
-    padding: 5px 10px;
-    border-radius: 14px;
-    cursor: pointer;
-}
-.yn_promo_btn b {
-    color: #ff5b5b;
-    font-size: 14px;
-    font-style: italic;
-    margin-right: 1px;
-}
-
-/* 市场行情行 */
-.yn_market_row {
-    display: flex;
-    align-items: center;
-    padding: 12px 2px 4px;
-    gap: 10px;
-}
-.yn_market_col {
-    flex: 1.2;
-}
-.yn_market_mid {
-    flex: 1;
-    text-align: center;
-}
-.yn_market_right {
-    flex: 1.1;
-    display: flex;
-    justify-content: flex-end;
-}
-.yn_index_num {
-    font-size: 20px;
-    font-weight: 800;
-    color: #1aa855;
-    white-space: nowrap;
-}
-.yn_index_down {
-    font-size: 12px;
-    font-weight: 700;
-    margin-left: 3px;
-}
-.yn_index_name {
-    font-size: 12px;
-    color: #999;
-    margin-top: 2px;
-}
-.yn_market_label {
-    font-size: 12px;
-    color: #999;
-}
-.yn_market_val {
-    font-size: 15px;
-    font-weight: 700;
-    color: #333;
-    margin-top: 2px;
-}
-.yn_thermo {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-.yn_thermo svg {
-    width: 20px;
-    height: 20px;
-}
-.yn_thermo_text {
-    font-size: 11px;
-    color: #999;
-    white-space: nowrap;
-}
-.yn_thermo_text b {
-    display: block;
-    font-size: 13px;
-    color: #333;
-}
-.yn_thermo_text i {
-    font-style: normal;
-    color: var(--yn-blue);
-    font-weight: 600;
-    font-size: 11px;
-}
-
-/* 涨幅排行 */
-.yn_rank_row {
-    display: flex;
-    padding: 8px 0 2px;
-}
-.yn_rank_col {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-}
-.yn_rank_name {
-    font-size: 13px;
-    color: #333;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-.yn_rank_name i {
-    font-style: normal;
-    color: #fff;
-    font-size: 10px;
-    font-weight: 800;
-    width: 14px;
-    height: 14px;
-    border-radius: 4px 4px 4px 1px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-.yn_rank_money {
-    font-size: 14px;
-    font-weight: 800;
-    color: #e34d4d;
-}
-.yn_rank_stock {
-    font-size: 11px;
-    color: #999;
-}
-
-/* 体验金行 */
-.yn_experience_row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    border-top: 1px solid #f5f5f5;
-    margin-top: 10px;
-    padding: 12px 2px 2px;
-}
-.yn_exp_coin {
-    font-size: 15px;
-}
-.yn_exp_text {
-    flex: 1;
-    font-size: 13px;
-    color: #8a6a4f;
-}
-.yn_exp_text b {
-    color: #333;
-    font-size: 14px;
-}
-.yn_exp_link {
-    color: var(--yn-blue);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-/* ========== 安稳理财卡片 ========== */
+/* ========== 股票卡片 / 安稳理财卡片（内容直接使用本地截图素材） ========== */
+.yn_stock_card,
 .yn_stable_card {
     background: #fff;
     border-radius: 16px;
-    padding: 14px;
-    margin: 12px 0;
+    padding: 0;
+    margin-top: 12px;
     cursor: pointer;
-}
-.yn_stable_head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.yn_stable_title {
-    font-size: 18px;
-    font-weight: 800;
-    color: #222;
-}
-.yn_stable_slogan {
-    flex: 1;
-    color: var(--yn-blue);
-    font-size: 13px;
-}
-.yn_stable_slogan i {
-    font-style: normal;
-    font-size: 12px;
-}
-.yn_stable_arrow {
-    width: 8px;
-    height: 8px;
-    border-top: 2px solid #bbb;
-    border-right: 2px solid #bbb;
-    transform: rotate(45deg);
-}
-.yn_stable_item {
-    margin-top: 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.yn_stable_name {
-    flex: 1;
-    font-size: 15px;
-    font-weight: 700;
-    color: #333;
-    white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
 }
-.yn_stable_tags {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
+.yn_card_img {
+    width: 100%;
+    display: block;
 }
-.yn_tag_gray {
-    background: #f2f3f5;
-    color: #888;
-    font-size: 11px;
-    padding: 3px 7px;
-    border-radius: 5px;
-}
-.yn_tag_blue {
-    background: #e8f1ff;
-    color: var(--yn-blue);
-    font-size: 11px;
-    padding: 3px 7px;
-    border-radius: 5px;
+.yn_stable_card {
+    margin-bottom: 12px;
 }

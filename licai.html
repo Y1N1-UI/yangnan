@@ -60,70 +60,14 @@
                 <div class="yn_app_row" id="yn_app_row2"></div>
             </div>
 
-            <!-- 股票卡片 -->
-            <div class="yn_stock_card">
-                <div class="yn_stock_head">
-                    <img class="yn_stock_logo" src="images/股票2.png" alt="股票">
-                    <span class="yn_stock_title">股票</span>
-                    <span class="yn_stock_sub">蚂蚁官方股票频道</span>
-                </div>
-                <div class="yn_stock_promo">
-                    <div class="yn_promo_left">
-                        <div class="yn_promo_title">新客礼包</div>
-                        <div class="yn_coin">6.88</div>
-                        <div class="yn_promo_link">专享券商理财 &gt;</div>
-                    </div>
-                    <div class="yn_promo_mid">
-                        <div class="yn_promo_title2">股票开户</div>
-                        <svg class="yn_gauge" viewBox="0 0 120 66">
-                            <path d="M10 60 A50 50 0 0 1 110 60" fill="none" stroke="#f3d9d9" stroke-width="7" stroke-linecap="round"/>
-                            <path d="M10 60 A50 50 0 0 1 62 10.2" fill="none" stroke="#e34d4d" stroke-width="7" stroke-linecap="round"/>
-                            <circle cx="93" cy="21.6" r="5" fill="#e34d4d" stroke="#fff" stroke-width="2"/>
-                        </svg>
-                        <div class="yn_gauge_labels">
-                            <span>看行情</span><span class="yn_gauge_strong">极速申请</span><span>开户成功</span>
-                        </div>
-                    </div>
-                    <div class="yn_promo_btn" id="yn_open_account"><b>1</b>分钟开户 &gt;</div>
-                </div>
-                <div class="yn_market_row">
-                    <div class="yn_market_col">
-                        <div class="yn_index_num">3600.62 <span class="yn_index_down">-0.50%</span></div>
-                        <div class="yn_index_name">创指 &gt;</div>
-                    </div>
-                    <div class="yn_market_col yn_market_mid">
-                        <div class="yn_market_label">今日成交</div>
-                        <div class="yn_market_val">1.57 万亿</div>
-                    </div>
-                    <div class="yn_market_col yn_market_right">
-                        <div class="yn_thermo">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="#1677ff" stroke-width="2"><path d="M10 4a2 2 0 1 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="17" r="2" fill="#1677ff"/></svg>
-                            <div class="yn_thermo_text">市场温度<b>36℃ <i>微凉</i></b></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="yn_rank_row" id="yn_rank_row"></div>
-                <div class="yn_experience_row">
-                    <span class="yn_exp_coin">&#11088;</span>
-                    <span class="yn_exp_text">我的体验金 <b>1000.00 元</b></span>
-                    <span class="yn_exp_link" id="yn_exp_link">立即领取 &gt;</span>
-                </div>
+            <!-- 股票卡片（直接使用本地截图素材） -->
+            <div class="yn_stock_card" id="yn_stock_card">
+                <img class="yn_card_img" src="images/股票1.png" alt="股票">
             </div>
 
-            <!-- 安稳理财卡片 -->
+            <!-- 安稳理财卡片（直接使用本地截图素材） -->
             <div class="yn_stable_card" id="yn_stable_card">
-                <div class="yn_stable_head">
-                    <span class="yn_stable_title">安稳理财</span>
-                    <span class="yn_stable_slogan"><i>&#10022;</i> 追求又稳又赚</span>
-                    <i class="yn_stable_arrow"></i>
-                </div>
-                <div class="yn_stable_item">
-                    <div class="yn_stable_name">保稳盈 | 新华养老盈佳C...</div>
-                    <div class="yn_stable_tags">
-                        <span class="yn_tag_gray">大牌保司出品</span>
-                        <span class="yn_tag_blue">收益稳定</span>
-                    </div>
-                </div>
+                <img class="yn_card_img" src="images/安稳理财.png" alt="安稳理财">
             </div>
         </div>
 
@@ -185,19 +129,6 @@
             });
         }
 
-        // 接口3：获取涨幅排行
-        function yn_fetchRankList() {
-            return new Promise((resolve) => {
-                setTimeout(() => {
-                    resolve([
-                        { rank: 1, name: '凌赫**', money: '+100.00元', stock: '中金黄金' },
-                        { rank: 2, name: '翊然**', money: '+100.00元', stock: '深南电路' },
-                        { rank: 3, name: '不韭**', money: '+100.00元', stock: '歌尔股份' }
-                    ]);
-                }, 200);
-            });
-        }
-
         /* ========== 工具函数 ========== */
         function yn_showToast(text) {
             const yn_toast = document.getElementById('yn_toast');
@@ -253,22 +184,7 @@
             });
         }
 
-        /* ========== JS效果4：渲染涨幅排行 ========== */
-        function yn_renderRank() {
-            yn_fetchRankList().then(data => {
-                console.log('涨幅排行接口返回：', data);
-                const yn_colors = ['#e34d4d', '#ff7a1f', '#ffb020'];
-                document.getElementById('yn_rank_row').innerHTML = data.map(item => `
-                    <div class="yn_rank_col">
-                        <div class="yn_rank_name"><i style="background:${yn_colors[item.rank - 1]}">${item.rank}</i>${item.name}</div>
-                        <div class="yn_rank_money">${item.money}</div>
-                        <div class="yn_rank_stock">${item.stock}</div>
-                    </div>
-                `).join('');
-            });
-        }
-
-        /* ========== JS效果5：金额显隐切换 ========== */
+        /* ========== JS效果4：金额显隐切换 ========== */
         function yn_initEye() {
             let yn_hidden = false;
             document.getElementById('yn_eye_btn').addEventListener('click', () => {
@@ -282,15 +198,13 @@
         /* ========== JS效果6：卡片点击交互 ========== */
         function yn_initCards() {
             document.getElementById('yn_search_bar').addEventListener('click', () => yn_showToast('打开搜索'));
-            document.getElementById('yn_open_account').addEventListener('click', () => yn_showToast('1分钟开户'));
-            document.getElementById('yn_exp_link').addEventListener('click', () => yn_showToast('领取体验金 1000.00 元'));
+            document.getElementById('yn_stock_card').addEventListener('click', () => yn_showToast('打开股票频道'));
             document.getElementById('yn_stable_card').addEventListener('click', () => yn_showToast('查看安稳理财产品'));
         }
 
         /* ========== 初始化 ========== */
         yn_renderApps();
         yn_animateAssets();
-        yn_renderRank();
         yn_initEye();
         yn_initCards();
     </script>
