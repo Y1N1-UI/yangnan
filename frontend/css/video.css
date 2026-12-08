@@ -87,38 +87,18 @@
     position: absolute;
     right: 12px;
     top: 190px;
-    background: linear-gradient(180deg, #ff7a3c, #f43b2e);
-    border-radius: 10px;
-    padding: 8px 7px 6px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
+    width: 52px;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(244, 59, 46, 0.45);
     z-index: 20;
     animation: yn_rp_breathe 1.8s ease-in-out infinite;
+}
+.yn_rp_img {
+    width: 100%;
+    display: block;
 }
 @keyframes yn_rp_breathe {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.07); }
-}
-.yn_rp_logo {
-    background: #fff;
-    color: #f43b2e;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    font-size: 14px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.yn_rp_text {
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
 }
 
 /* ========== 右侧操作栏 ========== */
