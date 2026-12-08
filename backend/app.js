@@ -20,6 +20,8 @@ const yn_kbRoutes = require('./routes/yn_kb.routes');
 const yn_billRoutes = require('./routes/yn_bill.routes');
 const yn_imageRoutes = require('./routes/yn_image.routes');
 const yn_speechRoutes = require('./routes/yn_speech.routes');
+const yn_adminRoutes = require('./routes/yn_admin.routes');
+const yn_userAuthRoutes = require('./routes/yn_user_auth.routes');
 
 const yn_app = express();
 
@@ -43,6 +45,8 @@ yn_app.use('/api', yn_kbRoutes);
 yn_app.use('/api', yn_billRoutes);
 yn_app.use('/api', yn_imageRoutes);
 yn_app.use('/api', yn_speechRoutes);
+yn_app.use('/api', yn_adminRoutes);
+yn_app.use('/api', yn_userAuthRoutes);
 
 // 统一兜底：未匹配接口
 yn_app.use('/api', (req, res) => {

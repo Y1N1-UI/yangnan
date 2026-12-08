@@ -111,3 +111,13 @@
 时间：2026-12-08 22:53 | 提示词：注册页找回账号一行再下移（translateY 14px→28px） | 大模型：GLM-5.3-Flash
 
 时间：2026-12-08 22:55 | 提示词：注册页找回账号一行移到50px（translateY 28px→50px） | 大模型：GLM-5.3-Flash
+
+时间：2026-12-08 23:20 | 提示词：先完成第 7 条后台管理——3 个实体（news/gallery/bill）完整 CRUD + 搜索 + 分页接口，管理员登录（sha256 加盐密码加密存储）签发 token，鉴权中间件拦截未登录管理接口，仪表盘统计接口由真实数据驱动，新建 admin.html 后台管理页（登录层 + 侧边导航 + 仪表盘 3 个 Canvas 图表 + 三实体管理含分页搜索与新增编辑删除弹窗），index.html 页脚加后台管理入口 | 大模型：GLM-5.3-Flash
+
+时间：2026-12-08 23:45 | 提示词：完成第 6 条登录注册高阶功能——注册/登录改真实后端接口（/api/yn_auth/*），密码 sha256 加盐加密存储，图形验证码服务端签发与校验（SVG 无第三方库），register.html 加密码/确认密码/验证码行，login.html 加密码框接真实登录，建 yn_users/yn_user_tokens 表并插入 8 个测试用户 | 大模型：GLM-5.3-Flash
+
+时间：2026-12-08 24:00 | 提示词：完成第 4 条列表/详情/搜索——news/gallery 列表接口加 keyword 关键词搜索并新增 /:id 详情接口，msg-service.html 搜索图标接通真实搜索（防抖 300ms，结果点击进资讯详情），新建 news-detail.html JSON 驱动详情页 + css/news-detail.css | 大模型：GLM-5.3-Flash
+
+时间：2026-12-08 24:10 | 提示词：完成第 5 条 Canvas——余额页 balance.html 新增近 7 日收支趋势 Canvas 动画折线图（requestAnimationFrame 渐进绘制 + easeOutCubic 缓动，网格淡入、双折线生长、数据点描边），数据由真实接口 /api/yn_bill/list 前端按日聚合，样式追加 balance.css | 大模型：GLM-5.3-Flash
+
+时间：2026-12-08 24:20 | 提示词：保持原余额页面不动，把近 7 日收支趋势移到我的客服下面的文字入口（点击跳转详情页）——balance.html 还原布局并加 yn_trend_entry 入口，Canvas 图表迁入新建 trend-detail.html（含蓝色汇总卡 + 动画折线图 + css/trend-detail.css） | 大模型：GLM-5.3-Flash

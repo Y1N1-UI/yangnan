@@ -51,7 +51,7 @@
 }
 /* 注册页：操作区上移到中间偏下 */
 .yn_reg_bottom {
-    margin-bottom: 240px;
+    margin-bottom: 36px;
     padding-bottom: 0;
 }
 /* 登录页：操作区稍微上移 */
@@ -203,7 +203,7 @@
 }
 .yn_footer_single {
     margin-top: 34px;
-    transform: translateY(150px);
+    transform: translateY(14px);
 }
 
 /* ========== 输入框（注册页） ========== */
@@ -215,6 +215,33 @@
     padding: 0 16px;
     height: 52px;
     margin-bottom: 16px;
+}
+/* 注册页密码行 / 登录页密码行（新增的真实接口输入框） */
+.yn_pwd_wrap,
+.yn_login_pass_wrap {
+    margin-top: 2px;
+}
+/* 图形验证码行：左输入框 + 右验证码图片 */
+.yn_captcha_row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.yn_captcha_row .yn_captcha_input_wrap {
+    flex: 1;
+    margin-bottom: 16px;
+}
+.yn_captcha_img {
+    width: 118px;
+    height: 52px;
+    border-radius: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-bottom: 16px;
+    transition: opacity 0.2s;
+}
+.yn_captcha_img:active {
+    opacity: 0.7;
 }
 .yn_reg_prefix {
     color: #1f2329;

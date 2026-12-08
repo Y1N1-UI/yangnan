@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<!-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-08 | 大模型：GLM-5.3-Flash -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001010531 杨楠 - 支付宝后台管理系统</title>
+    <link rel="icon" href="data:images/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- ========== 登录层（未登录时显示） ========== -->
+    <div class="yn_login_mask" id="yn_login_mask">
+        <div class="yn_login_card">
+            <div class="yn_login_logo">支付宝后台管理系统</div>
+            <div class="yn_login_tip">移动端支付宝 + AI 管家 · 三级项目后台</div>
+            <div class="yn_login_field">
+                <label>管理员账号</label>
+                <input type="text" id="yn_login_user" placeholder="请输入账号" autocomplete="username">
+            </div>
+            <div class="yn_login_field">
+                <label>登录密码</label>
+                <input type="password" id="yn_login_pass" placeholder="请输入密码" autocomplete="current-password">
+            </div>
+            <button class="yn_login_btn" id="yn_login_btn">登 录</button>
+            <div class="yn_login_error" id="yn_login_error"></div>
+            <div class="yn_login_hint">演示账号：admin　密码：admin123</div>
+        </div>
+    </div>
+
+    <!-- ========== 主框架 ========== -->
+    <div class="yn_admin_frame" id="yn_admin_frame">
+        <!-- 顶栏 -->
+        <header class="yn_admin_header">
+            <div class="yn_title">支付宝<span>后台管理系统</span></div>
+            <div class="yn_header_right">
+                <a class="yn_back_front" href="index.html">返回前台</a>
+                <span class="yn_admin_user" id="yn_admin_user">admin</span>
+                <button class="yn_logout_btn" id="yn_logout_btn">退出登录</button>
+            </div>
+        </header>
+
+        <div class="yn_admin_body">
+            <!-- 侧边导航 -->
+            <aside class="yn_admin_side">
+                <button class="yn_side_item active" data-view="dashboard">📊 仪表盘</button>
+                <button class="yn_side_item" data-view="news">📰 资讯管理</button>
+                <button class="yn_side_item" data-view="gallery">🖼️ 生活图文管理</button>
+                <button class="yn_side_item" data-view="bill">💰 账单管理</button>
+            </aside>
+
+            <!-- 主内容区 -->
+            <main class="yn_admin_main">
+                <!-- 仪表盘 -->
+                <section class="yn_panel" id="yn_view_dashboard">
+                    <div class="yn_stat_row">
+                        <div class="yn_stat_card blue"><div class="yn_label">资讯总数</div><div class="yn_num" id="yn_stat_news">-</div></div>
+                        <div class="yn_stat_card orange"><div class="yn_label">生活图文总数</div><div class="yn_num" id="yn_stat_gallery">-</div></div>
+                        <div class="yn_stat_card green"><div class="yn_label">账单总收入（元）</div><div class="yn_num" id="yn_stat_income">-</div></div>
+                        <div class="yn_stat_card red"><div class="yn_label">账单总支出（元）</div><div class="yn_num" id="yn_stat_expense">-</div></div>
+                    </div>
+                    <div class="yn_chart_row">
+                        <div class="yn_chart_card wide">
+                            <div class="yn_chart_title">近 7 日收支趋势</div>
+                            <canvas id="yn_chart_trend" height="260"></canvas>
+                        </div>
+                        <div class="yn_chart_card narrow">
+                            <div class="yn_chart_title">资讯分类分布</div>
+                            <canvas id="yn_chart_newscat" height="260"></canvas>
+                        </div>
+                    </div>
+                    <div class="yn_chart_row" style="margin-top:16px;">
+                        <div class="yn_chart_card" style="flex:1; min-width:420px;">
+                            <div class="yn_chart_title">支出分类排行（元）</div>
+                            <canvas id="yn_chart_category" height="220"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 资讯管理 -->
+                <section class="yn_panel hidden" id="yn_view_news">
+                    <div class="yn_panel_title">资讯管理（yn_news）</div>
+                    <div class="yn_toolbar">
+                        <input class="yn_search_input" id="yn_search_news" placeholder="搜索标题 / 摘要 / 来源">
+                        <button class="yn_search_btn" onclick="yn_loadList('news')">搜索</button>
+                        <button class="yn_add_btn" onclick="yn_openCreate('news')">+ 新增资讯</button>
+                    </div>
+                    <table class="yn_data_table">
+                        <thead><tr><th>ID</th><th>标题</th><th>分类</th><th>来源</th><th>发布日期</th><th>操作</th></tr></thead>
+                        <tbody id="yn_tbody_news"></tbody>
+                    </table>
+                    <div class="yn_pager" id="yn_pager_news"></div>
+                </section>
+
+                <!-- 生活图文管理 -->
+                <section class="yn_panel hidden" id="yn_view_gallery">
+                    <div class="yn_panel_title">生活图文管理（yn_gallery）</div>
+                    <div class="yn_toolbar">
+                        <input class="yn_search_input" id="yn_search_gallery" placeholder="搜索标题 / 描述">
+                        <button class="yn_search_btn" onclick="yn_loadList('gallery')">搜索</button>
+                        <button class="yn_add_btn" onclick="yn_openCreate('gallery')">+ 新增图文</button>
+                    </div>
+                    <table class="yn_data_table">
+                        <thead><tr><th>ID</th><th>图片</th><th>标题</th><th>描述</th><th>操作</th></tr></thead>
+                        <tbody id="yn_tbody_gallery"></tbody>
+                    </table>
+                    <div class="yn_pager" id="yn_pager_gallery"></div>
+                </section>
+
+                <!-- 账单管理 -->
+                <section class="yn_panel hidden" id="yn_view_bill">
+                    <div class="yn_panel_title">账单管理（yn_bill_records）</div>
+                    <div class="yn_toolbar">
+                        <input class="yn_search_input" id="yn_search_bill" placeholder="搜索商家 / 分类 / 标签">
+                        <select class="yn_filter_select" id="yn_filter_bill">
+                            <option value="">全部类型</option>
+                            <option value="支出">仅支出</option>
+                            <option value="收入">仅收入</option>
+                        </select>
+                        <button class="yn_search_btn" onclick="yn_loadList('bill')">搜索</button>
+                        <button class="yn_add_btn" onclick="yn_openCreate('bill')">+ 新增账单</button>
+                    </div>
+                    <table class="yn_data_table">
+                        <thead><tr><th>ID</th><th>日期</th><th>商家</th><th>金额</th><th>方向</th><th>分类</th><th>标签</th><th>操作</th></tr></thead>
+                        <tbody id="yn_tbody_bill"></tbody>
+                    </table>
+                    <div class="yn_pager" id="yn_pager_bill"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- ========== 新增 / 编辑弹窗 ========== -->
+    <div class="yn_modal_mask" id="yn_modal_mask">
+        <div class="yn_modal">
+            <div class="yn_modal_title" id="yn_modal_title">新增</div>
+            <div id="yn_modal_fields"></div>
+            <div class="yn_modal_error" id="yn_modal_error"></div>
+            <div class="yn_modal_foot">
+                <button class="yn_cancel_btn" id="yn_modal_cancel">取消</button>
+                <button class="yn_confirm_btn" id="yn_modal_save">保 存</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ========== 后台管理脚本 ========== */
+        /* 学号：24001010531  姓名：杨楠 */
+
+        var YN_API = '/api/yn_admin';
+        var yn_token = localStorage.getItem('yn_admin_token') || '';
+        var yn_admin_name = localStorage.getItem('yn_admin_name') || '';
+        var yn_state = { entity: 'news', page: 1, size: 8, pages: 1, editingId: 0 };
+
+        /* ---------- 实体字段配置（与后端校验规则一致） ---------- */
+        var YN_ENTITIES = {
+            news: {
+                title: '资讯', api: 'news',
+                fields: [
+                    { name: 'yn_title', label: '标题', required: true },
+                    { name: 'yn_summary', label: '摘要', required: true, type: 'textarea' },
+                    { name: 'yn_source', label: '来源', required: true },
+                    { name: 'yn_publish_date', label: '发布日期', required: true, type: 'date' },
+                    { name: 'yn_category', label: '分类', required: true }
+                ],
+                rowHtml: function (r) {
+                    return '<td>' + r.yn_id + '</td>' +
+                        '<td class="yn_cell_title" title="' + yn_esc(r.yn_summary) + '">' + yn_esc(r.yn_title) + '</td>' +
+                        '<td>' + yn_esc(r.yn_category) + '</td>' +
+                        '<td>' + yn_esc(r.yn_source) + '</td>' +
+                        '<td>' + yn_esc(String(r.yn_publish_date).slice(0, 10)) + '</td>';
+                }
+            },
+            gallery: {
+                title: '生活图文', api: 'gallery',
+                fields: [
+                    { name: 'yn_title', label: '标题', required: true },
+                    { name: 'yn_desc', label: '描述', required: true, type: 'textarea' },
+                    { name: 'yn_image', label: '图片地址', required: true, placeholder: 'images/xxx.jpg 或 https://...' }
+                ],
+                rowHtml: function (r) {
+                    return '<td>' + r.yn_id + '</td>' +
+                        '<td><img class="yn_thumb" src="' + yn_esc(r.yn_image) + '" onerror="this.style.opacity=0.3"></td>' +
+                        '<td class="yn_cell_title">' + yn_esc(r.yn_title) + '</td>' +
+                        '<td class="yn_cell_title" style="max-width:260px;">' + yn_esc(r.yn_desc) + '</td>';
+                }
+            },
+            bill: {
+                title: '账单', api: 'bill',
+                fields: [
+                    { name: 'yn_date', label: '交易日期', required: true, type: 'date' },
+                    { name: 'yn_merchant', label: '商家', required: true },
+                    { name: 'yn_amount', label: '金额（元）', required: true, type: 'number' },
+                    { name: 'yn_direction', label: '收支方向', required: true, type: 'select', options: ['支出', '收入'] },
+                    { name: 'yn_category', label: '分类', required: true },
+                    { name: 'yn_tags', label: '标签（顿号分隔）' }
+                ],
+                rowHtml: function (r) {
+                    return '<td>' + r.yn_id + '</td>' +
+                        '<td>' + yn_esc(String(r.yn_date).slice(0, 10)) + '</td>' +
+                        '<td>' + yn_esc(r.yn_merchant) + '</td>' +
+                        '<td class="' + (r.yn_direction === '收入' ? 'yn_amount_in' : 'yn_amount_out') + '">¥' + r.yn_amount + '</td>' +
+                        '<td><span class="' + (r.yn_direction === '收入' ? 'yn_tag_income' : 'yn_tag_expense') + '">' + yn_esc(r.yn_direction) + '</span></td>' +
+                        '<td>' + yn_esc(r.yn_category) + '</td>' +
+                        '<td>' + yn_esc(r.yn_tags || '-') + '</td>';
+                }
+            }
+        };
+
+        function yn_esc(s) {
+            return String(s === undefined || s === null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        /* ---------- 统一请求：自动带 token，401 自动回登录层 ---------- */
+        function yn_request(url, opt) {
+            opt = opt || {};
+            opt.headers = Object.assign({ 'Authorization': 'Bearer ' + yn_token }, opt.headers || {});
+            if (opt.body && typeof opt.body !== 'string') {
+                opt.headers['Content-Type'] = 'application/json';
+                opt.body = JSON.stringify(opt.body);
+            }
+            return fetch(YN_API + url, opt)
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    console.log('后台接口返回：', url, res);
+                    if (res.code === 401) { yn_showLogin('登录已过期，请重新登录'); throw new Error('401'); }
+                    return res;
+                });
+        }
+
+        /* ---------- 登录 / 登出 ---------- */
+        function yn_showLogin(tip) {
+            yn_token = '';
+            localStorage.removeItem('yn_admin_token');
+            document.getElementById('yn_login_mask').style.display = 'flex';
+            document.getElementById('yn_admin_frame').classList.remove('show');
+            document.getElementById('yn_login_error').textContent = tip || '';
+        }
+
+        function yn_showMain() {
+            document.getElementById('yn_login_mask').style.display = 'none';
+            document.getElementById('yn_admin_frame').classList.add('show');
+            document.getElementById('yn_admin_user').textContent = yn_admin_name || 'admin';
+        }
+
+        function yn_doLogin() {
+            var username = document.getElementById('yn_login_user').value.trim();
+            var password = document.getElementById('yn_login_pass').value;
+            var errEl = document.getElementById('yn_login_error');
+            if (!username || !password) { errEl.textContent = '请输入账号和密码'; return; }
+            var btn = document.getElementById('yn_login_btn');
+            btn.disabled = true;
+            errEl.textContent = '';
+            fetch(YN_API + '/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: username, password: password })
+            }).then(function (r) { return r.json(); }).then(function (res) {
+                console.log('登录返回：', res);
+                btn.disabled = false;
+                if (res.code === 0) {
+                    yn_token = res.data.token;
+                    yn_admin_name = res.data.username;
+                    localStorage.setItem('yn_admin_token', yn_token);
+                    localStorage.setItem('yn_admin_name', yn_admin_name);
+                    yn_showMain();
+                    yn_loadStats();
+                    yn_loadList('news');
+                } else {
+                    errEl.textContent = res.msg || '登录失败';
+                }
+            }).catch(function (e) {
+                console.error('登录异常：', e);
+                btn.disabled = false;
+                errEl.textContent = '网络异常，请确认后端服务已启动';
+            });
+        }
+
+        function yn_doLogout() {
+            yn_request('/logout', { method: 'POST' }).then(function (res) {
+                console.log('退出登录返回：', res);
+                yn_showLogin('已退出登录');
+            }).catch(function () { yn_showLogin('已退出登录'); });
+        }
+
+        /* ---------- 侧边导航切换 ---------- */
+        function yn_switchView(view) {
+            document.querySelectorAll('.yn_side_item').forEach(function (el) {
+                el.classList.toggle('active', el.dataset.view === view);
+            });
+            ['dashboard', 'news', 'gallery', 'bill'].forEach(function (v) {
+                document.getElementById('yn_view_' + v).classList.toggle('hidden', v !== view);
+            });
+            if (view === 'dashboard') {
+                yn_loadStats();
+            } else {
+                yn_state.entity = view;
+                yn_loadList(view);
+            }
+        }
+
+        /* ---------- 仪表盘统计 + Canvas 图表 ---------- */
+        function yn_loadStats() {
+            yn_request('/stats').then(function (res) {
+                if (res.code !== 0) { console.error('统计失败：', res.msg); return; }
+                var d = res.data;
+                document.getElementById('yn_stat_news').textContent = d.counts.news;
+                document.getElementById('yn_stat_gallery').textContent = d.counts.gallery;
+                document.getElementById('yn_stat_income').textContent = d.income.toFixed(2);
+                document.getElementById('yn_stat_expense').textContent = d.expense.toFixed(2);
+                yn_drawTrend(d.trend_7d);
+                yn_drawNewsCat(d.news_by_category);
+                yn_drawCategory(d.expense_by_category);
+            }).catch(function () { /* 401 已统一处理 */ });
+        }
+
+        /* 画布初始化：按 devicePixelRatio 缩放保证清晰 */
+        function yn_setupCanvas(canvas, cssH) {
+            var dpr = window.devicePixelRatio || 1;
+            var cssW = canvas.parentElement.clientWidth - 40; /* 减去卡片左右 padding */
+            canvas.style.height = cssH + 'px';
+            canvas.width = cssW * dpr;
+            canvas.height = cssH * dpr;
+            var ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            return { ctx: ctx, w: cssW, h: cssH };
+        }
+
+        /* 图表1：近 7 日收支趋势（折线图） */
+        function yn_drawTrend(rows) {
+            var canvas = document.getElementById('yn_chart_trend');
+            var c = yn_setupCanvas(canvas, 260);
+            var ctx = c.ctx, W = c.w, H = c.h;
+            ctx.clearRect(0, 0, W, H);
+            var padL = 56, padR = 16, padT = 28, padB = 34;
+            var days = rows.length ? rows : [{ day: '-', income: 0, expense: 0 }];
+
+            var maxV = 10;
+            days.forEach(function (r) { maxV = Math.max(maxV, r.income, r.expense); });
+            maxV = maxV * 1.15;
+
+            /* 网格与Y轴刻度 */
+            ctx.font = '11px Arial';
+            for (var i = 0; i <= 4; i++) {
+                var y = padT + (H - padT - padB) * i / 4;
+                ctx.strokeStyle = '#f0f0f0';
+                ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+                ctx.fillStyle = '#8c8c8c';
+                ctx.fillText(Math.round(maxV * (1 - i / 4)), 12, y + 4);
+            }
+
+            var step = (W - padL - padR) / Math.max(days.length - 1, 1);
+            function px(i) { return padL + step * i; }
+            function py(v) { return padT + (H - padT - padB) * (1 - v / maxV); }
+
+            /* X轴日期 */
+            ctx.textAlign = 'center';
+            days.forEach(function (r, i) { ctx.fillStyle = '#8c8c8c'; ctx.fillText(r.day, px(i), H - 12); });
+
+            function drawLine(key, color) {
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                days.forEach(function (r, i) { i ? ctx.lineTo(px(i), py(r[key])) : ctx.moveTo(px(i), py(r[key])); });
+                ctx.stroke();
+                days.forEach(function (r, i) {
+                    ctx.fillStyle = '#fff';
+                    ctx.beginPath(); ctx.arc(px(i), py(r[key]), 3.5, 0, 7); ctx.fill();
+                    ctx.strokeStyle = color; ctx.stroke();
+                });
+            }
+            drawLine('income', '#16a34a');
+            drawLine('expense', '#ff4d4f');
+
+            /* 图例 */
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#16a34a'; ctx.fillRect(padL, 8, 12, 3); ctx.fillText('收入', padL + 18, 14);
+            ctx.fillStyle = '#ff4d4f'; ctx.fillRect(padL + 60, 8, 12, 3); ctx.fillText('支出', padL + 78, 14);
+        }
+
+        /* 图表2：资讯分类分布（环形图） */
+        var YN_PIE_COLORS = ['#1677ff', '#16a34a', '#f59e0b', '#8b5cf6', '#ff4d4f', '#0ea5e9'];
+        function yn_drawNewsCat(rows) {
+            var canvas = document.getElementById('yn_chart_newscat');
+            var c = yn_setupCanvas(canvas, 260);
+            var ctx = c.ctx, W = c.w, H = c.h;
+            ctx.clearRect(0, 0, W, H);
+            var total = 0;
+            rows.forEach(function (r) { total += r.value; });
+            if (!total) {
+                ctx.fillStyle = '#8c8c8c'; ctx.font = '13px Arial'; ctx.textAlign = 'center';
+                ctx.fillText('暂无数据', W / 2, H / 2);
+                return;
+            }
+            var cx = W * 0.36, cy = H / 2, R = Math.min(W * 0.26, H * 0.4), r0 = R * 0.55;
+            var angle = -Math.PI / 2;
+            rows.forEach(function (r, i) {
+                var sweep = r.value / total * Math.PI * 2;
+                ctx.beginPath();
+                ctx.moveTo(cx + Math.cos(angle) * r0, cy + Math.sin(angle) * r0);
+                ctx.arc(cx, cy, R, angle, angle + sweep);
+                ctx.arc(cx, cy, r0, angle + sweep, angle, true);
+                ctx.closePath();
+                ctx.fillStyle = YN_PIE_COLORS[i % YN_PIE_COLORS.length];
+                ctx.fill();
+                angle += sweep;
+            });
+            /* 图例 */
+            ctx.font = '12px Arial';
+            var lx = W * 0.66, ly = Math.max(H / 2 - rows.length * 12, 24);
+            rows.forEach(function (r, i) {
+                ctx.fillStyle = YN_PIE_COLORS[i % YN_PIE_COLORS.length];
+                ctx.fillRect(lx, ly + i * 26, 12, 12);
+                ctx.fillStyle = '#444';
+                ctx.textAlign = 'left';
+                var name = r.name.length > 8 ? r.name.slice(0, 8) + '…' : r.name;
+                ctx.fillText(name + '　' + r.value, lx + 18, ly + i * 26 + 11);
+            });
+        }
+
+        /* 图表3：支出分类排行（横向柱状图） */
+        function yn_drawCategory(rows) {
+            var canvas = document.getElementById('yn_chart_category');
+            var c = yn_setupCanvas(canvas, 220);
+            var ctx = c.ctx, W = c.w, H = c.h;
+            ctx.clearRect(0, 0, W, H);
+            if (!rows.length) {
+                ctx.fillStyle = '#8c8c8c'; ctx.font = '13px Arial'; ctx.textAlign = 'center';
+                ctx.fillText('暂无账单数据', W / 2, H / 2);
+                return;
+            }
+            var maxV = Math.max.apply(null, rows.map(function (r) { return r.value; })) * 1.1;
+            var rowH = Math.min((H - 16) / rows.length, 30);
+            var labelW = 70, barMax = W - labelW - 90;
+            ctx.font = '12px Arial';
+            rows.forEach(function (r, i) {
+                var y = 8 + rowH * i + rowH * 0.2;
+                var bh = rowH * 0.6;
+                ctx.fillStyle = '#555';
+                ctx.textAlign = 'right';
+                ctx.fillText(r.name, labelW - 8, y + bh - 3);
+                var bw = Math.max(r.value / maxV * barMax, 2);
+                var grad = ctx.createLinearGradient(labelW, 0, labelW + barMax, 0);
+                grad.addColorStop(0, '#1677ff');
+                grad.addColorStop(1, '#6fb1ff');
+                ctx.fillStyle = grad;
+                /* 圆角柱 */
+                var rr = bh / 2;
+                ctx.beginPath();
+                ctx.moveTo(labelW + rr, y);
+                ctx.arcTo(labelW + bw, y, labelW + bw, y + rr, rr);
+                ctx.arcTo(labelW + bw, y + bh, labelW + bw - rr, y + bh, rr);
+                ctx.arcTo(labelW, y + bh, labelW, y + bh - rr, rr);
+                ctx.arcTo(labelW, y, labelW + rr, y, rr);
+                ctx.fill();
+                ctx.fillStyle = '#262626';
+                ctx.textAlign = 'left';
+                ctx.fillText(r.value.toFixed(2), labelW + bw + 8, y + bh - 3);
+            });
+        }
+
+        /* ---------- 实体列表：分页 + 搜索 ---------- */
+        function yn_loadList(entity) {
+            var cfg = YN_ENTITIES[entity];
+            var keyword = document.getElementById('yn_search_' + entity).value.trim();
+            var direction = entity === 'bill' ? document.getElementById('yn_filter_bill').value : '';
+            var url = '/' + cfg.api + '?page=' + yn_state.page + '&size=' + yn_state.size +
+                (keyword ? '&keyword=' + encodeURIComponent(keyword) : '') +
+                (direction ? '&direction=' + encodeURIComponent(direction) : '');
+
+            yn_request(url).then(function (res) {
+                if (res.code !== 0) { console.error('查询失败：', res.msg); return; }
+                var d = res.data;
+                yn_state.pages = Math.max(d.pages, 1);
+                var tbody = document.getElementById('yn_tbody_' + entity);
+                if (!d.list.length) {
+                    tbody.innerHTML = '<tr class="yn_empty_row"><td colspan="8">暂无数据</td></tr>';
+                } else {
+                    tbody.innerHTML = d.list.map(function (r) {
+                        return '<tr>' + cfg.rowHtml(r) +
+                            '<td style="white-space:nowrap;">' +
+                            '<button class="yn_op_btn yn_op_edit" onclick="yn_openEdit(\'' + entity + '\',' + r.yn_id + ')">编辑</button>' +
+                            '<button class="yn_op_btn yn_op_del" onclick="yn_delete(\'' + entity + '\',' + r.yn_id + ')">删除</button>' +
+                            '</td></tr>';
+                    }).join('');
+                }
+                yn_renderPager(entity, d);
+            }).catch(function () { /* 401 已统一处理 */ });
+        }
+
+        function yn_renderPager(entity, d) {
+            var box = document.getElementById('yn_pager_' + entity);
+            var html = '<span class="yn_pager_info">共 ' + d.total + ' 条 · 第 ' + d.page + '/' + yn_state.pages + ' 页</span>';
+            html += '<button class="yn_page_btn" ' + (d.page <= 1 ? 'disabled' : '') + ' onclick="yn_goto(\'' + entity + '\',' + (d.page - 1) + ')">上一页</button>';
+            /* 最多显示 7 个页码 */
+            var start = Math.max(1, Math.min(d.page - 3, yn_state.pages - 6));
+            var end = Math.min(yn_state.pages, start + 6);
+            for (var p = start; p <= end; p++) {
+                html += '<button class="yn_page_btn ' + (p === d.page ? 'active' : '') + '" onclick="yn_goto(\'' + entity + '\',' + p + ')">' + p + '</button>';
+            }
+            html += '<button class="yn_page_btn" ' + (d.page >= yn_state.pages ? 'disabled' : '') + ' onclick="yn_goto(\'' + entity + '\',' + (d.page + 1) + ')">下一页</button>';
+            box.innerHTML = html;
+        }
+
+        function yn_goto(entity, page) {
+            if (page < 1 || page > yn_state.pages) return;
+            yn_state.page = page;
+            yn_loadList(entity);
+        }
+
+        /* ---------- 新增 / 编辑弹窗 ---------- */
+        function yn_openCreate(entity) {
+            yn_state.entity = entity;
+            yn_state.editingId = 0;
+            yn_buildModal(YN_ENTITIES[entity], {});
+            document.getElementById('yn_modal_title').textContent = '新增' + YN_ENTITIES[entity].title;
+        }
+
+        function yn_openEdit(entity, id) {
+            yn_state.entity = entity;
+            yn_state.editingId = id;
+            /* 从当前列表数据里找到这条记录回填（列表接口就是真实数据） */
+            var keyword = document.getElementById('yn_search_' + entity).value.trim();
+            yn_request('/' + YN_ENTITIES[entity].api + '?page=' + yn_state.page + '&size=50' + (keyword ? '&keyword=' + encodeURIComponent(keyword) : ''))
+                .then(function (res) {
+                    var row = res.data.list.find(function (r) { return r.yn_id === id; });
+                    if (!row) { alert('记录不存在'); return; }
+                    yn_buildModal(YN_ENTITIES[entity], row);
+                    document.getElementById('yn_modal_title').textContent = '编辑' + YN_ENTITIES[entity].title + '（ID: ' + id + '）';
+                });
+        }
+
+        function yn_buildModal(cfg, row) {
+            var box = document.getElementById('yn_modal_fields');
+            box.innerHTML = cfg.fields.map(function (f) {
+                var val = row[f.name] !== undefined && row[f.name] !== null ? row[f.name] : '';
+                if (f.type === 'date') val = String(val).slice(0, 10);
+                var req = f.required ? '<i>*</i>' : '';
+                var ctrl;
+                if (f.type === 'textarea') {
+                    ctrl = '<textarea id="yn_f_' + f.name + '" placeholder="' + (f.placeholder || '') + '">' + yn_esc(val) + '</textarea>';
+                } else if (f.type === 'select') {
+                    ctrl = '<select id="yn_f_' + f.name + '">' + f.options.map(function (o) {
+                        return '<option ' + (o === val ? 'selected' : '') + '>' + o + '</option>';
+                    }).join('') + '</select>';
+                } else {
+                    ctrl = '<input id="yn_f_' + f.name + '" type="' + (f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text') +
+                        '" value="' + yn_esc(val) + '" placeholder="' + (f.placeholder || '') + '">';
+                }
+                return '<div class="yn_modal_field"><label>' + f.label + req + '</label>' + ctrl + '</div>';
+            }).join('');
+            document.getElementById('yn_modal_error').textContent = '';
+            document.getElementById('yn_modal_mask').classList.add('show');
+        }
+
+        function yn_saveModal() {
+            var cfg = YN_ENTITIES[yn_state.entity];
+            var body = {};
+            var errEl = document.getElementById('yn_modal_error');
+            /* 前端必填校验 */
+            for (var i = 0; i < cfg.fields.length; i++) {
+                var f = cfg.fields[i];
+                var el = document.getElementById('yn_f_' + f.name);
+                var v = String(el.value).trim();
+                if (f.required && !v) {
+                    errEl.textContent = f.label + '不能为空';
+                    return;
+                }
+                body[f.name] = v;
+            }
+            errEl.textContent = '';
+            var isEdit = yn_state.editingId > 0;
+            var url = isEdit ? '/' + cfg.api + '/' + yn_state.editingId : '/' + cfg.api;
+            yn_request(url, { method: isEdit ? 'PUT' : 'POST', body: body }).then(function (res) {
+                if (res.code !== 0) {
+                    errEl.textContent = res.msg || '保存失败';
+                    return;
+                }
+                console.log(isEdit ? '修改成功' : '新增成功');
+                document.getElementById('yn_modal_mask').classList.remove('show');
+                yn_loadList(yn_state.entity);
+            }).catch(function () { /* 401 已统一处理 */ });
+        }
+
+        /* ---------- 删除 ---------- */
+        function yn_delete(entity, id) {
+            if (!confirm('确定删除这条' + YN_ENTITIES[entity].title + '记录吗？（ID: ' + id + '）')) return;
+            yn_request('/' + YN_ENTITIES[entity].api + '/' + id, { method: 'DELETE' }).then(function (res) {
+                console.log('删除返回：', res);
+                if (res.code !== 0) { alert(res.msg || '删除失败'); return; }
+                yn_loadList(entity);
+            }).catch(function () { /* 401 已统一处理 */ });
+        }
+
+        /* ---------- 事件绑定与初始化 ---------- */
+        document.getElementById('yn_login_btn').addEventListener('click', yn_doLogin);
+        document.getElementById('yn_login_pass').addEventListener('keyup', function (e) {
+            if (e.key === 'Enter') yn_doLogin();
+        });
+        document.getElementById('yn_logout_btn').addEventListener('click', yn_doLogout);
+        document.querySelectorAll('.yn_side_item').forEach(function (el) {
+            el.addEventListener('click', function () { yn_switchView(el.dataset.view); });
+        });
+        /* 搜索框回车触发搜索 */
+        ['news', 'gallery', 'bill'].forEach(function (entity) {
+            document.getElementById('yn_search_' + entity).addEventListener('keyup', function (e) {
+                if (e.key === 'Enter') { yn_state.page = 1; yn_loadList(entity); }
+            });
+        });
+        document.getElementById('yn_filter_bill').addEventListener('change', function () {
+            yn_state.page = 1; yn_loadList('bill');
+        });
+        document.getElementById('yn_modal_cancel').addEventListener('click', function () {
+            document.getElementById('yn_modal_mask').classList.remove('show');
+        });
+        document.getElementById('yn_modal_save').addEventListener('click', yn_saveModal);
+        /* 点击遮罩关闭弹窗 */
+        document.getElementById('yn_modal_mask').addEventListener('click', function (e) {
+            if (e.target === this) this.classList.remove('show');
+        });
+        /* 窗口尺寸变化时重绘图表 */
+        window.addEventListener('resize', function () {
+            if (yn_token) yn_loadStats();
+        });
+
+        /* 启动：有 token 直接进主界面，否则显示登录层 */
+        (function yn_init() {
+            if (yn_token) {
+                /* 先用 /me 校验令牌是否仍有效 */
+                yn_request('/me').then(function (res) {
+                    if (res.code === 0) {
+                        yn_admin_name = res.data.username;
+                        yn_showMain();
+                        yn_loadStats();
+                        yn_loadList('news');
+                    } else {
+                        yn_showLogin();
+                    }
+                }).catch(function () { /* 401 已统一处理 */ });
+            } else {
+                yn_showLogin();
+            }
+        })();
+    </script>
+</body>
+</html>

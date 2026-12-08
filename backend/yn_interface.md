@@ -440,3 +440,94 @@ data: {"type":"done","sessionId":1,"reply":"完整回复","provider":"siliconflo
 
 意图枚举：`transfer` / `pay_bill` / `check_bill` / `check_balance` / `recharge` / `other`。
 涉及资金变动的意图 `need_confirm` 固定为 `true`，仅解析不执行。
+
+## 后台管理接口（2026-12-08 新增，均返回 {code, msg, data}；除登录外需请求头 Authorization: Bearer <token>）
+
+`POST /api/yn_admin/login`
+请求：`{ "username": "admin", "password": "admin123" }`
+响应：`{ "code": 0, "msg": "登录成功", "data": { "username": "admin", "token": "6f2e57...（48位十六进制）", "expires_hours": 2 } }`
+失败：code=4002 账号或密码错误。令牌有效期 2 小时，签发后写入 yn_admin_tokens。
+
+`POST /api/yn_admin/logout`（需登录）
+请求头：`Authorization: Bearer <token>`
+响应：`{ "code": 0, "msg": "已退出登录", "data": null }`（注销当前令牌）
+
+`GET /api/yn_admin/me`（需登录）
+响应：`{ "code": 0, "msg": "已登录", "data": { "username": "admin", "login_at": "..." } }`
+
+`GET /api/yn_admin/stats`（需登录，仪表盘统计，图表由真实数据驱动）
+响应：`{ "code": 0, "msg": "统计成功", "data": { "counts": { "news": 10, "gallery": 8, "bill": 11 }, "income": 17000, "expense": 690.5, "expense_by_category": [{"name":"人情","value":200}, ...], "trend_7d": [{"day":"12-02","income":8500,"expense":246.3}, ...], "news_by_category": [{"name":"AI服务","value":1}, ...] } }`
+
+`GET /api/yn_admin/:entity`（需登录；entity = news / gallery / bill，分页 + 关键词搜索）
+参数（query）：`page=1&size=8&keyword=支付宝&direction=支出`（direction 仅 bill 支持，值为 收入/支出）
+示例：`GET /api/yn_admin/news?page=1&size=3&keyword=%E6%94%AF%E4%BB%98%E5%AE%9D`
+响应：`{ "code": 0, "msg": "查询成功", "data": { "list": [ {...yn_news 行} ], "total": 7, "page": 1, "size": 3, "pages": 3 } }`
+
+`POST /api/yn_admin/news`（需登录，新增）
+请求：`{ "yn_title": "标题", "yn_summary": "摘要", "yn_source": "来源", "yn_publish_date": "2026-12-08", "yn_category": "AI服务" }`
+响应：`{ "code": 0, "msg": "新增成功", "data": { "yn_id": 11 } }`
+
+`POST /api/yn_admin/gallery`（需登录，新增）
+请求：`{ "yn_title": "标题", "yn_desc": "描述", "yn_image": "images/支.jpg" }`
+响应：`{ "code": 0, "msg": "新增成功", "data": { "yn_id": 9 } }`
+
+`POST /api/yn_admin/bill`（需登录，新增）
+请求：`{ "yn_date": "2026-12-08", "yn_merchant": "星巴克", "yn_amount": "32", "yn_direction": "支出", "yn_category": "餐饮", "yn_tags": "咖啡" }`
+响应：`{ "code": 0, "msg": "新增成功", "data": { "yn_id": 12 } }`；yn_direction 非法时 code=4001「收支方向只能是：收入 / 支出」
+
+`PUT /api/yn_admin/:entity/:id`（需登录，修改，仅传要改的字段）
+示例：`PUT /api/yn_admin/news/11`，请求：`{ "yn_title": "新标题" }`
+响应：`{ "code": 0, "msg": "修改成功", "data": null }`；id 不存在时 code=4004
+
+`DELETE /api/yn_admin/:entity/:id`（需登录，删除）
+示例：`DELETE /api/yn_admin/bill/12`
+响应：`{ "code": 0, "msg": "删除成功", "data": null }`；id 不存在时 code=4004
+
+鉴权拦截：除 POST /api/yn_admin/login 外，以上接口在未携带令牌 / 令牌无效 / 令牌过期时统一返回 `{ "code": 401, "msg": "未登录，请先登录后台管理系统", "data": null }`。
+修改时间：2026-12-08
+
+## 前台用户登录注册接口（2026-12-08 新增，均返回 {code, msg, data}）
+
+`GET /api/yn_auth/captcha`（获取图形验证码）
+响应：`{ "code": 0, "msg": "验证码获取成功", "data": { "captcha_id": "25395b6b...", "image": "data:image/svg+xml;base64,PHN2...", "ttl": 300 } }`
+说明：SVG 图片（逐字旋转 + 干扰线点），5 分钟有效，一次性使用，前端点击图片刷新。
+
+`POST /api/yn_auth/register`（注册，密码 sha256 加盐加密存储）
+请求：`{ "phone": "13912345678", "password": "abc12345", "captcha_id": "25395b6b...", "captcha_text": "A7X2" }`
+响应：`{ "code": 0, "msg": "注册成功", "data": { "phone": "13912345678" } }`
+失败：4001 手机号/密码格式错误；4002 图形验证码错误或已过期；4003 该手机号已注册。
+
+`POST /api/yn_auth/login`（登录，签发 token 保持登录态）
+请求：`{ "phone": "13000000001", "password": "yn123456" }`
+响应：`{ "code": 0, "msg": "登录成功", "data": { "phone": "13000000001", "nickname": "张伟", "token": "ca1e5f11...（48位十六进制）", "expires_hours": 24 } }`
+失败：4002 手机号或密码错误。预置测试用户：13000000001~13000000008，密码统一 yn123456。
+
+`GET /api/yn_auth/me`（需登录）
+请求头：`Authorization: Bearer <token>`
+响应：`{ "code": 0, "msg": "已登录", "data": { "phone_masked": "130 **** **01", "user_id": 1 } }`
+未登录/过期返回：`{ "code": 401, "msg": "未登录，请先登录", "data": null }`
+
+修改时间：2026-12-08
+
+## 列表搜索 / 详情接口（2026-12-08 新增，公开接口，响应 {code, msg, data}）
+
+`GET /api/yn_news?keyword=关键词`（资讯列表 + 关键词搜索）
+参数（query）：`keyword`（可选，模糊匹配标题/摘要/来源）
+示例：`GET /api/yn_news?keyword=%E6%95%B0%E5%AD%97%E4%BA%BA%E6%B0%91%E5%B8%81`（搜索"数字人民币"，命中 1 条）
+响应：`{ "code": 0, "msg": "查询成功", "data": [ { "yn_id": 3, "yn_title": "数字人民币试点接入更多生活缴费场景", "yn_summary": "...", "yn_source": "新华社", "yn_publish_date": "2026-11-26", "yn_category": "数字人民币" } ] }`
+
+`GET /api/yn_news/:id`（资讯详情，详情页 news-detail.html 调用）
+示例：`GET /api/yn_news/1`
+响应：`{ "code": 0, "msg": "查询成功", "data": { "yn_id": 1, "yn_title": "...", "yn_summary": "...", "yn_source": "支付宝开放平台", "yn_publish_date": "2026-11-30", "yn_category": "AI服务" } }`
+失败：id 不存在时 `{ "code": 4004, "msg": "资讯不存在", "data": null }`
+
+`GET /api/yn_gallery?keyword=关键词`（图文列表 + 关键词搜索）
+示例：`GET /api/yn_gallery?keyword=%E5%9C%B0%E9%93%81`（命中 1 条）
+响应：`{ "code": 0, "msg": "查询成功", "data": [ { "yn_id": 1, "yn_title": "地铁出行：一码通行全城", "yn_desc": "...", "yn_image": "https://...", "yn_created_at": "..." } ] }`
+
+`GET /api/yn_gallery/:id`（图文详情）
+示例：`GET /api/yn_gallery/2`
+响应：`{ "code": 0, "msg": "查询成功", "data": { "yn_id": 2, ... } }`；不存在时 code=4004
+
+前端调用链：msg-service.html 搜索图标 → 展开搜索栏 → 防抖 300ms 调 `GET /api/yn_news?keyword=` → 结果卡片点击 → news-detail.html?id=x → 调 `GET /api/yn_news/:id` 渲染详情。
+修改时间：2026-12-08

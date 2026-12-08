@@ -12,6 +12,7 @@ const yn_pool = mysql.createPool({
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'yn_db',
   charset: 'utf8mb4',
+  allowPublicKeyRetrieval: true, // MySQL8 caching_sha2_password 在无 TLS 环境需要允许获取公钥
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0

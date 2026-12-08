@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!--
+  文件：trend-detail.html（余额收支趋势详情页）
+  姓名：杨楠 | 学号：24001010531
+  时间：2026-12-08 | 大模型：GLM-5.3-Flash
+  说明：JSON 驱动的 Canvas 动效页，数据来自 GET /api/yn_bill/list（前端按日聚合近 7 天收支），
+        由余额页底部"近 7 日收支趋势"文字入口点击进入
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>收支趋势 - 支付宝</title>
+    <link rel="icon" href="data:images/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/trend-detail.css">
+</head>
+<body>
+    <div class="yn_phone_container yn_scroll_page yn_trend_page">
+        <!-- 状态栏 -->
+        <div class="yn_status_bar yn_trend_status">
+            <span id="yn_time">20:44</span>
+            <span class="yn_island"></span>
+            <div class="yn_status_right">
+                <span>5G</span>
+                <span class="yn_battery">73</span>
+            </div>
+        </div>
+
+        <!-- 页头：返回 + 标题 -->
+        <div class="yn_trend_header">
+            <img class="yn_trend_back" src="images/返回箭头1.png" alt="返回" id="yn_back_btn">
+            <span class="yn_trend_header_title">收支趋势</span>
+        </div>
+
+        <!-- 汇总卡片 -->
+        <div class="yn_trend_summary">
+            <div class="yn_trend_sum_item">
+                <div class="yn_trend_sum_label">近 7 日收入</div>
+                <div class="yn_trend_sum_num yn_trend_in" id="yn_sum_income">-</div>
+            </div>
+            <div class="yn_trend_sum_divider"></div>
+            <div class="yn_trend_sum_item">
+                <div class="yn_trend_sum_label">近 7 日支出</div>
+                <div class="yn_trend_sum_num yn_trend_out" id="yn_sum_expense">-</div>
+            </div>
+        </div>
+
+        <!-- Canvas 图表卡片 -->
+        <div class="yn_trend_chart_card">
+            <div class="yn_trend_chart_title">近 7 日收支趋势</div>
+            <canvas id="yn_trend_canvas" height="200"></canvas>
+            <div class="yn_trend_legend"><i class="yn_lg_dot yn_lg_in"></i>收入<i class="yn_lg_dot yn_lg_out"></i>支出</div>
+        </div>
+
+        <!-- 说明 -->
+        <div class="yn_trend_note">图表由真实账单接口（/api/yn_bill/list）聚合驱动，进入页面时 Canvas 动画渐进绘制。</div>
+
+        <div class="yn_bottom_spacer yn_trend_spacer"></div>
+        <div class="yn_toast" id="yn_toast"></div>
+    </div>
+
+    <script>
+        /* ========== 作者信息 ========== */
+        /* 学号：24001010531  姓名：杨楠 */
+
+        /* ========== 工具函数 ========== */
+        function yn_showToast(text) {
+            const yn_toast = document.getElementById('yn_toast');
+            yn_toast.textContent = text;
+            yn_toast.classList.add('show');
+            setTimeout(() => yn_toast.classList.remove('show'), 1500);
+        }
+
+        /* ========== JS效果1：实时时钟 ========== */
+        function yn_updateClock() {
+            const yn_now = new Date();
+            const yn_h = String(yn_now.getHours()).padStart(2, '0');
+            const yn_m = String(yn_now.getMinutes()).padStart(2, '0');
+            document.getElementById('yn_time').textContent = yn_h + ':' + yn_m;
+        }
+        setInterval(yn_updateClock, 1000);
+        yn_updateClock();
+
+        /* ========== JS效果2：拉取真实账单并按日聚合 ========== */
+        function yn_loadTrend() {
+            fetch('/api/yn_bill/list?limit=100')
+                .then(r => r.json())
+                .then(res => {
+                    console.log('账单列表接口返回：', res);
+                    const yn_rows = (res.code === 0 && Array.isArray(res.data)) ? res.data : [];
+                    // 生成近 7 天日期骨架（本地时区）
+                    const yn_days = [];
+                    for (let i = 6; i >= 0; i--) {
+                        const yn_d = new Date();
+                        yn_d.setDate(yn_d.getDate() - i);
+                        yn_days.push({
+                            key: yn_d.getFullYear() + '-' + String(yn_d.getMonth() + 1).padStart(2, '0') + '-' + String(yn_d.getDate()).padStart(2, '0'),
+                            label: (yn_d.getMonth() + 1) + '/' + yn_d.getDate(),
+                            income: 0, expense: 0
+                        });
+                    }
+                    // 按日聚合（yn_date 转本地日期再匹配）
+                    yn_rows.forEach(r => {
+                        const yn_d = new Date(r.yn_date);
+                        const yn_key = yn_d.getFullYear() + '-' + String(yn_d.getMonth() + 1).padStart(2, '0') + '-' + String(yn_d.getDate()).padStart(2, '0');
+                        const yn_day = yn_days.find(d => d.key === yn_key);
+                        if (yn_day) {
+                            const yn_amt = Number(r.yn_amount) || 0;
+                            if (r.yn_direction === '收入') yn_day.income += yn_amt; else yn_day.expense += yn_amt;
+                        }
+                    });
+                    console.log('近 7 日聚合结果：', yn_days);
+
+                    // 汇总卡片
+                    const yn_totalIn = yn_days.reduce((s, d) => s + d.income, 0);
+                    const yn_totalOut = yn_days.reduce((s, d) => s + d.expense, 0);
+                    document.getElementById('yn_sum_income').textContent = yn_totalIn.toFixed(2);
+                    document.getElementById('yn_sum_expense').textContent = yn_totalOut.toFixed(2);
+
+                    yn_drawTrendAnim(yn_days);
+                })
+                .catch(err => {
+                    console.error('账单列表接口异常：', err);
+                    yn_showToast('收支趋势加载失败，请确认后端服务已启动');
+                });
+        }
+
+        /* ========== JS效果3：Canvas 动效 —— requestAnimationFrame 渐进绘制（easeOutCubic 缓动） ========== */
+        function yn_drawTrendAnim(yn_days) {
+            const yn_canvas = document.getElementById('yn_trend_canvas');
+            const yn_dpr = window.devicePixelRatio || 1;
+            const yn_w = yn_canvas.parentElement.clientWidth - 32; // 减去卡片左右内边距
+            const yn_h = 200;
+            yn_canvas.style.width = yn_w + 'px';
+            yn_canvas.style.height = yn_h + 'px';
+            yn_canvas.width = yn_w * yn_dpr;
+            yn_canvas.height = yn_h * yn_dpr;
+            const yn_ctx = yn_canvas.getContext('2d');
+            yn_ctx.setTransform(yn_dpr, 0, 0, yn_dpr, 0, 0);
+
+            const yn_padL = 44, yn_padR = 14, yn_padT = 18, yn_padB = 26;
+            const yn_max = Math.max(10, ...yn_days.map(d => Math.max(d.income, d.expense))) * 1.15;
+            const yn_px = i => yn_padL + (yn_w - yn_padL - yn_padR) * i / (yn_days.length - 1);
+            const yn_py = v => yn_padT + (yn_h - yn_padT - yn_padB) * (1 - v / yn_max);
+
+            function yn_series(key, color, p) {
+                const yn_n = yn_days.length;
+                const yn_upto = p * (yn_n - 1); // 渐进绘制到的位置（可为小数）
+                yn_ctx.strokeStyle = color;
+                yn_ctx.lineWidth = 2;
+                yn_ctx.lineJoin = 'round';
+                yn_ctx.lineCap = 'round';
+                yn_ctx.beginPath();
+                for (let i = 0; i < yn_n; i++) {
+                    if (i > yn_upto) break;
+                    const yn_x = yn_px(i);
+                    const yn_y = yn_py(yn_days[i][key]);
+                    if (i === 0) { yn_ctx.moveTo(yn_x, yn_y); continue; }
+                    // 小数段：在相邻两点之间按比例插值，实现平滑生长
+                    const yn_frac = Math.min(yn_upto - i + 1, 1);
+                    const yn_x0 = yn_px(i - 1), yn_y0 = yn_py(yn_days[i - 1][key]);
+                    yn_ctx.lineTo(yn_x0 + (yn_x - yn_x0) * yn_frac, yn_y0 + (yn_y - yn_y0) * yn_frac);
+                }
+                yn_ctx.stroke();
+                // 数据点（随线条进度出现，带白底描边）
+                yn_days.forEach((d, i) => {
+                    if (i > yn_upto) return;
+                    yn_ctx.beginPath();
+                    yn_ctx.arc(yn_px(i), yn_py(d[key]), 3.2, 0, Math.PI * 2);
+                    yn_ctx.fillStyle = '#fff';
+                    yn_ctx.fill();
+                    yn_ctx.strokeStyle = color;
+                    yn_ctx.stroke();
+                });
+            }
+
+            function yn_frame(now) {
+                let yn_p = Math.min((now - yn_t0) / 1400, 1);
+                yn_p = 1 - Math.pow(1 - yn_p, 3); // easeOutCubic
+                yn_ctx.clearRect(0, 0, yn_w, yn_h);
+
+                // 网格与 Y 轴刻度（随进度淡入）
+                yn_ctx.globalAlpha = yn_p;
+                yn_ctx.font = '10px Arial';
+                for (let i = 0; i <= 3; i++) {
+                    const yn_y = yn_padT + (yn_h - yn_padT - yn_padB) * i / 3;
+                    yn_ctx.strokeStyle = '#f0f2f5';
+                    yn_ctx.beginPath();
+                    yn_ctx.moveTo(yn_padL, yn_y);
+                    yn_ctx.lineTo(yn_w - yn_padR, yn_y);
+                    yn_ctx.stroke();
+                    yn_ctx.fillStyle = '#9aa3ad';
+                    yn_ctx.textAlign = 'right';
+                    yn_ctx.fillText(Math.round(yn_max * (1 - i / 3)), yn_padL - 6, yn_y + 3);
+                }
+                // X 轴日期
+                yn_ctx.textAlign = 'center';
+                yn_days.forEach((d, i) => {
+                    yn_ctx.fillStyle = '#9aa3ad';
+                    yn_ctx.fillText(d.label, yn_px(i), yn_h - 6);
+                });
+                yn_ctx.globalAlpha = 1;
+
+                // 两条折线渐进生长
+                yn_series('income', '#16a34a', yn_p);
+                yn_series('expense', '#1677ff', yn_p);
+
+                if (yn_p < 1) requestAnimationFrame(yn_frame);
+            }
+            const yn_t0 = performance.now();
+            requestAnimationFrame(yn_frame);
+        }
+
+        /* ========== JS效果4：返回 ========== */
+        function yn_initBack() {
+            document.getElementById('yn_back_btn').addEventListener('click', () => {
+                window.location.href = 'balance.html';
+            });
+        }
+
+        /* ========== 初始化 ========== */
+        yn_loadTrend();
+        yn_initBack();
+    </script>
+</body>
+</html>

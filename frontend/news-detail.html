@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!--
+  文件：news-detail.html（支付宝资讯详情页）
+  姓名：杨楠 | 学号：24001010531
+  时间：2026-12-08 | 大模型：GLM-5.3-Flash
+  说明：JSON 驱动的详情页，数据来自 GET /api/yn_news/:id，由服务消息页搜索结果点击进入
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资讯详情 - 支付宝</title>
+    <link rel="icon" href="data:images/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/news-detail.css">
+</head>
+<body>
+    <div class="yn_phone_container yn_nd_page yn_scroll_page">
+        <!-- 状态栏 -->
+        <div class="yn_status_bar yn_nd_status">
+            <span id="yn_time">20:44</span>
+            <span class="yn_island"></span>
+            <div class="yn_status_right">
+                <span>5G</span>
+                <span class="yn_battery">73</span>
+            </div>
+        </div>
+
+        <!-- 页头：返回 + 标题 -->
+        <div class="yn_nd_header">
+            <img class="yn_nd_back" src="images/返回箭头1.png" alt="返回" id="yn_back_btn">
+            <span class="yn_nd_header_title">资讯详情</span>
+        </div>
+
+        <!-- 详情正文（JSON 数据驱动渲染） -->
+        <div class="yn_nd_article" id="yn_nd_article">
+            <h1 class="yn_nd_title" id="yn_nd_title">加载中…</h1>
+            <div class="yn_nd_meta">
+                <span class="yn_nd_cat" id="yn_nd_cat"></span>
+                <span id="yn_nd_source"></span>
+                <span id="yn_nd_date"></span>
+            </div>
+            <div class="yn_nd_divider"></div>
+            <p class="yn_nd_content" id="yn_nd_content"></p>
+            <div class="yn_nd_source_note" id="yn_nd_note"></div>
+        </div>
+
+        <!-- 不存在 / 加载失败提示 -->
+        <div class="yn_nd_error" id="yn_nd_error" style="display:none">该资讯不存在或已被删除</div>
+
+        <div class="yn_bottom_spacer yn_nd_spacer"></div>
+        <div class="yn_toast" id="yn_toast"></div>
+    </div>
+
+    <script>
+        /* ========== 作者信息 ========== */
+        /* 学号：24001010531  姓名：杨楠 */
+
+        /* ========== 工具函数 ========== */
+        function yn_showToast(text) {
+            const yn_toast = document.getElementById('yn_toast');
+            yn_toast.textContent = text;
+            yn_toast.classList.add('show');
+            setTimeout(() => yn_toast.classList.remove('show'), 1500);
+        }
+
+        /* ========== JS效果1：实时时钟 ========== */
+        function yn_updateClock() {
+            const yn_now = new Date();
+            const yn_h = String(yn_now.getHours()).padStart(2, '0');
+            const yn_m = String(yn_now.getMinutes()).padStart(2, '0');
+            document.getElementById('yn_time').textContent = yn_h + ':' + yn_m;
+        }
+        setInterval(yn_updateClock, 1000);
+        yn_updateClock();
+
+        /* ========== JS效果2：加载资讯详情（真实详情接口 GET /api/yn_news/:id） ========== */
+        function yn_loadDetail() {
+            const yn_id = new URLSearchParams(location.search).get('id');
+            if (!yn_id) { yn_showError(); return; }
+
+            fetch('/api/yn_news/' + yn_id)
+                .then(r => r.json())
+                .then(res => {
+                    console.log('资讯详情接口返回：', res);
+                    if (res.code !== 0) { yn_showError(); return; }
+                    const yn_item = res.data;
+                    document.getElementById('yn_nd_title').textContent = yn_item.yn_title;
+                    document.getElementById('yn_nd_cat').textContent = yn_item.yn_category;
+                    document.getElementById('yn_nd_source').textContent = '来源：' + yn_item.yn_source;
+                    document.getElementById('yn_nd_date').textContent = String(yn_item.yn_publish_date).slice(0, 10);
+                    document.getElementById('yn_nd_content').textContent = yn_item.yn_summary;
+                    document.getElementById('yn_nd_note').textContent = '本文来自支付宝资讯（yn_news 表第 ' + yn_item.yn_id + ' 条），仅供课程项目演示。';
+                })
+                .catch(err => {
+                    console.error('详情接口异常：', err);
+                    yn_showError();
+                });
+        }
+
+        function yn_showError() {
+            document.getElementById('yn_nd_article').style.display = 'none';
+            document.getElementById('yn_nd_error').style.display = 'block';
+        }
+
+        /* ========== JS效果3：返回（来源页回跳） ========== */
+        function yn_initBack() {
+            document.getElementById('yn_back_btn').addEventListener('click', () => {
+                const yn_from = new URLSearchParams(location.search).get('from');
+                window.location.href = (yn_from === 'index') ? 'index.html' : 'msg-service.html';
+            });
+        }
+
+        /* ========== 初始化 ========== */
+        yn_loadDetail();
+        yn_initBack();
+    </script>
+</body>
+</html>

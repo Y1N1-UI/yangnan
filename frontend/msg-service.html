@@ -34,6 +34,13 @@
             </div>
         </div>
 
+        <!-- 搜索栏（点击顶部搜索图标展开，调用真实搜索接口） -->
+        <div class="yn_svc_searchbar" id="yn_svc_searchbar" style="display:none">
+            <input class="yn_svc_search_input" id="yn_search_input" type="text" placeholder="搜索资讯：标题 / 摘要 / 来源">
+            <span class="yn_svc_search_cancel" id="yn_search_cancel">取消</span>
+        </div>
+        <div class="yn_svc_search_tip" id="yn_search_tip" style="display:none">以下为「支付宝资讯」搜索结果，点击可查看详情</div>
+
         <!-- 消息卡片列表（由JS渲染） -->
         <div id="yn_svc_list"></div>
         <div class="yn_svc_empty" id="yn_svc_empty" style="display:none">暂无支付消息</div>
@@ -164,6 +171,7 @@
         function yn_initTabs() {
             document.querySelectorAll('.yn_svc_tab').forEach(tab => {
                 tab.addEventListener('click', () => {
+                    if (yn_search_mode) yn_exitSearch();
                     document.querySelectorAll('.yn_svc_tab').forEach(t => t.classList.remove('active'));
                     tab.classList.add('active');
                     const yn_isService = tab.dataset.tab === 'service';
@@ -174,14 +182,88 @@
             });
         }
 
-        /* ========== JS效果4：返回/搜索/菜单 ========== */
+        /* ========== JS效果4：返回 / 真实搜索 / 菜单 ========== */
+        // 搜索防抖计时器
+        let yn_search_timer = null;
+        // 是否处于搜索模式
+        let yn_search_mode = false;
+
+        // 真实搜索接口：GET /api/yn_news?keyword=xxx（服务端模糊查询标题/摘要/来源）
+        function yn_searchNews(yn_keyword) {
+            fetch('/api/yn_news?keyword=' + encodeURIComponent(yn_keyword))
+                .then(r => r.json())
+                .then(res => {
+                    console.log('资讯搜索接口返回：', res);
+                    if (res.code !== 0) { yn_showToast(res.msg || '搜索失败'); return; }
+                    const yn_rows = res.data;
+                    const yn_tip = document.getElementById('yn_search_tip');
+                    yn_tip.style.display = 'block';
+                    if (!yn_rows.length) {
+                        document.getElementById('yn_svc_list').innerHTML = '';
+                        document.getElementById('yn_svc_empty').style.display = 'block';
+                        document.getElementById('yn_svc_empty').textContent = '没有找到与「' + yn_keyword + '」相关的资讯';
+                        return;
+                    }
+                    document.getElementById('yn_svc_empty').style.display = 'none';
+                    document.getElementById('yn_svc_list').innerHTML = yn_rows.map(item => `
+                        <div class="yn_svc_card yn_news_card" data-id="${item.yn_id}">
+                            <div class="yn_news_title">${item.yn_title}</div>
+                            <div class="yn_news_summary">${item.yn_summary}</div>
+                            <div class="yn_news_meta">
+                                <span class="yn_news_cat">${item.yn_category}</span>
+                                <span>${item.yn_source}</span>
+                                <span>${String(item.yn_publish_date).slice(0, 10)}</span>
+                                <i class="yn_svc_arrow"></i>
+                            </div>
+                        </div>
+                    `).join('');
+                    // 点击搜索结果 -> 跳转资讯详情页（JSON 驱动）
+                    document.querySelectorAll('.yn_news_card').forEach(card => {
+                        card.addEventListener('click', () => {
+                            window.location.href = 'news-detail.html?id=' + card.dataset.id;
+                        });
+                    });
+                })
+                .catch(err => {
+                    console.error('搜索接口异常：', err);
+                    yn_showToast('网络异常，请确认后端服务已启动');
+                });
+        }
+
+        // 退出搜索模式：隐藏搜索栏并还原默认消息列表
+        function yn_exitSearch() {
+            yn_search_mode = false;
+            document.getElementById('yn_svc_searchbar').style.display = 'none';
+            document.getElementById('yn_search_tip').style.display = 'none';
+            document.getElementById('yn_search_input').value = '';
+            document.getElementById('yn_svc_empty').textContent = '暂无支付消息';
+            document.getElementById('yn_svc_empty').style.display = 'none';
+            document.getElementById('yn_svc_list').style.display = 'block';
+            yn_renderMessages();
+        }
+
         function yn_initHeader() {
             document.getElementById('yn_back_btn').addEventListener('click', () => {
                 /* 按来源参数返回：?from=index 回首页，?from=message 或默认回消息页 */
                 const yn_from = new URLSearchParams(location.search).get('from');
                 window.location.href = (yn_from === 'index') ? 'index.html' : 'message.html';
             });
-            document.getElementById('yn_search_btn').addEventListener('click', () => yn_showToast('搜索消息'));
+            // 搜索图标：展开搜索栏（真实搜索接口）
+            document.getElementById('yn_search_btn').addEventListener('click', () => {
+                yn_search_mode = true;
+                document.getElementById('yn_svc_searchbar').style.display = 'flex';
+                document.getElementById('yn_search_input').focus();
+            });
+            document.getElementById('yn_search_cancel').addEventListener('click', yn_exitSearch);
+            // 输入防抖 300ms 后调用真实搜索接口
+            document.getElementById('yn_search_input').addEventListener('input', function () {
+                clearTimeout(yn_search_timer);
+                const yn_kw = this.value.trim();
+                yn_search_timer = setTimeout(() => {
+                    if (!yn_search_mode) return;
+                    yn_kw ? yn_searchNews(yn_kw) : yn_exitSearch();
+                }, 300);
+            });
             document.getElementById('yn_menu_btn').addEventListener('click', () => yn_showToast('消息设置'));
         }
 

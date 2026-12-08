@@ -296,3 +296,56 @@ INSERT INTO yn_chat_messages (yn_id, yn_session_id, yn_role, yn_content, yn_prov
 (20, 7, 'assistant', '借呗额度与日利率由系统按信用情况评估，每个人不同，具体以「借呗」页面展示为准，请理性借贷。', 'qiniu'),
 (21, 8, 'user', '余额宝可以设置工资自动转入吗？', NULL),
 (22, 8, 'assistant', '可以在余额宝的「笔笔攒/自动转入」功能中设置发薪日自动转入计划，金额与周期可自定义，以页面功能显示为准。', 'qiniu');
+-- ---------------------------------------------------------------------
+-- 8. 后台管理员表 + 登录令牌表（2026-12-08 新增，鉴权拦截使用）
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS yn_admin_users (
+  yn_id INT AUTO_INCREMENT PRIMARY KEY COMMENT '管理员ID',
+  yn_username VARCHAR(50) NOT NULL UNIQUE COMMENT '登录账号',
+  yn_password_hash CHAR(64) NOT NULL COMMENT 'sha256(盐+密码) 密文',
+  yn_salt VARCHAR(32) NOT NULL COMMENT '盐值',
+  yn_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='后台管理员表';
+
+CREATE TABLE IF NOT EXISTS yn_admin_tokens (
+  yn_id INT AUTO_INCREMENT PRIMARY KEY COMMENT '令牌ID',
+  yn_token CHAR(48) NOT NULL UNIQUE COMMENT '令牌',
+  yn_user_id INT NOT NULL COMMENT '管理员ID',
+  yn_expire_at DATETIME NOT NULL COMMENT '过期时间',
+  KEY idx_user (yn_user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='后台登录令牌表';
+
+-- 测试管理员账号：admin / admin123（sha256('yn531salt'+'admin123')）
+INSERT INTO yn_admin_users (yn_username, yn_password_hash, yn_salt) VALUES
+('admin', 'af7a6bf570c35e891ee17ad86b2e78c9cd3d3524b2e10489f951678179acd7d5', 'yn531salt');
+
+-- ---------------------------------------------------------------------
+-- 9. 前台用户表 + 用户登录令牌表（2026-12-08 新增，登录注册真实接口使用）
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS yn_users (
+  yn_id INT AUTO_INCREMENT PRIMARY KEY COMMENT '用户ID',
+  yn_phone CHAR(11) NOT NULL UNIQUE COMMENT '手机号',
+  yn_password_hash CHAR(64) NOT NULL COMMENT 'sha256(盐+密码) 密文',
+  yn_salt VARCHAR(32) NOT NULL COMMENT '盐值',
+  yn_nickname VARCHAR(50) NOT NULL DEFAULT '' COMMENT '昵称',
+  yn_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='前台用户表';
+
+CREATE TABLE IF NOT EXISTS yn_user_tokens (
+  yn_id INT AUTO_INCREMENT PRIMARY KEY COMMENT '令牌ID',
+  yn_token CHAR(48) NOT NULL UNIQUE COMMENT '令牌',
+  yn_user_id INT NOT NULL COMMENT '用户ID',
+  yn_expire_at DATETIME NOT NULL COMMENT '过期时间',
+  KEY idx_user (yn_user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户登录令牌表';
+
+-- 测试用户 8 个：密码统一 yn123456（sha256('yn531salt'+'yn123456')，每个用户注册时实际为随机盐，此处预置统一盐便于重建）
+INSERT INTO yn_users (yn_phone, yn_password_hash, yn_salt, yn_nickname) VALUES
+('13000000001', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '张伟'),
+('13000000002', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '李娜'),
+('13000000003', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '王强'),
+('13000000004', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '刘敏'),
+('13000000005', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '陈杰'),
+('13000000006', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '杨洋'),
+('13000000007', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '赵磊'),
+('13000000008', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '孙丽');

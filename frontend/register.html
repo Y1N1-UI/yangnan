@@ -50,7 +50,25 @@
                 <input class="yn_reg_input" id="yn_phone_input" type="tel" maxlength="11" placeholder="输入手机号，使用支付宝">
             </div>
 
-            <!-- 注册按钮（手机号合法后变蓝） -->
+            <!-- 登录密码 -->
+            <div class="yn_reg_input_wrap yn_pwd_wrap">
+                <input class="yn_reg_input" id="yn_pwd_input" type="password" maxlength="20" placeholder="设置登录密码（6-20 位）">
+            </div>
+
+            <!-- 确认密码 -->
+            <div class="yn_reg_input_wrap yn_pwd_wrap">
+                <input class="yn_reg_input" id="yn_pwd2_input" type="password" maxlength="20" placeholder="再次输入密码">
+            </div>
+
+            <!-- 图形验证码（服务端签发与校验，点击图片刷新） -->
+            <div class="yn_captcha_row">
+                <div class="yn_reg_input_wrap yn_captcha_input_wrap">
+                    <input class="yn_reg_input" id="yn_captcha_input" type="text" maxlength="4" placeholder="图形验证码">
+                </div>
+                <img class="yn_captcha_img" id="yn_captcha_img" src="" alt="图形验证码" title="看不清？点击刷新">
+            </div>
+
+            <!-- 注册按钮（表单合法后变蓝） -->
             <span class="yn_auth_btn yn_btn_disabled" id="yn_reg_btn">立即注册</span>
 
             <!-- 页脚 -->
@@ -66,14 +84,31 @@
         /* ========== 作者信息 ========== */
         /* 学号：24001010531  姓名：杨楠 */
 
-        /* ========== Mock模拟fetch接口 ========== */
-        // 接口：发送注册请求
-        function yn_fetchRegister(yn_phone) {
-            return new Promise((resolve) => {
-                setTimeout(() => {
-                    resolve({ code: 0, msg: '注册成功', data: { phone: yn_phone } });
-                }, 300);
+        /* ========== 真实后端接口 ========== */
+        // 接口：获取图形验证码（服务端签发，注册时一并提交校验）
+        var yn_captcha_id = '';
+        function yn_loadCaptcha() {
+            fetch('/api/yn_auth/captcha').then(r => r.json()).then(res => {
+                console.log('验证码接口返回：', res);
+                if (res.code === 0) {
+                    yn_captcha_id = res.data.captcha_id;
+                    document.getElementById('yn_captcha_img').src = res.data.image;
+                } else {
+                    yn_showToast(res.msg || '验证码获取失败');
+                }
+            }).catch(err => {
+                console.error('验证码接口异常：', err);
+                yn_showToast('网络异常，请确认后端服务已启动');
             });
+        }
+
+        // 接口：提交注册（手机号 + 密码 + 图形验证码）
+        function yn_fetchRegister(yn_data) {
+            return fetch('/api/yn_auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(yn_data)
+            }).then(r => r.json());
         }
 
         /* ========== 工具函数 ========== */
@@ -91,27 +126,60 @@
         /* ========== JS效果：输入校验 + 注册 ========== */
         function yn_initRegister() {
             const yn_input = document.getElementById('yn_phone_input');
+            const yn_pwd = document.getElementById('yn_pwd_input');
+            const yn_pwd2 = document.getElementById('yn_pwd2_input');
+            const yn_captcha = document.getElementById('yn_captcha_input');
             const yn_btn = document.getElementById('yn_reg_btn');
             document.getElementById('yn_back_btn').addEventListener('click', () => { window.location.href = 'login.html'; });
-            // 输入监听：合法手机号才允许注册
-            yn_input.addEventListener('input', () => {
-                yn_btn.classList.toggle('yn_btn_disabled', !yn_isValidPhone(yn_input.value.trim()));
-            });
-            // 立即注册：调用注册接口 -> 保存账号 -> 跳登录页
+
+            // 输入监听：手机号 + 两次密码 + 验证码都合法才点亮按钮
+            function yn_checkReady() {
+                const ok = yn_isValidPhone(yn_input.value.trim()) &&
+                    yn_pwd.value.length >= 6 &&
+                    yn_captcha.value.trim().length === 4;
+                yn_btn.classList.toggle('yn_btn_disabled', !ok);
+            }
+            [yn_input, yn_pwd, yn_captcha].forEach(el => el.addEventListener('input', yn_checkReady));
+
+            // 点击图片刷新验证码
+            document.getElementById('yn_captcha_img').addEventListener('click', yn_loadCaptcha);
+
+            // 立即注册：调用真实注册接口 -> 保存账号 -> 跳登录页
             yn_btn.addEventListener('click', () => {
                 const yn_phone = yn_input.value.trim();
                 if (!yn_isValidPhone(yn_phone)) { yn_showToast('请输入正确的手机号'); return; }
-                yn_fetchRegister(yn_phone).then(res => {
+                if (yn_pwd.value.length < 6) { yn_showToast('密码长度需为 6-20 位'); return; }
+                if (yn_pwd.value !== yn_pwd2.value) { yn_showToast('两次输入的密码不一致'); return; }
+                if (yn_captcha.value.trim().length !== 4) { yn_showToast('请输入图形验证码'); return; }
+
+                yn_fetchRegister({
+                    phone: yn_phone,
+                    password: yn_pwd.value,
+                    captcha_id: yn_captcha_id,
+                    captcha_text: yn_captcha.value.trim()
+                }).then(res => {
                     console.log('注册接口返回：', res);
-                    localStorage.setItem('yn_user_phone', yn_phone);
-                    yn_showToast('注册成功');
-                    setTimeout(() => { window.location.href = 'login.html'; }, 800);
+                    if (res.code === 0) {
+                        localStorage.setItem('yn_user_phone', yn_phone);
+                        yn_showToast('注册成功');
+                        setTimeout(() => { window.location.href = 'login.html'; }, 800);
+                    } else {
+                        yn_showToast(res.msg || '注册失败');
+                        // 验证码一次性使用，失败后刷新换新的
+                        yn_loadCaptcha();
+                        yn_captcha.value = '';
+                        yn_checkReady();
+                    }
+                }).catch(err => {
+                    console.error('注册接口异常：', err);
+                    yn_showToast('网络异常，请确认后端服务已启动');
                 });
             });
             document.getElementById('yn_prefix').addEventListener('click', () => yn_showToast('目前仅支持中国大陆手机号'));
             document.getElementById('yn_find_btn').addEventListener('click', () => yn_showToast('找回账号'));
         }
         yn_initRegister();
+        yn_loadCaptcha();
     </script>
 </body>
 </html>
