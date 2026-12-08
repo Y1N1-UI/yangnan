@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001010531 杨楠 - 支付宝设置页</title>
+    <link rel="icon" href="data:images/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+    <div class="yn_phone_container yn_scroll_page">
+        <!-- 状态栏 -->
+        <div class="yn_status_bar yn_settings_status">
+            <span id="yn_time">20:25</span>
+            <span class="yn_island"></span>
+            <div class="yn_status_right">
+                <span>5G</span>
+                <span class="yn_battery">76</span>
+            </div>
+        </div>
+
+        <!-- 页头 -->
+        <div class="yn_page_header">
+            <img class="yn_header_back" src="images/返回箭头1.png" alt="返回" id="yn_back_btn">
+            <span class="yn_header_title">设置</span>
+            <span class="yn_header_side"></span>
+        </div>
+
+        <!-- 设置分组（由JS渲染） -->
+        <div id="yn_setting_groups"></div>
+
+        <!-- 账号操作 -->
+        <div class="yn_action_card">
+            <div class="yn_action_btn" id="yn_switch_account">登录其他账号</div>
+        </div>
+        <div class="yn_action_card">
+            <div class="yn_action_btn" id="yn_logout_btn">退出登录</div>
+        </div>
+
+        <!-- 页脚协议链接 -->
+        <div class="yn_settings_footer">
+            <a href="#" data-name="个人信息共享清单">《个人信息共享清单》</a><a href="#" data-name="个人信息已收集清单">《个人信息已收集清单》</a><br>
+            <a href="#" data-name="隐私政策">《隐私政策》</a>
+        </div>
+
+        <div class="yn_bottom_spacer yn_spacer_small"></div>
+
+        <div class="yn_toast" id="yn_toast"></div>
+    </div>
+
+    <script>
+        /* ========== 作者信息 ========== */
+        /* 学号：24001010531  姓名：杨楠 */
+
+        /* ========== Mock模拟fetch接口 ========== */
+        // 接口：获取设置分组数据
+        function yn_fetchSettingGroups() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve([
+                        {
+                            items: [
+                                { icon: 'images/账号与安全.jpg', name: '账号与安全' },
+                                { icon: 'images/支付设置.jpg', name: '支付设置' }
+                            ]
+                        },
+                        {
+                            items: [
+                                { icon: 'images/长辈模式.jpg', name: '长辈模式' },
+                                { icon: 'images/未成年保护模式.jpg', name: '未成年保护模式' },
+                                { icon: 'images/学生模式.jpg', name: '学生模式' }
+                            ]
+                        },
+                        {
+                            items: [
+                                { icon: 'images/新消息通知.jpg', name: '新消息通知' },
+                                { icon: 'images/皮肤中心.jpg', name: '皮肤中心' },
+                                { icon: 'images/用户保护中心.jpg', name: '用户保护中心', tip: '隐私设置/安全服务等' },
+                                { icon: 'images/通用.jpg', name: '通用' }
+                            ]
+                        },
+                        {
+                            items: [
+                                { icon: 'images/反馈与投诉.jpg', name: '反馈与投诉' },
+                                { icon: 'images/关于.jpg', name: '关于', tip: '版本号 12.12.30' }
+                            ]
+                        }
+                    ]);
+                }, 200);
+            });
+        }
+
+        /* ========== 工具函数 ========== */
+        function yn_showToast(text) {
+            const yn_toast = document.getElementById('yn_toast');
+            yn_toast.textContent = text;
+            yn_toast.classList.add('show');
+            setTimeout(() => yn_toast.classList.remove('show'), 1500);
+        }
+
+        /* ========== JS效果1：实时时钟 ========== */
+        function yn_updateClock() {
+            const yn_now = new Date();
+            const yn_h = String(yn_now.getHours()).padStart(2, '0');
+            const yn_m = String(yn_now.getMinutes()).padStart(2, '0');
+            document.getElementById('yn_time').textContent = yn_h + ':' + yn_m;
+        }
+        setInterval(yn_updateClock, 1000);
+        yn_updateClock();
+
+        /* ========== JS效果2：渲染设置分组（fetch + 数据驱动） ========== */
+        function yn_renderGroups() {
+            yn_fetchSettingGroups().then(groups => {
+                console.log('设置分组接口返回：', groups);
+                document.getElementById('yn_setting_groups').innerHTML = groups.map(group => `
+                    <div class="yn_setting_card">
+                        ${group.items.map(item => `
+                            <div class="yn_setting_cell" data-name="${item.name}">
+                                <img class="yn_setting_icon" src="${item.icon}" alt="${item.name}">
+                                <span class="yn_setting_name">${item.name}</span>
+                                ${item.tip ? `<span class="yn_setting_tip">${item.tip}</span>` : ''}
+                                <i class="yn_setting_arrow"></i>
+                            </div>
+                        `).join('')}
+                    </div>
+                `).join('');
+
+                document.querySelectorAll('.yn_setting_cell').forEach(cell => {
+                    cell.addEventListener('click', () => yn_showToast(cell.dataset.name));
+                });
+            });
+        }
+
+        /* ========== JS效果3：返回与操作 ========== */
+        function yn_initActions() {
+            document.getElementById('yn_back_btn').addEventListener('click', () => { window.location.href = 'mine.html'; });
+            document.getElementById('yn_switch_account').addEventListener('click', () => yn_showToast('登录其他账号'));
+            document.getElementById('yn_logout_btn').addEventListener('click', () => yn_showToast('已退出登录（演示）'));
+            document.querySelectorAll('.yn_settings_footer a').forEach(a => {
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    yn_showToast(a.dataset.name);
+                });
+            });
+        }
+
+        /* ========== 初始化 ========== */
+        yn_renderGroups();
+        yn_initActions();
+    </script>
+</body>
+</html>

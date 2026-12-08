@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001010531 杨楠 - 支付宝我的页</title>
+    <link rel="icon" href="data:images/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/mine.css">
+</head>
+<body>
+    <div class="yn_phone_container yn_scroll_page">
+        <!-- 渐变背景头部 -->
+        <div class="yn_mine_bg">
+            <!-- 状态栏 -->
+            <div class="yn_status_bar yn_mine_status">
+                <span id="yn_time">20:02</span>
+                <span class="yn_island"></span>
+                <div class="yn_status_right">
+                    <span>5G</span>
+                    <span class="yn_battery">81</span>
+                </div>
+            </div>
+
+            <!-- 顶部右侧图标 -->
+            <div class="yn_mine_top_icons">
+                <img src="images/客服.png" alt="客服" id="yn_service_btn">
+                <img src="images/设置.png" alt="设置" id="yn_setting_btn">
+            </div>
+
+            <!-- 用户信息 -->
+            <div class="yn_profile_row" id="yn_profile_row">
+                <img class="yn_profile_avatar" src="images/头像.png" alt="杨楠">
+                <div class="yn_profile_info">
+                    <div class="yn_profile_name">杨楠</div>
+                    <div class="yn_profile_tags">
+                        <span class="yn_phone_chip">130******45</span>
+                        <span class="yn_cert_chip">证件 <i class="yn_chip_arrow"></i></span>
+                    </div>
+                </div>
+                <i class="yn_row_arrow"></i>
+            </div>
+
+            <!-- 支付宝会员 -->
+            <div class="yn_member_row" id="yn_member_row">
+                <img class="yn_member_icon" src="images/支付宝会员.png" alt="会员">
+                <span class="yn_member_name">支付宝会员</span>
+                <span class="yn_member_level">V 大众会员</span>
+                <span class="yn_member_right">可兑300还款额度 <i class="yn_row_arrow yn_arrow_small"></i></span>
+            </div>
+        </div>
+
+        <!-- 账单 -->
+        <div class="yn_cell_card yn_first_card">
+            <a class="yn_cell" id="yn_bill_cell">
+                <img class="yn_cell_icon" src="images/账单.png" alt="账单">
+                <span class="yn_cell_name">账单</span>
+                <i class="yn_row_arrow"></i>
+            </a>
+        </div>
+
+        <!-- 资产列表 -->
+        <div class="yn_cell_card" id="yn_asset_card"></div>
+
+        <!-- 图标九宫格 -->
+        <div class="yn_grid_card" id="yn_grid_card"></div>
+
+        <!-- 我的民生保障 -->
+        <div class="yn_grid_card">
+            <div class="yn_grid_title">我的民生保障</div>
+            <div class="yn_grid_row">
+                <div class="yn_grid_item" data-name="医保">
+                    <img class="yn_grid_icon yn_icon_blue" src="images/医保.png" alt="医保">
+                    <span>医保</span>
+                </div>
+                <div class="yn_grid_item" data-name="社保">
+                    <svg class="yn_grid_icon yn_icon_svg" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.2-4.6-9.3-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.3 12c-2.1 4.4-9.3 9-9.3 9z" fill="#3f8bff"/><path d="M12 9.5v5M9.5 12h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span>社保</span>
+                </div>
+                <div class="yn_grid_item" data-name="公积金">
+                    <img class="yn_grid_icon yn_icon_blue" src="images/公积金.png" alt="公积金">
+                    <span>公积金</span>
+                </div>
+                <div class="yn_grid_item" data-name="就业">
+                    <img class="yn_grid_icon yn_icon_blue" src="images/就业.png" alt="就业">
+                    <span>就业</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 我的订单 -->
+        <div class="yn_grid_card yn_order_card">
+            <div class="yn_grid_title">我的订单</div>
+            <div class="yn_grid_row">
+                <div class="yn_grid_item" data-name="待付款">
+                    <img class="yn_grid_icon" src="images/订单待付款.png" alt="待付款">
+                    <span>待付款</span>
+                </div>
+                <div class="yn_grid_item" data-name="进行中/待使用">
+                    <img class="yn_grid_icon" src="images/订单进行中.png" alt="进行中">
+                    <span>进行中/待使用</span>
+                </div>
+                <div class="yn_grid_item" data-name="退款/售后">
+                    <img class="yn_grid_icon" src="images/订单退款.png" alt="退款">
+                    <span>退款/售后</span>
+                </div>
+                <div class="yn_grid_item" data-name="全部订单">
+                    <img class="yn_grid_icon" src="images/订单全部.png" alt="全部订单">
+                    <span>全部订单</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="yn_footer_links">
+            <a href="ai.html">AI管家</a>|<a href="settings.html">设置</a>|<a href="balance.html">余额</a>|<a href="msg-service.html">服务消息</a>
+        </div>
+
+        <div class="yn_bottom_spacer"></div>
+
+        <!-- 底部导航 -->
+        <div class="yn_bottom_nav">
+            <a class="yn_nav_item" href="index.html">
+                <img src="images/首页.png" alt="首页"><span>首页</span>
+            </a>
+            <a class="yn_nav_item" href="licai.html">
+                <img src="images/理财.png" alt="理财"><span>理财</span>
+            </a>
+            <a class="yn_nav_item" href="video.html">
+                <img src="images/视频.png" alt="视频"><span>视频</span>
+            </a>
+            <a class="yn_nav_item" href="message.html">
+                <img src="images/消息.png" alt="消息"><span>消息</span>
+            </a>
+            <a class="yn_nav_item active" href="mine.html">
+                <img src="images/我的1.png" alt="我的"><span>我的</span>
+            </a>
+        </div>
+
+        <div class="yn_toast" id="yn_toast"></div>
+    </div>
+
+    <script>
+        /* ========== 作者信息 ========== */
+        /* 学号：24001010531  姓名：杨楠 */
+
+        /* ========== Mock模拟fetch接口 ========== */
+        // 接口1：获取资产入口列表
+        function yn_fetchAssetCells() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve([
+                        { name: '总资产', icon: 'images/总资产.png', link: 'balance.html' },
+                        { name: '余额', icon: 'images/理财1.png', link: 'balance.html' },
+                        { name: '余额宝', icon: 'images/余额宝.png', tip: '周末也能连享收益', link: 'licai.html' },
+                        { name: '花呗', icon: 'images/花呗.png', link: '' }
+                    ]);
+                }, 200);
+            });
+        }
+
+        // 接口2：获取金融服务宫格
+        function yn_fetchGridApps() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve([
+                        { name: '蚂蚁保', icon: 'images/蚂蚁保.png' },
+                        { name: '芝麻信用', icon: 'images/芝麻信用.png', tip: '芝麻分达636分' },
+                        { name: '股票', icon: 'images/股票.png', link: 'licai.html' },
+                        { name: '余利宝', icon: 'images/余利宝.png' },
+                        { name: '网商贷', icon: 'images/网商贷.png' },
+                        { name: '网商银行', icon: 'images/网商银行.png' },
+                        { name: '银行卡', icon: 'images/银行卡.png' }
+                    ]);
+                }, 200);
+            });
+        }
+
+        /* ========== 工具函数 ========== */
+        function yn_showToast(text) {
+            const yn_toast = document.getElementById('yn_toast');
+            yn_toast.textContent = text;
+            yn_toast.classList.add('show');
+            setTimeout(() => yn_toast.classList.remove('show'), 1500);
+        }
+
+        /* ========== JS效果1：实时时钟 ========== */
+        function yn_updateClock() {
+            const yn_now = new Date();
+            const yn_h = String(yn_now.getHours()).padStart(2, '0');
+            const yn_m = String(yn_now.getMinutes()).padStart(2, '0');
+            document.getElementById('yn_time').textContent = yn_h + ':' + yn_m;
+        }
+        setInterval(yn_updateClock, 1000);
+        yn_updateClock();
+
+        /* ========== JS效果2：渲染资产列表 ========== */
+        function yn_renderAssets() {
+            yn_fetchAssetCells().then(data => {
+                console.log('资产入口接口返回：', data);
+                document.getElementById('yn_asset_card').innerHTML = data.map(item => `
+                    <a class="yn_cell" data-link="${item.link}" data-name="${item.name}">
+                        <img class="yn_cell_icon" src="${item.icon}" alt="${item.name}">
+                        <span class="yn_cell_name">${item.name}</span>
+                        ${item.tip ? `<span class="yn_cell_tip">${item.tip}</span>` : ''}
+                        <i class="yn_row_arrow"></i>
+                    </a>
+                `).join('');
+                bindCells();
+            });
+        }
+
+        /* ========== JS效果3：渲染金融服务宫格 ========== */
+        function yn_renderGrid() {
+            yn_fetchGridApps().then(data => {
+                console.log('金融服务宫格接口返回：', data);
+                document.getElementById('yn_grid_card').innerHTML = data.map(item => `
+                    <div class="yn_grid_item" data-name="${item.name}" ${item.link ? `data-link="${item.link}"` : ''}>
+                        <img class="yn_grid_icon" src="${item.icon}" alt="${item.name}">
+                        <span>${item.name}</span>
+                        ${item.tip ? '<i class="yn_grid_tip">' + item.tip + '</i>' : ''}
+                    </div>
+                `).join('');
+                bindGrid();
+            });
+        }
+
+        /* ========== JS效果4：点击交互 ========== */
+        function bindCells() {
+            document.querySelectorAll('#yn_asset_card .yn_cell').forEach(cell => {
+                cell.addEventListener('click', () => {
+                    if (cell.dataset.link) window.location.href = cell.dataset.link;
+                    else yn_showToast(cell.dataset.name);
+                });
+            });
+        }
+        function bindGrid() {
+            document.querySelectorAll('#yn_grid_card .yn_grid_item').forEach(item => {
+                item.addEventListener('click', () => {
+                    if (item.dataset.link) window.location.href = item.dataset.link;
+                    else yn_showToast(item.dataset.name);
+                });
+            });
+        }
+
+        /* ========== JS效果5：顶部与固定入口 ========== */
+        function yn_initHeader() {
+            document.getElementById('yn_setting_btn').addEventListener('click', () => { window.location.href = 'settings.html'; });
+            document.getElementById('yn_service_btn').addEventListener('click', () => yn_showToast('我的客服'));
+            document.getElementById('yn_profile_row').addEventListener('click', () => yn_showToast('个人信息'));
+            document.getElementById('yn_member_row').addEventListener('click', () => yn_showToast('支付宝会员'));
+            document.getElementById('yn_bill_cell').addEventListener('click', () => yn_showToast('账单'));
+            document.querySelectorAll('.yn_grid_card:not(#yn_grid_card) .yn_grid_item').forEach(item => {
+                item.addEventListener('click', () => yn_showToast(item.dataset.name));
+            });
+        }
+
+        /* ========== 初始化 ========== */
+        yn_renderAssets();
+        yn_renderGrid();
+        yn_initHeader();
+    </script>
+</body>
+</html>

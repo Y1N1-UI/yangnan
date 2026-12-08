@@ -1,136 +1,153 @@
 <!DOCTYPE html>
-<!-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-05 | 大模型：DeepSeek-V4-Flash / GLM-5.3-Flash（规范重构） -->
+<!-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>24001010531 杨楠 - 支付宝理财页</title>
     <link rel="icon" href="data:images/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
-    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/licai.css">
 </head>
 <body>
-    <div class="yn_phone_container">
+    <div class="yn_phone_container yn_scroll_page">
         <!-- 蓝色头部区域 -->
         <div class="yn_blue_header">
             <!-- 状态栏 -->
             <div class="yn_status_bar">
-                <span id="yn_time">18:48</span>
+                <span id="yn_time">19:21</span>
+                <span class="yn_island"></span>
                 <div class="yn_status_right">
                     <span>5G</span>
-                    <svg width="18" height="14" viewBox="0 0 18 14" fill="white"><rect x="0" y="10" width="3" height="4" rx="0.5"/><rect x="5" y="7" width="3" height="7" rx="0.5"/><rect x="10" y="4" width="3" height="10" rx="0.5"/><rect x="15" y="0" width="3" height="14" rx="0.5"/></svg>
-                    <span class="yn_battery">37</span>
+                    <span class="yn_battery">88</span>
                 </div>
             </div>
 
             <!-- 搜索栏 -->
             <div class="yn_search_row">
-                <div class="yn_ai_avatar" id="yn_ai_btn">
-                    <img src="images/ai.png" alt="AI助手">
-                </div>
                 <div class="yn_search_bar" id="yn_search_bar">
-                    <span>你的工作有可能被<span class="highlight">人工智能</span>替代吗？</span>
-                </div>
-                <div class="yn_top_icon" id="yn_search_icon">
-                    <img src="images/搜索.png" alt="搜索">
-                </div>
-                <div class="yn_top_icon" id="yn_wallet_icon">
-                    <img src="images/收付款 .png" alt="钱包">
+                    <svg class="yn_search_glass" viewBox="0 0 24 24" fill="none" stroke="#9aa3ad" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+                    <span class="yn_search_btn">搜索</span>
                 </div>
             </div>
 
             <!-- 资产概览 -->
             <div class="yn_assets_row">
-                <div class="yn_asset_col">
+                <div class="yn_asset_col yn_asset_main">
                     <div class="yn_asset_label">
                         总资产(元)
-                        <img src="images/眼睛.png" alt="眼睛" id="yn_eye_btn" onerror="this.style.display='none'">
+                        <svg id="yn_eye_btn" class="yn_eye" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+                        <span class="yn_asset_chip">免费领保障</span>
                     </div>
-                    <div class="yn_asset_value" id="yn_total_asset">0.40</div>
+                    <div class="yn_asset_value" id="yn_total_asset">19.02</div>
                 </div>
                 <div class="yn_asset_col">
-                    <div class="yn_asset_label">
-                        昨日收益
-                        <span class="yn_asset_badge">免费领保障</span>
-                    </div>
+                    <div class="yn_asset_label">昨日收益</div>
                     <div class="yn_asset_value">0.00</div>
                 </div>
                 <div class="yn_asset_col">
-                    <div class="yn_asset_label">家庭保障 <span class="yn_asset_badge" style="background:#ff4d4f">已生效</span></div>
+                    <div class="yn_asset_label">家庭保障</div>
                     <div class="yn_asset_value">2<small>份</small></div>
                 </div>
             </div>
-            <div class="yn_expand_arrow" id="yn_expand_btn">⌄</div>
         </div>
 
-        <!-- 福利中心 -->
-        <div class="yn_welfare_bar">
-            <span class="yn_welfare_title">福利中心</span>
-            <span class="yn_welfare_right" id="yn_welfare_btn">
-                今日签到黄金票+1 >
-            </span>
-        </div>
-
-        <!-- 应用网格 -->
-        <div class="yn_app_card">
-            <div class="yn_app_row" id="yn_app_row1"></div>
-            <div class="yn_app_row" id="yn_app_row2"></div>
-            <div class="yn_page_dots">
-                <span class="yn_dot active"></span>
-                <span class="yn_dot"></span>
+        <!-- 白色内容区 -->
+        <div class="yn_main_card">
+            <!-- 应用图标 -->
+            <div class="yn_app_card">
+                <div class="yn_app_row" id="yn_app_row1"></div>
+                <div class="yn_app_row" id="yn_app_row2"></div>
             </div>
-        </div>
 
-        <!-- 余额宝推荐卡片 -->
-        <div class="yn_yuebao_card">
-            <div class="yn_yuebao_header">
-                <span class="yn_yuebao_title">余额宝</span>
-                <span class="yn_yuebao_sub">9亿人都在用 · 资金安全有保障</span>
-            </div>
-            <div class="yn_promo_row">
-                <div class="yn_promo_main">
-                    <img src="images/余额宝内容.png" alt="余额宝补贴">
+            <!-- 股票卡片 -->
+            <div class="yn_stock_card">
+                <div class="yn_stock_head">
+                    <img class="yn_stock_logo" src="images/股票2.png" alt="股票">
+                    <span class="yn_stock_title">股票</span>
+                    <span class="yn_stock_sub">蚂蚁官方股票频道</span>
                 </div>
-                <div class="yn_promo_side">
-                    <img src="images/余额宝内容2.png" alt="理财推荐">
+                <div class="yn_stock_promo">
+                    <div class="yn_promo_left">
+                        <div class="yn_promo_title">新客礼包</div>
+                        <div class="yn_coin">6.88</div>
+                        <div class="yn_promo_link">专享券商理财 &gt;</div>
+                    </div>
+                    <div class="yn_promo_mid">
+                        <div class="yn_promo_title2">股票开户</div>
+                        <svg class="yn_gauge" viewBox="0 0 120 66">
+                            <path d="M10 60 A50 50 0 0 1 110 60" fill="none" stroke="#f3d9d9" stroke-width="7" stroke-linecap="round"/>
+                            <path d="M10 60 A50 50 0 0 1 62 10.2" fill="none" stroke="#e34d4d" stroke-width="7" stroke-linecap="round"/>
+                            <circle cx="93" cy="21.6" r="5" fill="#e34d4d" stroke="#fff" stroke-width="2"/>
+                        </svg>
+                        <div class="yn_gauge_labels">
+                            <span>看行情</span><span class="yn_gauge_strong">极速申请</span><span>开户成功</span>
+                        </div>
+                    </div>
+                    <div class="yn_promo_btn" id="yn_open_account"><b>1</b>分钟开户 &gt;</div>
+                </div>
+                <div class="yn_market_row">
+                    <div class="yn_market_col">
+                        <div class="yn_index_num">3600.62 <span class="yn_index_down">-0.50%</span></div>
+                        <div class="yn_index_name">创指 &gt;</div>
+                    </div>
+                    <div class="yn_market_col yn_market_mid">
+                        <div class="yn_market_label">今日成交</div>
+                        <div class="yn_market_val">1.57 万亿</div>
+                    </div>
+                    <div class="yn_market_col yn_market_right">
+                        <div class="yn_thermo">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1677ff" stroke-width="2"><path d="M10 4a2 2 0 1 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="17" r="2" fill="#1677ff"/></svg>
+                            <div class="yn_thermo_text">市场温度<b>36℃ <i>微凉</i></b></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="yn_rank_row" id="yn_rank_row"></div>
+                <div class="yn_experience_row">
+                    <span class="yn_exp_coin">&#11088;</span>
+                    <span class="yn_exp_text">我的体验金 <b>1000.00 元</b></span>
+                    <span class="yn_exp_link" id="yn_exp_link">立即领取 &gt;</span>
                 </div>
             </div>
-        </div>
 
-        <!-- Tab栏 -->
-        <div class="yn_tabs_row" id="yn_tabs_row">
-            <div class="yn_tab_item active" data-tab="good">理财好品</div>
-            <div class="yn_tab_item" data-tab="service">理财服务</div>
-            <div class="yn_tab_item" data-tab="circle">盘友圈</div>
+            <!-- 安稳理财卡片 -->
+            <div class="yn_stable_card" id="yn_stable_card">
+                <div class="yn_stable_head">
+                    <span class="yn_stable_title">安稳理财</span>
+                    <span class="yn_stable_slogan"><i>&#10022;</i> 追求又稳又赚</span>
+                    <i class="yn_stable_arrow"></i>
+                </div>
+                <div class="yn_stable_item">
+                    <div class="yn_stable_name">保稳盈 | 新华养老盈佳C...</div>
+                    <div class="yn_stable_tags">
+                        <span class="yn_tag_gray">大牌保司出品</span>
+                        <span class="yn_tag_blue">收益稳定</span>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="yn_bottom_spacer"></div>
 
-        <!-- 底部导航（iconfont 字体图标，类名以 demo_index.html 实际为准） -->
+        <!-- 底部导航 -->
         <div class="yn_bottom_nav">
-            <div class="yn_nav_item" data-nav="home">
-                <div class="yn_nav_icon"><i class="iconfont icon-shouye"></i></div>
-                <span class="yn_nav_label">首页</span>
-            </div>
-            <div class="yn_nav_item active" data-nav="finance">
-                <div class="yn_nav_icon"><i class="iconfont icon-licai"></i></div>
-                <span class="yn_nav_label">理财</span>
-            </div>
-            <div class="yn_nav_item" data-nav="video">
-                <div class="yn_nav_icon"><i class="iconfont icon-shipin"></i></div>
-                <span class="yn_nav_label">视频</span>
-            </div>
-            <div class="yn_nav_item" data-nav="message">
-                <div class="yn_nav_icon"><i class="iconfont icon-xiaoxi"></i></div>
-                <span class="yn_nav_label">消息</span>
-            </div>
-            <div class="yn_nav_item" data-nav="mine">
-                <div class="yn_nav_icon"><i class="iconfont icon-wode"></i></div>
-                <span class="yn_nav_label">我的</span>
-            </div>
+            <a class="yn_nav_item" href="index.html">
+                <img src="images/首页.png" alt="首页"><span>首页</span>
+            </a>
+            <a class="yn_nav_item active" href="licai.html">
+                <img src="images/理财1.png" alt="理财"><span>理财</span>
+            </a>
+            <a class="yn_nav_item" href="video.html">
+                <img src="images/视频.png" alt="视频"><span>视频</span>
+            </a>
+            <a class="yn_nav_item" href="message.html">
+                <img src="images/消息.png" alt="消息"><span>消息</span>
+            </a>
+            <a class="yn_nav_item" href="mine.html">
+                <img src="images/我的.png" alt="我的"><span>我的</span>
+            </a>
         </div>
 
-        <!-- Toast -->
         <div class="yn_toast" id="yn_toast"></div>
     </div>
 
@@ -146,17 +163,13 @@
                     resolve({
                         row1: [
                             { name: '余额宝', icon: 'images/余额宝1.png' },
-                            { name: '定期', icon: 'images/定期.png' },
-                            { name: '稳健理财', icon: 'images/稳健理财.png' },
                             { name: '黄金', icon: 'images/黄金.png' },
-                            { name: '基金', icon: 'images/基金.png' }
+                            { name: '养老金', icon: 'images/养老金.png' },
+                            { name: '稳健理财', icon: 'images/稳健理财.png' },
+                            { name: '股票', icon: 'images/股票.png' }
                         ],
                         row2: [
-                            { name: '股票', icon: 'images/股票.png' },
-                            { name: '进阶理财', icon: 'images/进阶理财.png' },
-                            { name: '保险', icon: 'images/保险.png' },
-                            { name: '盘友圈', icon: 'images/盘友圈.png' },
-                            { name: '全球投资', icon: 'images/全球投资.png' }
+                            { name: '更多', icon: 'images/更多1.png' }
                         ]
                     });
                 }, 200);
@@ -167,37 +180,20 @@
         function yn_fetchAssets() {
             return new Promise((resolve) => {
                 setTimeout(() => {
-                    resolve({
-                        total: 0.40,
-                        todayProfit: 0.00,
-                        familyInsurance: 2
-                    });
+                    resolve({ total: 19.02, todayProfit: 0.00, familyInsurance: 2 });
                 }, 200);
             });
         }
 
-        // 接口3：获取福利中心信息
-        function yn_fetchWelfare() {
+        // 接口3：获取涨幅排行
+        function yn_fetchRankList() {
             return new Promise((resolve) => {
                 setTimeout(() => {
-                    resolve({
-                        title: '福利中心',
-                        checkinReward: '今日签到黄金票+1'
-                    });
-                }, 150);
-            });
-        }
-
-        // 接口4：获取tab内容
-        function yn_fetchTabContent(tab) {
-            return new Promise((resolve) => {
-                setTimeout(() => {
-                    const yn_data = {
-                        good: '为您精选高收益理财产品',
-                        service: '专业理财顾问为您服务',
-                        circle: '看看大家都在买什么'
-                    };
-                    resolve(yn_data[tab] || '');
+                    resolve([
+                        { rank: 1, name: '凌赫**', money: '+100.00元', stock: '中金黄金' },
+                        { rank: 2, name: '翊然**', money: '+100.00元', stock: '深南电路' },
+                        { rank: 3, name: '不韭**', money: '+100.00元', stock: '歌尔股份' }
+                    ]);
                 }, 200);
             });
         }
@@ -220,27 +216,18 @@
         setInterval(yn_updateClock, 1000);
         yn_updateClock();
 
-        /* ========== JS效果2：渲染应用网格 ========== */
+        /* ========== JS效果2：渲染理财应用网格 ========== */
         function yn_renderApps() {
-            yn_fetchFinanceApps().then(yn_data => {
-                document.getElementById('yn_app_row1').innerHTML = yn_data.row1.map(app => `
-                    <div class="yn_app_item" yn_data-name="${app.name}">
-                        <div class="yn_app_icon">
-                            <img src="${app.icon}" alt="${app.name}">
-                        </div>
+            yn_fetchFinanceApps().then(data => {
+                console.log('理财应用接口返回：', data);
+                const yn_html = list => list.map(app => `
+                    <div class="yn_app_item" data-name="${app.name}">
+                        <img class="yn_app_icon" src="${app.icon}" alt="${app.name}">
                         <span class="yn_app_label">${app.name}</span>
                     </div>
                 `).join('');
-
-                document.getElementById('yn_app_row2').innerHTML = yn_data.row2.map(app => `
-                    <div class="yn_app_item" yn_data-name="${app.name}">
-                        <div class="yn_app_icon">
-                            <img src="${app.icon}" alt="${app.name}">
-                        </div>
-                        <span class="yn_app_label">${app.name}</span>
-                    </div>
-                `).join('');
-
+                document.getElementById('yn_app_row1').innerHTML = yn_html(data.row1);
+                document.getElementById('yn_app_row2').innerHTML = yn_html(data.row2);
                 document.querySelectorAll('.yn_app_item').forEach(item => {
                     item.addEventListener('click', () => yn_showToast(item.dataset.name));
                 });
@@ -249,10 +236,11 @@
 
         /* ========== JS效果3：资产数字滚动动画 ========== */
         function yn_animateAssets() {
-            yn_fetchAssets().then(yn_data => {
+            yn_fetchAssets().then(data => {
+                console.log('资产数据接口返回：', data);
                 const yn_el = document.getElementById('yn_total_asset');
                 let yn_cur = 0;
-                const yn_target = yn_data.total;
+                const yn_target = data.total;
                 const yn_step = yn_target / 30;
                 const yn_timer = setInterval(() => {
                     yn_cur += yn_step;
@@ -265,80 +253,46 @@
             });
         }
 
-        /* ========== JS效果4：Tab切换 ========== */
-        function yn_initTabs() {
-            const yn_tabs = document.querySelectorAll('.yn_tab_item');
-            yn_tabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    yn_tabs.forEach(t => t.classList.remove('active'));
-                    tab.classList.add('active');
-                    yn_fetchTabContent(tab.dataset.tab).then(msg => yn_showToast(msg));
-                });
+        /* ========== JS效果4：渲染涨幅排行 ========== */
+        function yn_renderRank() {
+            yn_fetchRankList().then(data => {
+                console.log('涨幅排行接口返回：', data);
+                const yn_colors = ['#e34d4d', '#ff7a1f', '#ffb020'];
+                document.getElementById('yn_rank_row').innerHTML = data.map(item => `
+                    <div class="yn_rank_col">
+                        <div class="yn_rank_name"><i style="background:${yn_colors[item.rank - 1]}">${item.rank}</i>${item.name}</div>
+                        <div class="yn_rank_money">${item.money}</div>
+                        <div class="yn_rank_stock">${item.stock}</div>
+                    </div>
+                `).join('');
             });
         }
 
-        /* ========== JS效果5：底部导航切换 ========== */
-        function yn_initBottomNav() {
-            // 页面映射：yn_data-nav -> 页面文件（消息/我的暂无页面，仅提示）
-            const yn_pageMap = {
-                home: 'index.html',
-                finance: 'licai.html',
-                video: 'video.html'
-            };
-            const items = document.querySelectorAll('.yn_nav_item');
-            items.forEach(item => {
-                item.addEventListener('click', () => {
-                    const name = item.dataset.nav;
-                    if (yn_pageMap[name]) {
-                        window.location.href = yn_pageMap[name];
-                    } else {
-                        yn_showToast('切换到：' + item.querySelector('.yn_nav_label').textContent);
-                    }
-                });
+        /* ========== JS效果5：金额显隐切换 ========== */
+        function yn_initEye() {
+            let yn_hidden = false;
+            document.getElementById('yn_eye_btn').addEventListener('click', () => {
+                yn_hidden = !yn_hidden;
+                const yn_el = document.getElementById('yn_total_asset');
+                yn_el.textContent = yn_hidden ? '****' : '19.02';
+                yn_showToast(yn_hidden ? '已隐藏总资产' : '已显示总资产');
             });
         }
 
-        /* ========== JS效果6：搜索框点击 ========== */
-        function yn_initSearch() {
-            document.getElementById('yn_search_bar').addEventListener('click', () => {
-                yn_showToast('打开搜索');
-            });
-            document.getElementById('yn_search_icon').addEventListener('click', () => {
-                yn_showToast('打开搜索');
-            });
-            document.getElementById('yn_ai_btn').addEventListener('click', () => {
-                window.location.href = 'ai.html';
-            });
-            document.getElementById('yn_wallet_icon').addEventListener('click', () => {
-                yn_showToast('打开钱包');
-            });
-        }
-
-        /* ========== JS效果7：福利中心点击 ========== */
-        function yn_initWelfare() {
-            document.getElementById('yn_welfare_btn').addEventListener('click', () => {
-                yn_fetchWelfare().then(yn_data => yn_showToast('签到：' + yn_data.checkinReward));
-            });
-            document.getElementById('yn_expand_btn').addEventListener('click', () => {
-                yn_showToast('展开更多资产');
-            });
-        }
-
-        /* ========== JS效果8：补贴按钮 ========== */
-        function initPromo() {
-            document.querySelector('.yn_promo_main').addEventListener('click', () => {
-                yn_showToast('领取1.08元补贴');
-            });
+        /* ========== JS效果6：卡片点击交互 ========== */
+        function yn_initCards() {
+            document.getElementById('yn_search_bar').addEventListener('click', () => yn_showToast('打开搜索'));
+            document.getElementById('yn_open_account').addEventListener('click', () => yn_showToast('1分钟开户'));
+            document.getElementById('yn_exp_link').addEventListener('click', () => yn_showToast('领取体验金 1000.00 元'));
+            document.getElementById('yn_stable_card').addEventListener('click', () => yn_showToast('查看安稳理财产品'));
         }
 
         /* ========== 初始化 ========== */
         yn_renderApps();
         yn_animateAssets();
-        yn_initTabs();
-        yn_initBottomNav();
-        yn_initSearch();
-        yn_initWelfare();
-        initPromo();
+        yn_renderRank();
+        yn_initEye();
+        yn_initCards();
     </script>
 </body>
 </html>

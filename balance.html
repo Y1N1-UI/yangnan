@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001010531 杨楠 - 支付宝余额页</title>
+    <link rel="icon" href="data:images/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/balance.css">
+</head>
+<body>
+    <div class="yn_phone_container yn_scroll_page">
+        <!-- 蓝色渐变头部 -->
+        <div class="yn_bal_header">
+            <div class="yn_status_bar">
+                <span id="yn_time">21:15</span>
+                <span class="yn_island"></span>
+                <div class="yn_status_right">
+                    <span>5G</span>
+                    <span class="yn_battery">68</span>
+                </div>
+            </div>
+            <div class="yn_bal_nav">
+                <img class="yn_header_back" src="images/返回箭头1.png" alt="返回" id="yn_back_btn">
+                <span class="yn_bal_title">余额</span>
+                <img class="yn_bal_more" src="images/三个点.png" alt="更多" id="yn_more_btn">
+            </div>
+        </div>
+
+        <!-- 余额卡片 -->
+        <div class="yn_bal_card">
+            <div class="yn_safe_strip" id="yn_safe_strip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#3d8bff" stroke-width="2"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 10-4-1.6-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4" stroke="#3d8bff"/></svg>
+                资金安全有保障 <i class="yn_bal_arrow"></i>
+            </div>
+            <div class="yn_bal_label">可用余额(元)
+                <svg id="yn_eye_btn" class="yn_eye" viewBox="0 0 24 24" fill="none" stroke="#b0b6bf" stroke-width="2"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+            </div>
+            <div class="yn_bal_amount" id="yn_bal_amount">19.02</div>
+            <div class="yn_bal_btns">
+                <span class="yn_btn_withdraw" id="yn_withdraw_btn">提现</span>
+                <span class="yn_btn_recharge" id="yn_recharge_btn">充值</span>
+            </div>
+        </div>
+
+        <!-- 完善信息通知条 -->
+        <div class="yn_notice_card">
+            <img class="yn_notice_icon" src="images/声音.png" alt="通知">
+            <span class="yn_notice_text">请完善账户信息以使用支付相...</span>
+            <span class="yn_notice_btn" id="yn_upload_btn">去上传</span>
+        </div>
+
+        <!-- 功能图标行（由JS渲染） -->
+        <div class="yn_func_card" id="yn_func_card"></div>
+
+        <!-- 余额变动明细 -->
+        <div class="yn_detail_card">
+            <div class="yn_detail_head">
+                <span class="yn_detail_title">余额变动明细</span>
+                <span class="yn_detail_all" id="yn_detail_all">全部 <i class="yn_bal_arrow yn_arrow_dark"></i></span>
+            </div>
+            <div id="yn_detail_list"></div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="yn_bal_footer" id="yn_service_footer">
+            <img src="images/客服.png" alt="客服">我的客服
+        </div>
+
+        <div class="yn_bottom_spacer yn_spacer_small"></div>
+        <div class="yn_toast" id="yn_toast"></div>
+    </div>
+
+    <script>
+        /* ========== 作者信息 ========== */
+        /* 学号：24001010531  姓名：杨楠 */
+
+        /* ========== Mock模拟fetch接口 ========== */
+        // 接口1：获取功能入口
+        function yn_fetchFuncList() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve([
+                        { name: '转账', icon: 'images/转账2.png' },
+                        { name: '银行卡', icon: 'images/银行卡1.png' },
+                        { name: '亲情卡', icon: 'images/亲情卡.png' },
+                        { name: '小荷包', icon: 'images/小荷包.png' },
+                        { name: '生活费', icon: 'images/生活费.png' }
+                    ]);
+                }, 200);
+            });
+        }
+
+        // 接口2：获取余额变动明细
+        function yn_fetchDetailList() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve([
+                        { name: '金玉廉零食驿站', icon: 'images/店.png', time: '2026-11-22 11:56:54', money: '-7.38', left: '余额 19.02元' },
+                        { name: 'UjingDevice', icon: 'images/U净.png', time: '2026-11-21 17:00:51', money: '-4.00', left: '余额 26.40元' },
+                        { name: '天猫校园东软店', icon: 'images/店.png', time: '2026-11-21 14:44:55', money: '-10.70', left: '余额 30.40元' }
+                    ]);
+                }, 200);
+            });
+        }
+
+        /* ========== 工具函数 ========== */
+        function yn_showToast(text) {
+            const yn_toast = document.getElementById('yn_toast');
+            yn_toast.textContent = text;
+            yn_toast.classList.add('show');
+            setTimeout(() => yn_toast.classList.remove('show'), 1500);
+        }
+
+        /* ========== JS效果1：实时时钟 ========== */
+        function yn_updateClock() {
+            const yn_now = new Date();
+            const yn_h = String(yn_now.getHours()).padStart(2, '0');
+            const yn_m = String(yn_now.getMinutes()).padStart(2, '0');
+            document.getElementById('yn_time').textContent = yn_h + ':' + yn_m;
+        }
+        setInterval(yn_updateClock, 1000);
+        yn_updateClock();
+
+        /* ========== JS效果2：渲染功能入口 ========== */
+        function yn_renderFuncs() {
+            yn_fetchFuncList().then(data => {
+                console.log('余额功能入口接口返回：', data);
+                document.getElementById('yn_func_card').innerHTML = data.map(item => `
+                    <div class="yn_func_item" data-name="${item.name}">
+                        <img src="${item.icon}" alt="${item.name}">
+                        <span>${item.name}</span>
+                    </div>
+                `).join('');
+                document.querySelectorAll('.yn_func_item').forEach(item => {
+                    item.addEventListener('click', () => yn_showToast(item.dataset.name));
+                });
+            });
+        }
+
+        /* ========== JS效果3：渲染余额变动明细 ========== */
+        function yn_renderDetails() {
+            yn_fetchDetailList().then(data => {
+                console.log('余额明细接口返回：', data);
+                document.getElementById('yn_detail_list').innerHTML = data.map(item => `
+                    <div class="yn_detail_item">
+                        <img class="yn_detail_icon" src="${item.icon}" alt="${item.name}">
+                        <div class="yn_detail_info">
+                            <div class="yn_detail_name">${item.name}</div>
+                            <div class="yn_detail_time">${item.time}</div>
+                        </div>
+                        <div class="yn_detail_right">
+                            <span class="yn_detail_money">${item.money}</span>
+                            <span class="yn_detail_left">${item.left}</span>
+                        </div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        /* ========== JS效果4：金额显隐切换 ========== */
+        function yn_initEye() {
+            let yn_hidden = false;
+            document.getElementById('yn_eye_btn').addEventListener('click', () => {
+                yn_hidden = !yn_hidden;
+                document.getElementById('yn_bal_amount').textContent = yn_hidden ? '****' : '19.02';
+            });
+        }
+
+        /* ========== JS效果5：按钮交互 ========== */
+        function yn_initButtons() {
+            document.getElementById('yn_back_btn').addEventListener('click', () => { window.location.href = 'mine.html'; });
+            document.getElementById('yn_more_btn').addEventListener('click', () => yn_showToast('更多'));
+            document.getElementById('yn_safe_strip').addEventListener('click', () => yn_showToast('资金安全保障说明'));
+            document.getElementById('yn_withdraw_btn').addEventListener('click', () => yn_showToast('提现'));
+            document.getElementById('yn_recharge_btn').addEventListener('click', () => yn_showToast('充值'));
+            document.getElementById('yn_upload_btn').addEventListener('click', () => yn_showToast('去上传'));
+            document.getElementById('yn_detail_all').addEventListener('click', () => yn_showToast('查看全部明细'));
+            document.getElementById('yn_service_footer').addEventListener('click', () => yn_showToast('我的客服'));
+        }
+
+        /* ========== 初始化 ========== */
+        yn_renderFuncs();
+        yn_renderDetails();
+        yn_initEye();
+        yn_initButtons();
+    </script>
+</body>
+</html>

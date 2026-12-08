@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<!-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001010531 杨楠 - 支付宝服务消息页</title>
+    <link rel="icon" href="data:images/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/msg-service.css">
+</head>
+<body>
+    <div class="yn_phone_container yn_scroll_page">
+        <!-- 状态栏 -->
+        <div class="yn_status_bar yn_svc_status">
+            <span id="yn_time">20:44</span>
+            <span class="yn_island"></span>
+            <div class="yn_status_right">
+                <span>5G</span>
+                <span class="yn_battery">73</span>
+            </div>
+        </div>
+
+        <!-- 页头：返回 + 双Tab + 搜索/菜单 -->
+        <div class="yn_svc_header">
+            <img class="yn_header_back" src="images/返回箭头1.png" alt="返回" id="yn_back_btn">
+            <div class="yn_svc_tabs" id="yn_svc_tabs">
+                <span class="yn_svc_tab active" data-tab="service">服务消息</span>
+                <span class="yn_svc_tab" data-tab="pay">支付消息</span>
+            </div>
+            <div class="yn_svc_tools">
+                <img src="images/搜索.png" alt="搜索" id="yn_search_btn">
+                <img src="images/三个横1.png" alt="菜单" id="yn_menu_btn">
+            </div>
+        </div>
+
+        <!-- 消息卡片列表（由JS渲染） -->
+        <div id="yn_svc_list"></div>
+        <div class="yn_svc_empty" id="yn_svc_empty" style="display:none">暂无支付消息</div>
+
+        <div class="yn_bottom_spacer yn_spacer_small"></div>
+        <div class="yn_toast" id="yn_toast"></div>
+    </div>
+
+    <script>
+        /* ========== 作者信息 ========== */
+        /* 学号：24001010531  姓名：杨楠 */
+
+        /* ========== Mock模拟fetch接口 ========== */
+        // 接口：获取服务消息列表
+        function yn_fetchServiceMessages() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve([
+                        {
+                            type: 'coupon',
+                            icon: 'images/支付宝卡包.png',
+                            name: '支付宝卡包',
+                            time: '16:47',
+                            title: '爆红包等3张优惠券未使用',
+                            logo: 'images/闪购logo.png',
+                            rows: [['优惠信息', '爆红包等'], ['到期时间', '2026-12-10 23:59:59']],
+                            action: '查看详情'
+                        },
+                        {
+                            type: 'simple',
+                            icon: 'images/活动截止.png',
+                            name: '活动通知',
+                            sub: '推广',
+                            time: '昨天 17:42',
+                            title: '截止12月6日，你的手机号绑定了多少软件?',
+                            rows: [['活动通知', '立即去查询>>']]
+                        },
+                        {
+                            type: 'simple',
+                            icon: 'images/支付宝卡包.png',
+                            name: '支付宝卡包',
+                            time: '昨天 17:08',
+                            title: '你有淘宝闪购红包今日到期',
+                            rows: [['淘宝闪购', '晚餐可叠加红包下单，去看看']],
+                            action: '点击查看'
+                        },
+                        {
+                            type: 'express',
+                            icon: 'images/我的快递.png',
+                            name: '支付宝我的快递',
+                            time: '星期五 14:28',
+                            title: '快递已取件',
+                            rows: [['快递公司', '中通快递'], ['快递单号', '79212692496746'], ['取件地', 'x721']],
+                            action: '查看详情'
+                        }
+                    ]);
+                }, 200);
+            });
+        }
+
+        /* ========== 工具函数 ========== */
+        function yn_showToast(text) {
+            const yn_toast = document.getElementById('yn_toast');
+            yn_toast.textContent = text;
+            yn_toast.classList.add('show');
+            setTimeout(() => yn_toast.classList.remove('show'), 1500);
+        }
+
+        /* ========== JS效果1：实时时钟 ========== */
+        function yn_updateClock() {
+            const yn_now = new Date();
+            const yn_h = String(yn_now.getHours()).padStart(2, '0');
+            const yn_m = String(yn_now.getMinutes()).padStart(2, '0');
+            document.getElementById('yn_time').textContent = yn_h + ':' + yn_m;
+        }
+        setInterval(yn_updateClock, 1000);
+        yn_updateClock();
+
+        /* ========== JS效果2：渲染消息卡片（fetch + 数据驱动） ========== */
+        function yn_renderMessages() {
+            yn_fetchServiceMessages().then(data => {
+                console.log('服务消息接口返回：', data);
+                document.getElementById('yn_svc_list').innerHTML = data.map(msg => `
+                    <div class="yn_svc_card" data-title="${msg.title}">
+                        <div class="yn_svc_head">
+                            <img class="yn_svc_icon" src="${msg.icon}" alt="${msg.name}">
+                            <div class="yn_svc_from">
+                                <div class="yn_svc_name">${msg.name}${msg.sub ? '<i class="yn_svc_sub">' + msg.sub + '</i>' : ''}</div>
+                                <div class="yn_svc_time">${msg.time}</div>
+                            </div>
+                            <div class="yn_svc_head_tools">
+                                <span class="yn_svc_tool" data-name="退订">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="#b0b6bf" stroke-width="1.8"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>退订
+                                </span>
+                                <span class="yn_svc_tool" data-name="更多">
+                                    <svg viewBox="0 0 24 24" fill="#b0b6bf"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="yn_svc_title_row">
+                            <span class="yn_svc_title">${msg.title}</span>
+                            ${msg.logo ? `<img class="yn_svc_logo" src="${msg.logo}" alt="闪购">` : ''}
+                        </div>
+                        <div class="yn_svc_rows">
+                            ${msg.rows.map(r => `<div class="yn_svc_row"><span class="yn_svc_key">${r[0]}</span><span class="yn_svc_val">${r[1]}</span></div>`).join('')}
+                        </div>
+                        ${msg.action ? `
+                        <div class="yn_svc_footer">
+                            <span class="yn_svc_action">${msg.action}</span>
+                            <i class="yn_svc_arrow"></i>
+                        </div>` : ''}
+                    </div>
+                `).join('');
+
+                document.querySelectorAll('.yn_svc_tool').forEach(t => {
+                    t.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        yn_showToast(t.dataset.name);
+                    });
+                });
+                document.querySelectorAll('.yn_svc_card').forEach(card => {
+                    card.addEventListener('click', () => yn_showToast('打开：' + card.dataset.title.slice(0, 12) + '...'));
+                });
+            });
+        }
+
+        /* ========== JS效果3：Tab切换 ========== */
+        function yn_initTabs() {
+            document.querySelectorAll('.yn_svc_tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.yn_svc_tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    const yn_isService = tab.dataset.tab === 'service';
+                    document.getElementById('yn_svc_list').style.display = yn_isService ? 'block' : 'none';
+                    document.getElementById('yn_svc_empty').style.display = yn_isService ? 'none' : 'block';
+                    console.log('切换到：', tab.textContent);
+                });
+            });
+        }
+
+        /* ========== JS效果4：返回/搜索/菜单 ========== */
+        function yn_initHeader() {
+            document.getElementById('yn_back_btn').addEventListener('click', () => {
+                /* 按来源参数返回：?from=index 回首页，?from=message 或默认回消息页 */
+                const yn_from = new URLSearchParams(location.search).get('from');
+                window.location.href = (yn_from === 'index') ? 'index.html' : 'message.html';
+            });
+            document.getElementById('yn_search_btn').addEventListener('click', () => yn_showToast('搜索消息'));
+            document.getElementById('yn_menu_btn').addEventListener('click', () => yn_showToast('消息设置'));
+        }
+
+        /* ========== 初始化 ========== */
+        yn_renderMessages();
+        yn_initTabs();
+        yn_initHeader();
+    </script>
+</body>
+</html>

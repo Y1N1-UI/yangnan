@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24001010531 杨楠 - 支付宝聊天页</title>
+    <link rel="icon" href="data:images/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+    <div class="yn_phone_container">
+        <!-- 状态栏 -->
+        <div class="yn_status_bar yn_chat_status">
+            <span id="yn_time">20:49</span>
+            <span class="yn_island"></span>
+            <div class="yn_status_right">
+                <span>5G</span>
+                <span class="yn_battery">72</span>
+            </div>
+        </div>
+
+        <!-- 页头 -->
+        <div class="yn_chat_header">
+            <img class="yn_header_back" src="images/返回箭头1.png" alt="返回" id="yn_back_btn">
+            <span class="yn_header_title">子涵</span>
+            <div class="yn_chat_tools">
+                <img src="images/转账3.png" alt="转账" id="yn_transfer_btn">
+                <img src="images/三个点.png" alt="更多" id="yn_more_btn">
+            </div>
+        </div>
+
+        <!-- 消息滚动区 -->
+        <div class="yn_chat_body yn_scroll_page" id="yn_chat_body">
+            <!-- 好友添加提示条 -->
+            <div class="yn_friend_bar">
+                <div class="yn_friend_text">
+                    <b>加为好友，转账、聊天更方便</b>
+                    <span>交个朋友吧~</span>
+                </div>
+                <span class="yn_friend_add" id="yn_add_friend">添加</span>
+            </div>
+
+            <div class="yn_chat_date">2025年11月24日 16:41</div>
+
+            <!-- 代付消息气泡 -->
+            <div class="yn_msg_row">
+                <img class="yn_msg_avatar" src="images/头像.png" alt="子涵">
+                <div class="yn_pay_bubble">
+                    <div class="yn_pay_main">
+                        <span class="yn_pay_logo">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 21s-7.2-4.6-9.3-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.3 12c-2.1 4.4-9.3 9-9.3 9z" fill="#fff" stroke="none" opacity="0.95"/><path d="M12 9.5v5M9.5 12h5" stroke="#f7a13c" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </span>
+                        <div class="yn_pay_info">
+                            <span class="yn_pay_title">已为你付款</span>
+                            <span class="yn_pay_amount">30.00 元</span>
+                        </div>
+                    </div>
+                    <div class="yn_pay_footer">
+                        <span>代付</span>
+                        <i>支</i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="yn_chat_system">对方已为你代付，<a href="#" id="yn_add_link">加对方为好友</a>谢谢 <a href="#">ta</a></div>
+
+            <!-- 发送的消息会动态插入这里 -->
+            <div id="yn_msg_list"></div>
+        </div>
+
+        <!-- 底部输入区 -->
+        <div class="yn_chat_bottom">
+            <div class="yn_chat_shortcuts">
+                <span class="yn_shortcut" id="yn_redpacket_btn">
+                    <img src="images/发红包.png" alt="发红包">发红包
+                </span>
+                <span class="yn_shortcut" id="yn_transfer_shortcut">
+                    <img src="images/向TA转账.png" alt="转账">向TA转账
+                </span>
+            </div>
+            <div class="yn_input_row">
+                <img class="yn_input_icon" src="images/语音.png" alt="语音" id="yn_voice_btn">
+                <div class="yn_input_pill">
+                    <input type="text" id="yn_chat_input" placeholder="发送消息...">
+                    <img class="yn_input_icon yn_input_small" src="images/表情.png" alt="表情" id="yn_emoji_btn">
+                    <img class="yn_input_icon yn_input_small" src="images/加号1.png" alt="更多" id="yn_plus_btn">
+                </div>
+            </div>
+            <!-- 展开面板 -->
+            <div class="yn_panel">
+                <div class="yn_panel_item" data-name="照片">
+                    <img src="images/图片.png" alt="照片"><span>照片</span>
+                </div>
+                <div class="yn_panel_item" data-name="灵感回复">
+                    <img src="images/双四星.png" alt="灵感回复"><span>灵感回复</span>
+                </div>
+                <div class="yn_panel_item" data-name="红包">
+                    <img src="images/红包1.png" alt="红包"><span>红包</span>
+                </div>
+                <div class="yn_panel_item" data-name="转账">
+                    <img src="images/转账2.png" alt="转账"><span>转账</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="yn_toast" id="yn_toast"></div>
+    </div>
+
+    <script>
+        /* ========== 作者信息 ========== */
+        /* 学号：24001010531  姓名：杨楠 */
+
+        /* ========== 工具函数 ========== */
+        function yn_showToast(text) {
+            const yn_toast = document.getElementById('yn_toast');
+            yn_toast.textContent = text;
+            yn_toast.classList.add('show');
+            setTimeout(() => yn_toast.classList.remove('show'), 1500);
+        }
+
+        /* ========== JS效果1：实时时钟 ========== */
+        function yn_updateClock() {
+            const yn_now = new Date();
+            const yn_h = String(yn_now.getHours()).padStart(2, '0');
+            const yn_m = String(yn_now.getMinutes()).padStart(2, '0');
+            document.getElementById('yn_time').textContent = yn_h + ':' + yn_m;
+        }
+        setInterval(yn_updateClock, 1000);
+        yn_updateClock();
+
+        /* ========== JS效果2：发送消息（DOM动态插入） ========== */
+        function yn_sendMessage() {
+            const yn_input = document.getElementById('yn_chat_input');
+            const yn_text = yn_input.value.trim();
+            if (!yn_text) return;
+            const yn_item = document.createElement('div');
+            yn_item.className = 'yn_msg_row yn_msg_self';
+            yn_item.innerHTML = `
+                <div class="yn_text_bubble">${yn_text}</div>
+                <img class="yn_msg_avatar" src="images/头像1.png" alt="我">
+            `;
+            document.getElementById('yn_msg_list').appendChild(yn_item);
+            yn_input.value = '';
+            const yn_body = document.getElementById('yn_chat_body');
+            yn_body.scrollTop = yn_body.scrollHeight;
+            console.log('发送消息：', yn_text);
+        }
+        function yn_initSend() {
+            const yn_input = document.getElementById('yn_chat_input');
+            yn_input.addEventListener('keydown', e => {
+                if (e.key === 'Enter') yn_sendMessage();
+            });
+            document.getElementById('yn_plus_btn').addEventListener('click', yn_sendMessage);
+        }
+
+        /* ========== JS效果3：快捷入口与面板 ========== */
+        function yn_initShortcuts() {
+            document.getElementById('yn_redpacket_btn').addEventListener('click', () => yn_showToast('发红包'));
+            document.getElementById('yn_transfer_shortcut').addEventListener('click', () => yn_showToast('向TA转账'));
+            document.getElementById('yn_voice_btn').addEventListener('click', () => yn_showToast('语音输入'));
+            document.getElementById('yn_emoji_btn').addEventListener('click', () => yn_showToast('表情'));
+            document.getElementById('yn_transfer_btn').addEventListener('click', () => yn_showToast('转账'));
+            document.getElementById('yn_more_btn').addEventListener('click', () => yn_showToast('聊天设置'));
+            document.querySelectorAll('.yn_panel_item').forEach(item => {
+                item.addEventListener('click', () => yn_showToast(item.dataset.name));
+            });
+        }
+
+        /* ========== JS效果4：添加好友 ========== */
+        function yn_initFriend() {
+            document.getElementById('yn_add_friend').addEventListener('click', function () {
+                this.textContent = '已添加';
+                this.classList.add('done');
+                yn_showToast('已添加子涵为好友');
+            });
+            document.getElementById('yn_add_link').addEventListener('click', (e) => {
+                e.preventDefault();
+                yn_showToast('加对方为好友');
+            });
+            document.getElementById('yn_back_btn').addEventListener('click', () => { window.location.href = 'message.html'; });
+        }
+
+        /* ========== 初始化 ========== */
+        yn_initSend();
+        yn_initShortcuts();
+        yn_initFriend();
+    </script>
+</body>
+</html>

@@ -1,169 +1,112 @@
 <!DOCTYPE html>
-<!-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-05 | 大模型：DeepSeek-V4-Flash / GLM-5.3-Flash（规范重构） -->
+<!-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>24001010531 杨楠 - 支付宝视频页</title>
     <link rel="icon" href="data:images/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%231677ff'/><text x='50' y='65' font-size='40' text-anchor='middle' fill='white' font-weight='bold'>支</text></svg>">
-    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/video.css">
-    <link rel="stylesheet" href="css/ai-entry.css">
 </head>
 <body>
     <div class="yn_phone_container">
-        <!-- 状态栏 -->
-        <div class="yn_status_bar">
-            <span id="yn_time">19:55</span>
-            <div class="yn_status_right">
-                <span>5G</span>
-                <svg width="18" height="14" viewBox="0 0 18 14" fill="white"><rect x="0" y="10" width="3" height="4" rx="0.5"/><rect x="5" y="7" width="3" height="7" rx="0.5"/><rect x="10" y="4" width="3" height="10" rx="0.5"/><rect x="15" y="0" width="3" height="14" rx="0.5"/></svg>
-                <span class="yn_battery">97</span>
+        <!-- 全屏视频封面 -->
+        <div class="yn_video_stage">
+            <img class="yn_video_cover" src="images/视频内容.jpg" alt="视频内容">
+            <div class="yn_video_mask"></div>
+
+            <!-- 状态栏 -->
+            <div class="yn_status_bar">
+                <span id="yn_time">19:31</span>
+                <span class="yn_island"></span>
+                <div class="yn_status_right">
+                    <span>5G</span>
+                    <span class="yn_battery">86</span>
+                </div>
             </div>
-        </div>
 
-        <!-- 顶部导航 -->
-        <div class="yn_top_nav">
-            <button class="yn_back_btn" id="yn_back_btn">
-                <svg viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></svg>
-            </button>
-            <button class="yn_menu_btn" id="yn_menu_btn">
-                <img src="images/三个横.png" alt="菜单">
-            </button>
-            <div class="yn_top_tabs" id="yn_top_tabs">
-                <div class="yn_top_tab" data-tab="follow">关注</div>
-                <div class="yn_top_tab" data-tab="live">直播</div>
-                <div class="yn_top_tab" data-tab="drama">短剧</div>
-                <div class="yn_top_tab active" data-tab="discover">发现</div>
+            <!-- 顶部导航：返回 + 菜单 + 频道tabs -->
+            <div class="yn_video_top">
+                <img class="yn_top_icon" src="images/返回箭头.png" alt="返回" id="yn_back_btn">
+                <img class="yn_top_icon" src="images/三个横.png" alt="菜单" id="yn_menu_btn">
+                <div class="yn_channel_tabs" id="yn_channel_tabs">
+                    <span class="yn_channel" data-tab="follow">关注</span>
+                    <span class="yn_channel" data-tab="live">直播·短剧</span>
+                    <span class="yn_channel active" data-tab="find">发现</span>
+                </div>
+                <span class="yn_top_placeholder"></span>
             </div>
-            <button class="yn_ai_top_btn" data-ai-entry title="AI管家">
-                <img src="images/ai.png" alt="AI管家">
-            </button>
-            <button class="yn_search_btn" id="yn_search_btn">
-                <img src="images/搜索.png" alt="搜索">
-            </button>
-        </div>
 
-        <!-- 视频区域 -->
-        <div class="yn_video_area" id="yn_video_area">
-            <img class="yn_video_bg" id="yn_video_bg" src="images/视频背景.jpg" alt="视频背景">
-
-            <!-- 中央播放按钮 -->
-            <button class="yn_play_btn" id="yn_play_btn">
-                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </button>
+            <!-- 右侧悬浮：领红包 -->
+            <div class="yn_red_packet" id="yn_red_packet">
+                <span class="yn_rp_logo">支</span>
+                <span class="yn_rp_text">领红包</span>
+            </div>
 
             <!-- 右侧操作栏 -->
-            <div class="yn_side_bar" id="yn_side_bar">
-                <div class="yn_side_item yn_redpacket" id="yn_redpacket_btn">
-                    <img src="images/领红包.png" alt="领红包">
-                </div>
-                <div class="yn_side_item" id="yn_like_btn">
+            <div class="yn_action_bar" id="yn_action_bar">
+                <div class="yn_action" data-name="点赞">
                     <img src="images/点赞.png" alt="点赞">
-                    <span class="yn_side_num" id="yn_like_num">5328</span>
+                    <span class="yn_count" data-count="974">974</span>
                 </div>
-                <div class="yn_side_item" id="yn_heart_btn">
-                    <img src="images/爱心.png" alt="喜欢">
-                    <span class="yn_side_num" id="yn_heart_num">1565</span>
+                <div class="yn_action" data-name="喜欢">
+                    <img src="images/爱心.png" alt="爱心">
+                    <span class="yn_count" data-count="550">550</span>
                 </div>
-                <div class="yn_side_item" id="yn_comment_btn">
-                    <img src="images/评论2.png" alt="评论">
-                    <span class="yn_side_num" id="yn_comment_num">156</span>
+                <div class="yn_action" data-name="评论">
+                    <img src="images/评论.png" alt="评论">
+                    <span class="yn_count" data-count="132">132</span>
                 </div>
-                <div class="yn_side_item" id="yn_collect_btn">
+                <div class="yn_action" data-name="收藏">
                     <img src="images/收藏.png" alt="收藏">
-                    <span class="yn_side_num" id="yn_collect_num">822</span>
+                    <span class="yn_count" data-count="245">245</span>
                 </div>
-                <div class="yn_side_item" id="yn_share_btn">
+                <div class="yn_action" data-name="转发">
                     <img src="images/转发.png" alt="转发">
-                    <span class="yn_side_num">566</span>
+                    <span class="yn_count" data-count="293">293</span>
                 </div>
             </div>
 
-            <!-- 左下角信息 -->
-            <div class="yn_bottom_info">
+            <!-- 底部作者信息 -->
+            <div class="yn_video_info">
                 <div class="yn_author_row">
-                    <div class="yn_author_avatar">
-                        <img src="images/头像.png" alt="头像">
-                    </div>
-                    <div class="yn_author_name">
-                        吃娱小蘑
-                        <span class="yn_v_badge">V</span>
-                        <button class="yn_follow_btn" id="yn_follow_btn">关注</button>
-                    </div>
+                    <img class="yn_author_avatar" src="images/视频头像.png" alt="李美玲">
+                    <span class="yn_author_name">李美玲</span>
+                    <span class="yn_follow_btn" id="yn_follow_btn">关注</span>
                 </div>
-                <div class="yn_comment_row">
-                    <span class="yn_hot_tag">热评</span>
-                    <span class="yn_comment_text" id="yn_comment_text">能工巧匠，巧夺天工</span>
-                    <span class="yn_comment_like" id="yn_comment_like">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,.7)"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
-                        243
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="rgba(255,255,255,.5)"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-                    </span>
+                <div class="yn_caption" id="yn_caption">
+                    狗狗这一瞬间太会了，直接把人可爱到...<span class="yn_expand" id="yn_expand_btn">展开</span>
                 </div>
+                <div class="yn_ai_note">内容由AI生成</div>
             </div>
         </div>
 
-        <div class="yn_bottom_spacer"></div>
-
-        <!-- 底部导航（iconfont 字体图标，类名以 demo_index.html 实际为准） -->
-        <div class="yn_bottom_nav">
-            <div class="yn_nav_item" data-nav="home">
-                <div class="yn_nav_icon"><i class="iconfont icon-shouye"></i></div>
-                <span class="yn_nav_label">首页</span>
-            </div>
-            <div class="yn_nav_item" data-nav="finance">
-                <div class="yn_nav_icon"><i class="iconfont icon-licai"></i></div>
-                <span class="yn_nav_label">理财</span>
-            </div>
-            <div class="yn_nav_item active" data-nav="video">
-                <div class="yn_nav_icon"><i class="iconfont icon-shipin"></i></div>
-                <span class="yn_nav_label">视频</span>
-            </div>
-            <div class="yn_nav_item" data-nav="message">
-                <div class="yn_nav_icon"><i class="iconfont icon-xiaoxi"></i></div>
-                <span class="yn_nav_label">消息</span>
-            </div>
-            <div class="yn_nav_item" data-nav="mine">
-                <div class="yn_nav_icon"><i class="iconfont icon-wode"></i></div>
-                <span class="yn_nav_label">我的</span>
-            </div>
+        <!-- 底部导航（半透明覆盖） -->
+        <div class="yn_bottom_nav yn_nav_translucent">
+            <a class="yn_nav_item" href="index.html">
+                <img src="images/首页.png" alt="首页"><span>首页</span>
+            </a>
+            <a class="yn_nav_item" href="licai.html">
+                <img src="images/理财.png" alt="理财"><span>理财</span>
+            </a>
+            <a class="yn_nav_item active" href="video.html">
+                <img src="images/视频1.png" alt="视频"><span>视频</span>
+            </a>
+            <a class="yn_nav_item" href="message.html">
+                <img src="images/消息.png" alt="消息"><span>消息</span>
+            </a>
+            <a class="yn_nav_item" href="mine.html">
+                <img src="images/我的.png" alt="我的"><span>我的</span>
+            </a>
         </div>
 
-        <!-- Toast -->
         <div class="yn_toast" id="yn_toast"></div>
     </div>
 
     <script>
         /* ========== 作者信息 ========== */
         /* 学号：24001010531  姓名：杨楠 */
-
-        /* ========== Mock模拟fetch接口 ========== */
-        // 接口1：获取视频信息
-        function yn_fetchVideoInfo() {
-            return new Promise((resolve) => {
-                setTimeout(() => {
-                    resolve({
-                        author: '吃娱小蘑',
-                        subtitle: '难怪当初在橘子洲头',
-                        hotComment: '能工巧匠，巧夺天工',
-                        stats: { likes: 5328, hearts: 1565, comments: 156, collects: 822, shares: 566 }
-                    });
-                }, 200);
-            });
-        }
-
-        // 接口2：获取评论列表
-        function yn_fetchCommentList() {
-            return new Promise((resolve) => {
-                setTimeout(() => {
-                    resolve([
-                        { text: '能工巧匠，巧夺天工', likes: 243 },
-                        { text: '橘子洲头真的太壮观了', likes: 89 }
-                    ]);
-                }, 200);
-            });
-        }
 
         /* ========== 工具函数 ========== */
         function yn_showToast(text) {
@@ -183,185 +126,81 @@
         setInterval(yn_updateClock, 1000);
         yn_updateClock();
 
-        /* ========== JS效果2：渲染视频信息 ========== */
-        function yn_renderVideoInfo() {
-            yn_fetchVideoInfo().then(data => {
-                document.getElementById('yn_like_num').textContent = data.stats.likes;
-                document.getElementById('yn_heart_num').textContent = data.stats.hearts;
-                document.getElementById('yn_comment_num').textContent = data.stats.comments;
-                document.getElementById('yn_collect_num').textContent = data.stats.collects;
-            });
-        }
-
-        /* ========== JS效果3：播放/暂停切换 ========== */
-        let yn_isPlaying = false;
-        function yn_initPlay() {
-            const yn_btn = document.getElementById('yn_play_btn');
-            const yn_area = document.getElementById('yn_video_area');
-            yn_btn.addEventListener('click', () => {
-                yn_isPlaying = !yn_isPlaying;
-                if (yn_isPlaying) {
-                    yn_btn.classList.add('hidden');
-                    yn_showToast('播放中（演示）');
-                } else {
-                    yn_btn.classList.remove('hidden');
-                }
-            });
-        }
-
-        /* ========== JS效果4：点赞 ========== */
-        let yn_liked = false;
-        function yn_initLike() {
-            const yn_btn = document.getElementById('yn_like_btn');
-            const yn_num = document.getElementById('yn_like_num');
-            let yn_count = parseInt(yn_num.textContent);
-            yn_btn.addEventListener('click', (e) => {
-                yn_liked = !yn_liked;
-                if (yn_liked) {
-                    yn_count++;
-                    yn_btn.classList.add('yn_liked', 'yn_bounce');
-                    spawnHeart(e.clientX, e.clientY);
-                } else {
-                    yn_count--;
-                    yn_btn.classList.remove('yn_liked', 'yn_bounce');
-                }
-                yn_num.textContent = yn_count;
-                setTimeout(() => yn_btn.classList.remove('yn_bounce'), 400);
-            });
-        }
-
-        /* ========== JS效果5：爱心喜欢 ========== */
-        let yn_hearted = false;
-        function yn_initHeart() {
-            const yn_btn = document.getElementById('yn_heart_btn');
-            const yn_num = document.getElementById('yn_heart_num');
-            let yn_count = parseInt(yn_num.textContent);
-            yn_btn.addEventListener('click', () => {
-                yn_hearted = !yn_hearted;
-                if (yn_hearted) {
-                    yn_count++;
-                    yn_btn.classList.add('yn_hearted', 'yn_bounce');
-                } else {
-                    yn_count--;
-                    yn_btn.classList.remove('yn_hearted', 'yn_bounce');
-                }
-                yn_num.textContent = yn_count;
-                setTimeout(() => yn_btn.classList.remove('yn_bounce'), 400);
-            });
-        }
-
-        /* ========== JS效果6：收藏 ========== */
-        let collected = false;
-        function yn_initCollect() {
-            const yn_btn = document.getElementById('yn_collect_btn');
-            const yn_num = document.getElementById('yn_collect_num');
-            let yn_count = parseInt(yn_num.textContent);
-            yn_btn.addEventListener('click', () => {
-                collected = !collected;
-                if (collected) {
-                    yn_count++;
-                    yn_btn.classList.add('yn_collected', 'yn_bounce');
-                    yn_showToast('已收藏');
-                } else {
-                    yn_count--;
-                    yn_btn.classList.remove('yn_collected', 'yn_bounce');
-                }
-                yn_num.textContent = yn_count;
-                setTimeout(() => yn_btn.classList.remove('yn_bounce'), 400);
-            });
-        }
-
-        /* ========== JS效果7：关注切换 ========== */
-        let followed = false;
-        function yn_initFollow() {
-            const yn_btn = document.getElementById('yn_follow_btn');
-            yn_btn.addEventListener('click', () => {
-                followed = !followed;
-                if (followed) {
-                    yn_btn.textContent = '已关注';
-                    yn_btn.classList.add('yn_followed');
-                } else {
-                    yn_btn.textContent = '关注';
-                    yn_btn.classList.remove('yn_followed');
-                }
-            });
-        }
-
-        /* ========== JS效果8：顶部Tab切换 ========== */
-        function yn_initTopTabs() {
-            const tabs = document.querySelectorAll('.yn_top_tab');
-            tabs.forEach(tab => {
+        /* ========== JS效果2：频道Tab切换 ========== */
+        function yn_initTabs() {
+            document.querySelectorAll('.yn_channel').forEach(tab => {
                 tab.addEventListener('click', () => {
-                    tabs.forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.yn_channel').forEach(t => t.classList.remove('active'));
                     tab.classList.add('active');
+                    console.log('切换频道：', tab.dataset.tab);
+                    yn_showToast('切换到「' + tab.textContent + '」');
                 });
             });
         }
 
-        /* ========== JS效果9：底部导航切换 ========== */
-        function yn_initBottomNav() {
-            // 页面映射：data-nav -> 页面文件（消息/我的暂无页面，仅提示）
-            const pageMap = {
-                home: 'index.html',
-                finance: 'licai.html',
-                video: 'video.html'
-            };
-            const items = document.querySelectorAll('.yn_nav_item');
-            items.forEach(item => {
-                item.addEventListener('click', () => {
-                    const name = item.dataset.nav;
-                    if (pageMap[name]) {
-                        window.location.href = pageMap[name];
+        /* ========== JS效果3：点赞/喜欢 动画 + 计数 ========== */
+        function yn_initActions() {
+            document.querySelectorAll('.yn_action').forEach(item => {
+                item.addEventListener('click', function handler() {
+                    const yn_count = item.querySelector('.yn_count');
+                    const yn_num = parseInt(yn_count.dataset.count, 10);
+                    if (item.classList.toggle('liked')) {
+                        yn_count.textContent = yn_num + 1;
+                        yn_count.classList.add('bump');
+                        setTimeout(() => yn_count.classList.remove('bump'), 300);
+                        yn_showToast(item.dataset.name + '成功');
                     } else {
-                        yn_showToast('切换到：' + item.querySelector('.yn_nav_label').textContent);
+                        yn_count.textContent = yn_num;
                     }
                 });
             });
         }
 
-        /* ========== JS效果10：飘心动画 ========== */
-        function spawnHeart(x, y) {
-            const yn_area = document.getElementById('yn_video_area');
-            const heart = document.createElement('div');
-            heart.className = 'yn_float_heart';
-            heart.textContent = '\u2665';
-            heart.style.left = (x - 14) + 'px';
-            heart.style.top = (y - 14) + 'px';
-            yn_area.appendChild(heart);
-            setTimeout(() => heart.remove(), 1000);
-        }
-
-        /* 双击视频点赞 */
-        function initDoubleClick() {
-            const yn_area = document.getElementById('yn_video_area');
-            yn_area.addEventListener('dblclick', (e) => {
-                if (!yn_liked) document.getElementById('yn_like_btn').click();
-                spawnHeart(e.clientX, e.clientY);
+        /* ========== JS效果4：关注按钮切换 ========== */
+        function yn_initFollow() {
+            const yn_btn = document.getElementById('yn_follow_btn');
+            yn_btn.addEventListener('click', () => {
+                if (yn_btn.classList.toggle('followed')) {
+                    yn_btn.textContent = '已关注';
+                    yn_showToast('已关注 李美玲');
+                } else {
+                    yn_btn.textContent = '关注';
+                }
             });
         }
 
-        /* 其他按钮 */
-        function initOtherBtns() {
-            document.getElementById('yn_back_btn').addEventListener('click', () => yn_showToast('返回上一页'));
-            document.getElementById('yn_menu_btn').addEventListener('click', () => yn_showToast('菜单'));
-            document.getElementById('yn_search_btn').addEventListener('click', () => yn_showToast('搜索'));
-            document.getElementById('yn_redpacket_btn').addEventListener('click', () => yn_showToast('领取红包'));
-            document.getElementById('yn_comment_btn').addEventListener('click', () => yn_showToast('评论区'));
-            document.getElementById('yn_share_btn').addEventListener('click', () => yn_showToast('转发'));
+        /* ========== JS效果5：文案展开收起 ========== */
+        function yn_initCaption() {
+            const yn_caption = document.getElementById('yn_caption');
+            const yn_btn = document.getElementById('yn_expand_btn');
+            yn_btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const yn_full = '狗狗这一瞬间太会了，直接把人可爱到不行了！';
+                if (yn_caption.dataset.expanded !== '1') {
+                    yn_caption.firstChild.textContent = yn_full;
+                    yn_btn.textContent = '收起';
+                    yn_caption.dataset.expanded = '1';
+                } else {
+                    yn_caption.firstChild.textContent = '狗狗这一瞬间太会了，直接把人可爱到...';
+                    yn_btn.textContent = '展开';
+                    yn_caption.dataset.expanded = '0';
+                }
+            });
+        }
+
+        /* ========== JS效果6：领红包 + 返回/菜单 ========== */
+        function yn_initMisc() {
+            document.getElementById('yn_red_packet').addEventListener('click', () => yn_showToast('领取红包'));
+            document.getElementById('yn_back_btn').addEventListener('click', () => { window.location.href = 'index.html'; });
+            document.getElementById('yn_menu_btn').addEventListener('click', () => yn_showToast('打开菜单'));
         }
 
         /* ========== 初始化 ========== */
-        yn_renderVideoInfo();
-        yn_initPlay();
-        yn_initLike();
-        yn_initHeart();
-        yn_initCollect();
+        yn_initTabs();
+        yn_initActions();
         yn_initFollow();
-        yn_initTopTabs();
-        yn_initBottomNav();
-        initDoubleClick();
-        initOtherBtns();
+        yn_initCaption();
+        yn_initMisc();
     </script>
-    <script src="js/ai-entry.js"></script>
 </body>
 </html>

@@ -1,0 +1,179 @@
+/*
+ * 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-07 | 大模型：GLM-5.3-Flash
+ * 说明：支付宝消息页样式（一比一还原截图：搜索栏 + 全部会话卡片 + 会话列表）
+ */
+
+/* 消息页状态栏（浅色背景，深色文字） */
+.yn_msg_status {
+    background: transparent;
+    color: #111;
+}
+.yn_msg_status .yn_battery {
+    background: #34c759;
+}
+
+/* ========== 顶部 ========== */
+.yn_msg_header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px 12px;
+    flex-shrink: 0;
+}
+.yn_msg_title {
+    font-size: 21px;
+    font-weight: 800;
+    color: #111;
+}
+.yn_msg_broom {
+    width: 19px;
+    height: 19px;
+    cursor: pointer;
+}
+.yn_msg_search {
+    flex: 1;
+    background: #f2f3f7;
+    border-radius: 16px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 12px;
+    cursor: text;
+}
+.yn_msg_search svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+.yn_msg_search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #333;
+    min-width: 0;
+}
+.yn_header_icon {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ========== 会话卡片 ========== */
+.yn_session_card {
+    background: #fff;
+    border-radius: 18px;
+    margin: 0 10px;
+    padding: 14px 14px 4px;
+}
+.yn_session_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.yn_session_title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+}
+.yn_session_tools {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.yn_tool_glyph {
+    font-size: 16px;
+    color: #8a929c;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+.yn_tool_glyph svg {
+    width: 19px;
+    height: 19px;
+}
+.yn_tool_glyph:last-child {
+    color: #b8c2cc;
+}
+
+/* 会话列表 */
+.yn_session_item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.yn_session_item:hover {
+    background: #fafbfc;
+}
+.yn_session_avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.yn_session_body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.yn_session_name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.yn_tag_stranger {
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 500;
+    color: #6aa1ff;
+    border: 1px solid #b9d3ff;
+    background: #f0f6ff;
+    border-radius: 4px;
+    padding: 1px 4px;
+}
+.yn_session_text {
+    font-size: 13px;
+    color: #9aa3ad;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.yn_session_right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.yn_session_time {
+    font-size: 12px;
+    color: #b6bcc4;
+}
+.yn_session_badge {
+    background: #d5d9de;
+    color: #fff;
+    font-size: 10px;
+    min-width: 15px;
+    height: 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}
+.yn_session_divider {
+    font-size: 12px;
+    color: #b6bcc4;
+    padding: 8px 0 2px;
+}
