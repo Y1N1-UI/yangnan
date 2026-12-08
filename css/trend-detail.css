@@ -1,0 +1,115 @@
+/*
+ * 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-08 | 大模型：GLM-5.3-Flash
+ * 说明：收支趋势详情页样式（trend-detail.html 专用）
+ */
+
+/* ========== 页面背景（与余额页一致的浅灰白） ========== */
+.yn_trend_page {
+    background: #f5f6f8;
+}
+.yn_trend_status {
+    color: #1f2329;
+}
+
+/* ========== 页头 ========== */
+.yn_trend_header {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    flex-shrink: 0;
+}
+.yn_trend_back {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+}
+.yn_trend_header_title {
+    margin-left: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+/* ========== 汇总卡片 ========== */
+.yn_trend_summary {
+    margin: 8px 12px 0;
+    background: linear-gradient(135deg, #3a8bff, #1677ff);
+    border-radius: 16px;
+    padding: 18px 10px;
+    display: flex;
+    align-items: center;
+}
+.yn_trend_sum_item {
+    flex: 1;
+    text-align: center;
+}
+.yn_trend_sum_label {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+}
+.yn_trend_sum_num {
+    margin-top: 6px;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+    font-family: "AlipayNumber", "DIN Alternate", "Bahnschrift", "Segoe UI", Arial, sans-serif;
+    font-stretch: semi-condensed;
+}
+.yn_trend_sum_divider {
+    width: 1px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.28);
+}
+
+/* ========== Canvas 图表卡片 ========== */
+.yn_trend_chart_card {
+    margin: 12px 12px 0;
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px 16px 8px;
+}
+.yn_trend_chart_title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #262626;
+    margin-bottom: 10px;
+}
+#yn_trend_canvas {
+    display: block;
+}
+.yn_trend_legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    font-size: 11px;
+    color: #9aa3ad;
+    padding: 2px 0 6px;
+}
+.yn_lg_dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+.yn_lg_in {
+    background: #16a34a;
+    margin-right: 2px;
+}
+.yn_lg_out {
+    background: #1677ff;
+    margin-left: 8px;
+    margin-right: 2px;
+}
+
+/* ========== 说明文字 ========== */
+.yn_trend_note {
+    margin: 12px 20px 0;
+    font-size: 11px;
+    color: #b0b6bf;
+    line-height: 1.7;
+}
+
+.yn_trend_spacer {
+    height: 20px;
+}

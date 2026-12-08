@@ -66,6 +66,9 @@
             <img src="images/客服.png" alt="客服">我的客服
         </div>
 
+        <!-- 近 7 日收支趋势文字入口（点击跳转 Canvas 图表详情页） -->
+        <div class="yn_trend_entry" id="yn_trend_entry">近 7 日收支趋势 <i class="yn_bal_arrow yn_arrow_dark"></i></div>
+
         <div class="yn_bottom_spacer yn_spacer_small"></div>
         <div class="yn_toast" id="yn_toast"></div>
     </div>
@@ -177,6 +180,8 @@
             document.getElementById('yn_upload_btn').addEventListener('click', () => yn_showToast('去上传'));
             document.getElementById('yn_detail_all').addEventListener('click', () => yn_showToast('查看全部明细'));
             document.getElementById('yn_service_footer').addEventListener('click', () => yn_showToast('我的客服'));
+            // 近 7 日收支趋势文字入口：跳转 Canvas 图表详情页
+            document.getElementById('yn_trend_entry').addEventListener('click', () => { window.location.href = 'trend-detail.html'; });
         }
 
         /* ========== 初始化 ========== */

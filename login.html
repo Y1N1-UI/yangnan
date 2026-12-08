@@ -47,8 +47,13 @@
                 <span class="yn_account_change" id="yn_change_btn">换号</span>
             </div>
 
+            <!-- 登录密码（真实接口需要密码校验） -->
+            <div class="yn_reg_input_wrap yn_login_pass_wrap">
+                <input class="yn_reg_input" id="yn_login_pass" type="password" maxlength="20" placeholder="请输入登录密码">
+            </div>
+
             <!-- 登录按钮 -->
-            <span class="yn_auth_btn" id="yn_login_btn">登录此账号</span>
+            <span class="yn_auth_btn yn_btn_disabled" id="yn_login_btn">登录此账号</span>
             <span class="yn_auth_link" id="yn_other_btn">登录其他账号 <i class="yn_link_arrow"></i></span>
 
             <!-- 其他登录方式 -->
@@ -88,14 +93,14 @@
         /* ========== 作者信息 ========== */
         /* 学号：24001010531  姓名：杨楠 */
 
-        /* ========== Mock模拟fetch接口 ========== */
-        // 接口：账号登录
-        function yn_fetchLogin(yn_phone) {
-            return new Promise((resolve) => {
-                setTimeout(() => {
-                    resolve({ code: 0, msg: '登录成功', data: { phone: yn_phone, token: 'yn_token_' + Date.now() } });
-                }, 300);
-            });
+        /* ========== 真实后端接口 ========== */
+        // 接口：账号密码登录（密码由后端加盐散列比对，签发 token 保持登录态）
+        function yn_fetchLogin(yn_phone, yn_password) {
+            return fetch('/api/yn_auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phone: yn_phone, password: yn_password })
+            }).then(r => r.json());
         }
 
         /* ========== 工具函数 ========== */
@@ -107,22 +112,41 @@
         }
         // 读取本地保存的账号（登录态保持）
         function yn_showAccount() {
-            const yn_phone = localStorage.getItem('yn_user_phone') || '13000000045';
-            document.getElementById('yn_account_phone').textContent =
-                yn_phone.slice(0, 3) + ' **** **' + yn_phone.slice(-2);
+            const yn_phone = localStorage.getItem('yn_user_phone') || '';
+            const yn_has = yn_phone.length === 11;
+            document.getElementById('yn_account_phone').textContent = yn_has ?
+                yn_phone.slice(0, 3) + ' **** **' + yn_phone.slice(-2) : '未保存账号';
         }
 
         /* ========== JS效果：登录与跳转 ========== */
         function yn_initLogin() {
             yn_showAccount();
-            // 登录此账号：调用登录接口 -> 保存token（登录态保持）-> 跳转首页
-            document.getElementById('yn_login_btn').addEventListener('click', () => {
-                yn_fetchLogin(localStorage.getItem('yn_user_phone') || '13000000045').then(res => {
+            const yn_pass = document.getElementById('yn_login_pass');
+            const yn_btn = document.getElementById('yn_login_btn');
+            // 有密码才点亮登录按钮
+            yn_pass.addEventListener('input', () => {
+                yn_btn.classList.toggle('yn_btn_disabled', !yn_pass.value);
+            });
+            // 登录此账号：调用真实登录接口 -> 保存token（登录态保持）-> 跳转首页
+            yn_btn.addEventListener('click', () => {
+                const yn_phone = localStorage.getItem('yn_user_phone');
+                if (!yn_phone || yn_phone.length !== 11) { yn_showToast('未保存账号，请先注册或换号'); return; }
+                if (!yn_pass.value) { yn_showToast('请输入登录密码'); return; }
+                yn_fetchLogin(yn_phone, yn_pass.value).then(res => {
                     console.log('登录接口返回：', res);
-                    localStorage.setItem('yn_token', res.data.token);
-                    localStorage.setItem('yn_user_phone', res.data.phone);
-                    yn_showToast('登录成功');
-                    setTimeout(() => { window.location.href = 'index.html'; }, 800);
+                    if (res.code === 0) {
+                        localStorage.setItem('yn_token', res.data.token);
+                        localStorage.setItem('yn_user_phone', res.data.phone);
+                        yn_showToast('登录成功');
+                        setTimeout(() => { window.location.href = 'index.html'; }, 800);
+                    } else {
+                        yn_showToast(res.msg || '登录失败');
+                        yn_pass.value = '';
+                        yn_btn.classList.add('yn_btn_disabled');
+                    }
+                }).catch(err => {
+                    console.error('登录接口异常：', err);
+                    yn_showToast('网络异常，请确认后端服务已启动');
                 });
             });
             document.getElementById('yn_change_btn').addEventListener('click', () => { window.location.href = 'register.html'; });
