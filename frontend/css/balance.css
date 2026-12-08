@@ -3,9 +3,14 @@
  * 说明：支付宝余额页样式（一比一还原截图：蓝色渐变头部 + 余额卡片 + 通知条 + 功能行 + 变动明细）
  */
 
-/* ========== 蓝色渐变头部 ========== */
+/* ========== 整页蓝白渐变背景（蓝随滚动渐隐为浅灰白） ========== */
+.yn_phone_container.yn_bal_bg {
+    background: linear-gradient(180deg, #2f7bf6 0%, #4a90ff 130px, #f1f3f7 340px, #f5f6f8 100%);
+}
+
+/* ========== 蓝色渐变头部（背景由整页渐变承担） ========== */
 .yn_bal_header {
-    background: linear-gradient(180deg, #2f7bf6 0%, #4a90ff 100%);
+    background: none;
     padding-bottom: 46px;
     flex-shrink: 0;
 }
@@ -90,10 +95,13 @@
 .yn_bal_amount {
     text-align: center;
     font-size: 46px;
-    font-weight: 800;
+    font-weight: 600;
     color: #1f2329;
     letter-spacing: 1px;
     margin: 8px 0 26px;
+    /* 支付宝数字风格字体（DIN 类窄高数字），仅作用于本金额数字 */
+    font-family: "AlipayNumber", "DIN Alternate", "Bahnschrift", "Segoe UI", Arial, sans-serif;
+    font-stretch: semi-condensed;
 }
 .yn_bal_btns {
     display: flex;
@@ -132,11 +140,17 @@
 }
 
 /* ========== 完善信息通知条 ========== */
-.yn_notice_card {
-    background: #fff;
-    border-radius: 16px;
-    margin: 12px 10px 0;
-    padding: 12px 13px;
+/* ========== 完善信息通知行（并入余额卡片内，上方分隔线） ========== */
+.yn_bal_card_tall {
+    padding-bottom: 14px;
+}
+.yn_bal_card_tall .yn_bal_amount {
+    padding: 14px 0 22px;
+}
+.yn_notice_row {
+    border-top: 1px solid #f0f1f4;
+    margin: 20px 20px 0;
+    padding: 13px 0 2px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -170,8 +184,26 @@
     background: #fff;
     border-radius: 16px;
     margin: 12px 10px 0;
-    padding: 15px 6px 11px;
+    padding: 15px 6px 8px;
+}
+.yn_func_row {
     display: flex;
+}
+/* 功能区底部分页指示条 */
+.yn_func_dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 0 3px;
+}
+.yn_func_dots i {
+    width: 16px;
+    height: 4px;
+    border-radius: 2px;
+    background: #e2e6ec;
+}
+.yn_func_dots i.on {
+    background: #b9c2cd;
 }
 .yn_func_item {
     flex: 1;
