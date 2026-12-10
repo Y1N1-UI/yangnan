@@ -3,6 +3,8 @@
   文件：login.html（支付宝登录页）
   姓名：杨楠 | 学号：24001010531
   时间：2026-12-08 | 大模型：GLM-5.3-Flash
+  修改：2026-12-08 登录页增加手机号输入框，支持直接输入任意已注册手机号登录，
+        不再依赖 localStorage 中上一次注册的账号（修复测试账号无法现场登录的问题）
 -->
 <html lang="zh-CN">
 <head>
@@ -11,6 +13,26 @@
     <title>登录 - 支付宝</title>
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/login.css">
+    <style>
+        /* 登录页手机号输入框：沿用「大号账号」视觉，仅补输入控件必需样式 */
+        .yn_phone_input {
+            width: 178px;
+            padding: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            text-align: center;
+            font-family: inherit;
+            font-size: 21px;
+            line-height: 1.2;
+        }
+        .yn_phone_input::placeholder {
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 0;
+            color: #a2a9b4;
+        }
+    </style>
 </head>
 <body>
     <div class="yn_phone_container yn_auth_page">
@@ -39,11 +61,12 @@
 
         <!-- 底部登录区 -->
         <div class="yn_auth_bottom yn_login_bottom">
-            <!-- 已记住账号行 -->
+            <!-- 手机号输入行（可直接输入任意已注册手机号；有本地记录时自动回填） -->
             <div class="yn_login_account" id="yn_login_account">
-                <img class="yn_account_logo" src="images/支.jpg" alt="支">
-                <span class="yn_account_phone" id="yn_account_phone">130 **** **45</span>
-                <i class="yn_account_clear" id="yn_account_clear"></i>
+                <img class="yn_account_logo" src="images/支.jpg" alt="账号">
+                <input class="yn_account_phone yn_phone_input" id="yn_phone_input" type="tel"
+                       maxlength="11" inputmode="numeric" autocomplete="tel" placeholder="请输入手机号">
+                <i class="yn_account_clear" id="yn_account_clear" title="清空手机号"></i>
                 <span class="yn_account_change" id="yn_change_btn">换号</span>
             </div>
 
@@ -53,8 +76,8 @@
             </div>
 
             <!-- 登录按钮 -->
-            <span class="yn_auth_btn yn_btn_disabled" id="yn_login_btn">登录此账号</span>
-            <span class="yn_auth_link" id="yn_other_btn">登录其他账号 <i class="yn_link_arrow"></i></span>
+            <span class="yn_auth_btn yn_btn_disabled" id="yn_login_btn">登录</span>
+            <span class="yn_auth_link" id="yn_other_btn">注册新账号 <i class="yn_link_arrow"></i></span>
 
             <!-- 其他登录方式 -->
             <div class="yn_quick_row">
@@ -110,27 +133,46 @@
             yn_toast.classList.add('show');
             setTimeout(() => yn_toast.classList.remove('show'), 1500);
         }
-        // 读取本地保存的账号（登录态保持）
+        // 从输入框读取手机号（只保留数字，最多 11 位）
+        function yn_getPhone() {
+            return document.getElementById('yn_phone_input').value.replace(/\D/g, '').slice(0, 11);
+        }
+        // 回填本地保存的上次登录手机号（登录态保持）
         function yn_showAccount() {
             const yn_phone = localStorage.getItem('yn_user_phone') || '';
-            const yn_has = yn_phone.length === 11;
-            document.getElementById('yn_account_phone').textContent = yn_has ?
-                yn_phone.slice(0, 3) + ' **** **' + yn_phone.slice(-2) : '未保存账号';
+            if (/^1\d{10}$/.test(yn_phone)) {
+                document.getElementById('yn_phone_input').value = yn_phone;
+            }
         }
 
-        /* ========== JS效果：登录与跳转 ========== */
+        /* ========== JS效果：手机号/密码校验 + 登录与跳转 ========== */
         function yn_initLogin() {
             yn_showAccount();
+            const yn_phoneInput = document.getElementById('yn_phone_input');
             const yn_pass = document.getElementById('yn_login_pass');
             const yn_btn = document.getElementById('yn_login_btn');
-            // 有密码才点亮登录按钮
-            yn_pass.addEventListener('input', () => {
-                yn_btn.classList.toggle('yn_btn_disabled', !yn_pass.value);
+
+            // 只有「手机号 11 位 + 密码非空」才点亮登录按钮
+            function yn_checkReady() {
+                const yn_ok = /^1\d{10}$/.test(yn_getPhone()) && yn_pass.value.length > 0;
+                yn_btn.classList.toggle('yn_btn_disabled', !yn_ok);
+            }
+            // 手机号输入：过滤非数字字符（中文输入法、空格、+86 等）
+            yn_phoneInput.addEventListener('input', () => {
+                const yn_raw = yn_phoneInput.value;
+                const yn_digits = yn_raw.replace(/\D/g, '').slice(0, 11);
+                if (yn_digits !== yn_raw) yn_phoneInput.value = yn_digits;
+                yn_checkReady();
             });
-            // 登录此账号：调用真实登录接口 -> 保存token（登录态保持）-> 跳转首页
+            yn_phoneInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') yn_btn.click(); });
+            yn_pass.addEventListener('input', yn_checkReady);
+            yn_pass.addEventListener('keydown', (e) => { if (e.key === 'Enter') yn_btn.click(); });
+
+            // 登录：调用真实登录接口 -> 保存 token（登录态保持）-> 跳转首页
             yn_btn.addEventListener('click', () => {
-                const yn_phone = localStorage.getItem('yn_user_phone');
-                if (!yn_phone || yn_phone.length !== 11) { yn_showToast('未保存账号，请先注册或换号'); return; }
+                if (yn_btn.classList.contains('yn_btn_disabled')) return;
+                const yn_phone = yn_getPhone();
+                if (!/^1\d{10}$/.test(yn_phone)) { yn_showToast('请输入 11 位手机号'); return; }
                 if (!yn_pass.value) { yn_showToast('请输入登录密码'); return; }
                 yn_fetchLogin(yn_phone, yn_pass.value).then(res => {
                     console.log('登录接口返回：', res);
@@ -142,25 +184,36 @@
                     } else {
                         yn_showToast(res.msg || '登录失败');
                         yn_pass.value = '';
-                        yn_btn.classList.add('yn_btn_disabled');
+                        yn_checkReady();
                     }
                 }).catch(err => {
                     console.error('登录接口异常：', err);
                     yn_showToast('网络异常，请确认后端服务已启动');
                 });
             });
-            document.getElementById('yn_change_btn').addEventListener('click', () => { window.location.href = 'register.html'; });
-            document.getElementById('yn_other_btn').addEventListener('click', () => { window.location.href = 'register.html'; });
-            document.getElementById('yn_account_clear').addEventListener('click', () => {
+
+            // 换号：清空当前手机号并聚焦，可直接输入另一个账号
+            document.getElementById('yn_change_btn').addEventListener('click', () => {
+                yn_phoneInput.value = '';
                 localStorage.removeItem('yn_user_phone');
-                yn_showToast('已清除账号');
-                yn_showAccount();
+                yn_checkReady();
+                yn_phoneInput.focus();
+            });
+            document.getElementById('yn_other_btn').addEventListener('click', () => { window.location.href = 'register.html'; });
+            // 清空手机号
+            document.getElementById('yn_account_clear').addEventListener('click', () => {
+                yn_phoneInput.value = '';
+                localStorage.removeItem('yn_user_phone');
+                yn_checkReady();
+                yn_phoneInput.focus();
             });
             document.getElementById('yn_problem_btn').addEventListener('click', () => yn_showToast('遇到问题'));
             document.querySelectorAll('.yn_quick_item').forEach(item => {
-                item.addEventListener('click', () => yn_showToast(item.dataset.name));
+                item.addEventListener('click', () => yn_showToast(item.dataset.name + '功能演示中'));
             });
+            yn_checkReady();
         }
+
         yn_initLogin();
     </script>
 </body>
