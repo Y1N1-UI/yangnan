@@ -1,17 +1,23 @@
 -- =====================================================================
 -- 支付宝 AI 智能服务演示项目 · 数据库重建脚本（MySQL 8.0）
--- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-05
--- 说明：直接执行本文件即可创建数据库、全部数据表与测试数据；
---       每张表均插入不少于 8 条贴近支付宝业务的测试数据。
+-- 姓名：杨楠 | 学号：24001010531 | 时间：2026-12-08
+-- 说明：直接执行本文件即可创建数据库、13 张业务表与全部测试数据；
+--       每张表均插入不少于 8 条贴近支付宝业务的测试数据；
+--       已包含后台管理员表 / 前台用户表 / 两张登录令牌表，
+--       导入后即可完成前台注册登录与后台鉴权，无需再手工建表。
 -- 使用：mysql -u root -p < yn_db.sql
--- =====================================================================
+-- ====================================================================
 
 CREATE DATABASE IF NOT EXISTS yn_db DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE yn_db;
 
 -- ---------------------------------------------------------------------
--- 1. 支付宝资讯表
+-- 0. 重建：先删除已有业务表，保证脚本可重复执行
 -- ---------------------------------------------------------------------
+DROP TABLE IF EXISTS yn_user_tokens;
+DROP TABLE IF EXISTS yn_users;
+DROP TABLE IF EXISTS yn_admin_tokens;
+DROP TABLE IF EXISTS yn_admin_users;
 DROP TABLE IF EXISTS yn_chat_messages;
 DROP TABLE IF EXISTS yn_chat_sessions;
 DROP TABLE IF EXISTS yn_kb_chunks;
@@ -21,6 +27,10 @@ DROP TABLE IF EXISTS yn_speech_logs;
 DROP TABLE IF EXISTS yn_image_logs;
 DROP TABLE IF EXISTS yn_gallery;
 DROP TABLE IF EXISTS yn_news;
+
+-- ---------------------------------------------------------------------
+-- 1. 支付宝资讯表
+-- ---------------------------------------------------------------------
 
 CREATE TABLE yn_news (
   yn_id INT AUTO_INCREMENT PRIMARY KEY COMMENT '资讯ID',
@@ -244,3 +254,65 @@ INSERT INTO yn_speech_logs (yn_filename, yn_filesize, yn_text, yn_intent_json, y
 ('转账缺金额.wav', 260000, '给李四转点钱', '{"intent":"transfer","amount":0,"target":"李四","bill_type":"","reply":"请补充转账金额。","need_confirm":true,"confidence":0.7}', 'FunAudioLLM/SenseVoiceSmall'),
 ('闲聊.mp3', 180000, '今天天气怎么样', '{"intent":"other","amount":0,"target":"","bill_type":"","reply":"我主要负责支付相关操作，天气可以问我别的助手哦。","need_confirm":false,"confidence":0.85}', 'FunAudioLLM/SenseVoiceSmall'),
 ('缴费户号.m4a', 300000, '交燃气费，户号是零零一二三四', '{"intent":"pay_bill","amount":0,"target":"001234","bill_type":"水电燃气","reply":"请补充本次缴费金额。","need_confirm":true,"confidence":0.82}', 'FunAudioLLM/SenseVoiceSmall');
+
+-- ---------------------------------------------------------------------
+-- 8. 后台管理员表 + 登录令牌表（鉴权拦截使用）
+-- ---------------------------------------------------------------------
+CREATE TABLE yn_admin_users (
+  yn_id INT AUTO_INCREMENT PRIMARY KEY COMMENT '管理员ID',
+  yn_username VARCHAR(50) NOT NULL UNIQUE COMMENT '登录账号',
+  yn_password_hash CHAR(64) NOT NULL COMMENT 'sha256(盐+密码) 密文',
+  yn_salt VARCHAR(32) NOT NULL COMMENT '盐值',
+  yn_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='后台管理员表';
+
+CREATE TABLE yn_admin_tokens (
+  yn_id INT AUTO_INCREMENT PRIMARY KEY COMMENT '令牌ID',
+  yn_token CHAR(48) NOT NULL UNIQUE COMMENT '令牌',
+  yn_user_id INT NOT NULL COMMENT '管理员ID',
+  yn_expire_at DATETIME NOT NULL COMMENT '过期时间',
+  KEY yn_idx_admin_user (yn_user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='后台登录令牌表';
+
+-- 测试管理员账号：admin / admin123（sha256('yn531salt' + 'admin123')）
+INSERT INTO yn_admin_users (yn_username, yn_password_hash, yn_salt) VALUES
+('admin', 'af7a6bf570c35e891ee17ad86b2e78c9cd3d3524b2e10489f951678179acd7d5', 'yn531salt');
+
+-- ---------------------------------------------------------------------
+-- 9. 前台用户表 + 用户登录令牌表（登录注册真实接口使用）
+-- ---------------------------------------------------------------------
+CREATE TABLE yn_users (
+  yn_id INT AUTO_INCREMENT PRIMARY KEY COMMENT '用户ID',
+  yn_phone CHAR(11) NOT NULL UNIQUE COMMENT '手机号',
+  yn_password_hash CHAR(64) NOT NULL COMMENT 'sha256(盐+密码) 密文',
+  yn_salt VARCHAR(32) NOT NULL COMMENT '盐值',
+  yn_nickname VARCHAR(50) NOT NULL DEFAULT '' COMMENT '昵称',
+  yn_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='前台用户表';
+
+CREATE TABLE yn_user_tokens (
+  yn_id INT AUTO_INCREMENT PRIMARY KEY COMMENT '令牌ID',
+  yn_token CHAR(48) NOT NULL UNIQUE COMMENT '令牌',
+  yn_user_id INT NOT NULL COMMENT '用户ID',
+  yn_expire_at DATETIME NOT NULL COMMENT '过期时间',
+  KEY yn_idx_user_tokens_user (yn_user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户登录令牌表';
+
+-- 测试用户 8 个：密码统一 yn123456
+-- sha256('yn531salt' + 'yn123456')
+INSERT INTO yn_users (yn_phone, yn_password_hash, yn_salt, yn_nickname) VALUES
+('13000000001', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '张伟'),
+('13000000002', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '李娜'),
+('13000000003', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '王强'),
+('13000000004', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '刘敏'),
+('13000000005', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '陈杰'),
+('13000000006', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '杨洋'),
+('13000000007', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '赵磊'),
+('13000000008', '617cea4da8ec96dc0e1747d533171c56bbb946c68d7be9f91261eafd16530761', 'yn531salt', '孙丽');
+
+-- ---------------------------------------------------------------------
+-- 导入完成后自检：
+--   SHOW TABLES;                       应为 13 张 yn_ 前缀表
+--   后台登录：admin / admin123
+--   前台登录：13000000001 / yn123456
+-- ---------------------------------------------------------------------
